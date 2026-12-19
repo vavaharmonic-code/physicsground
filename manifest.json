@@ -1,0 +1,18 @@
+{
+  "name": "Physics Ground",
+  "short_name": "Physics Ground",
+  "description": "4-in-1 Physics Arcade featuring Lens & Beam, Gravity Well, Pendulum Rhythm, and Bridge Snap.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FB",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+/* Physics Ground — Main Hub Controller, Router & 60fps Canvas Loop */
+import {
+  getClearedLevelsCount,
+  getDailyChallenge,
+  getGameStars,
+  getTotalStars,
+  loadState,
+  recordLevelResult,
+  resetAllProgress,
+  saveState,
+} from "./storage.js";
+import { playChime, playClick, setMuted } from "./audio.js";
+import { CARD_ILLUSTRATIONS } from "./illustrations.js";
+import { createLensBeamGame } from "./games/lens_beam.js";
+import { createGravityWellGame } from "./games/gravity_well.js";
+import { createPendulumRhythmGame } from "./games/pendulum_rhythm.js";
+import { createBridgeSnapGame } from "./games/bridge_snap.js";
+
+const GAMES = [
+  {
+    id: "lens",
+    name: "Lens & Beam",
+    tag: "OPTICS • PUZZLE",
+    color: "#E53935",
+    maxLevels: 12,
+    playable: 5,
+    sandboxDesc: "Place mirrors, convex lenses, and prisms freely.",
+    factory: createLensBeamGame,
+  },
+  {
+    id: "gravity",
+    name: "Gravity Well",
+    tag: "ORBIT • SLINGSHOT",
+    color: "#6D28D9",
+    maxLevels: 12,
+    playable: 5,
+    sandboxDesc: "Spawn planets and test custom orbital slingshots.",
+    factory: createGravityWellGame,
+  },
+  {
+    id: "pendulum",
+    name: "Pendulum Rhythm",
+    tag: "MOMENTUM • TIMING",
+    color: "#0D9488",
+    maxLevels: 12,
+    playable: 5,
+    sandboxDesc: "Adjust gravity and ring polyrhythmic musical chimes.",
+    factory: createPendulumRhythmGame,
+  },
+  {
+    id: "bridge",
+    name: "Bridge Snap",
+    tag: "STRESS • ARCHITECTURE",
+    color: "#EA580C",
+    maxLevels: 12,
+    playable: 5,
+    sandboxDesc: "Unlimited budget truss lab with variable truck weight.",
+    factory: createBridgeSnapGame,
+  },
+];
+
+let appState = loadState();
+setMuted(!appState.settings.sound);
+
+let activeTab = "games";
+let activeGameMeta = null;
+let activeGameInstance = null;
+let activeLevel = 1;
+let isSandboxMode = false;
+let isDailyMode = false;
+let rafId = null;
+let lastTs = 0;
+let toastTimer = null;
+let canvasTransform = { scale: 1, offX: 0, offY: 0 };
+
+// DOM References
+const hubHeader = document.getElementById("hubHeader");
+const gameHeader = document.getElementById("gameHeader");
+const bottomNav = document.getElementById("bottomNav");
+const navTabs = document.querySelectorAll(".nav-tab");
+
+const tabGamesView = document.getElementById("tabGamesView");
+const tabScoresView = document.getElementById("tabScoresView");
+const tabSandboxView = document.getElementById("tabSandboxView");
+const gamePlayView = document.getElementById("gamePlayView");
+
+const gamesGrid = document.getElementById("gamesGrid");
+const scoresList = document.getElementById("scoresList");
+const sandboxList = document.getElementById("sandboxList");
+
+const summaryBar = document.getElementById("summaryBar");
+const summaryStarsText = document.getElementById("summaryStarsText");
+const summaryDailyText = document.getElementById("summaryDailyText");
+const quickPracticeBanner = document.getElementById("quickPracticeBanner");
+const quickPracticeTrigger = document.getElementById("quickPracticeTrigger");
+const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+const practiceProgressFill = document.getElementById("practiceProgressFill");
+const practiceSubText = document.getElementById("practiceSubText");
+
+const kpiTotalStars = document.getElementById("kpiTotalStars");
+const kpiLevelsCleared = document.getElementById("kpiLevelsCleared");
+const kpiBadges = document.getElementById("kpiBadges");
+
+const soundToggleBtn = document.getElementById("soundToggleBtn");
+const soundOnSvg = document.getElementById("soundOnSvg");
+const soundOffSvg = document.getElementById("soundOffSvg");
+const trophyHeaderBtn = document.getElementById("trophyHeaderBtn");
+const settingsHeaderBtn = document.getElementById("settingsHeaderBtn");
+
+const backToMenuBtn = document.getElementById("backToMenuBtn");
+const gameHeaderTitle = document.getElementById("gameHeaderTitle");
+const levelPillBtn = document.getElementById("levelPillBtn");
+const hintBtn = document.getElementById("hintBtn");
+const restartBtn = document.getElementById("restartBtn");
+const gameBanner = document.getElementById("gameBanner");
+const gameControls = document.getElementById("gameControls");
+const hintOverlay = document.getElementById("hintOverlay");
+
+const canvasStage = document.getElementById("canvasStage");
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const levelModal = document.getElementById("levelModal");
+const levelModalTitle = document.getElementById("levelModalTitle");
+const levelGrid = document.getElementById("levelGrid");
+const closeLevelModal = document.getElementById("closeLevelModal");
+
+const settingsModal = document.getElementById("settingsModal");
+const closeSettingsModal = document.getElementById("closeSettingsModal");
+const settingSound = document.getElementById("settingSound");
+const settingGuides = document.getElementById("settingGuides");
+const testChimeBtn = document.getElementById("testChimeBtn");
+const resetProgressBtn = document.getElementById("resetProgressBtn");
+
+const resultModal = document.getElementById("resultModal");
+const resultStars = document.getElementById("resultStars");
+const resultTitle = document.getElementById("resultTitle");
+const resultSub = document.getElementById("resultSub");
+const resultBadge = document.getElementById("resultBadge");
+const resultReplayBtn = document.getElementById("resultReplayBtn");
+const resultNextBtn = document.getElementById("resultNextBtn");
+const resultMenuBtn = document.getElementById("resultMenuBtn");
+
+const toastEl = document.getElementById("toast");
+
+function showToast(msg, ms = 2800) {
+  toastEl.textContent = msg;
+  toastEl.classList.remove("hidden");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.add("hidden"), ms);
+}
+
+function updateSoundIcons() {
+  const on = appState.settings.sound;
+  soundOnSvg.classList.toggle("hidden", !on);
+  soundOffSvg.classList.toggle("hidden", on);
+  settingSound.checked = on;
+  settingGuides.checked = appState.settings.guides;
+}
+
+function renderStarsInline(earned, total = 3) {
+  let html = "";
+  for (let i = 0; i < total; i++) {
+    html += i < earned ? "★" : `<span class="star-dim">★</span>`;
+  }
+  return html;
+}
+
+function renderHub() {
+  const totalStars = getTotalStars(appState);
+  summaryStarsText.textContent = `Total Stars: ${totalStars} / 48`;
+  summaryDailyText.textContent = appState.daily.completed
+    ? "Daily Challenge: Cleared!"
+    : "Daily Challenge: Active";
+
+  quickPracticeBanner.classList.toggle("hidden", appState.bannerDismissed);
+  const pct = Math.min(100, Math.round((totalStars / 48) * 100));
+  practiceProgressFill.style.width = `${Math.max(12, pct)}%`;
+  practiceSubText.textContent = appState.daily.completed
+    ? `Daily badge earned! (${appState.daily.badges} total)`
+    : "Play daily challenge to earn bonus badges!";
+
+  gamesGrid.innerHTML = GAMES.map((g) => {
+    const gs = appState.games[g.id];
+    const unlocked = Math.min(g.playable, gs.unlocked || 1);
+    const starsSum = getGameStars(appState, g.id);
+    const badgeStars = Math.min(3, Math.ceil(starsSum / 3));
+    return `
+      <article class="game-card">
+        <div class="card-header ${g.id}">
+          <h2 class="card-title">${g.name}</h2>
+          <span class="card-tag">${g.tag}</span>
+        </div>
+        <div class="card-art">${CARD_ILLUSTRATIONS[g.id]}</div>
+        <div class="card-foot">
+          <div class="card-progress-row">
+            <span>Level ${unlocked}/${g.maxLevels}</span>
+            <span class="card-stars">${renderStarsInline(badgeStars, 3)}</span>
+          </div>
+          <button class="play-btn" type="button" data-play="${g.id}">
+            <span>▶</span>
+            <span>PLAY</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderScoresTab() {
+  const totalStars = getTotalStars(appState);
+  kpiTotalStars.textContent = String(totalStars);
+  kpiLevelsCleared.textContent = String(getClearedLevelsCount(appState));
+  kpiBadges.textContent = String(appState.daily.badges || 0);
+
+  scoresList.innerHTML = GAMES.map((g) => {
+    const gs = appState.games[g.id];
+    const stars = getGameStars(appState, g.id);
+    const cleared = Object.keys(gs.stars || {}).length;
+    return `
+      <div class="score-row">
+        <span class="score-dot" style="background:${g.color}"></span>
+        <div class="score-info">
+          <div class="score-name">${g.name}</div>
+          <div class="score-meta">${cleared}/${g.playable} playable levels cleared</div>
+        </div>
+        <div class="score-val">
+          <div class="score-num">${(gs.highScore || 0).toLocaleString()}</div>
+          <div class="score-stars">★ ${stars} / 15</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSandboxTab() {
+  sandboxList.innerHTML = GAMES.map((g) => `
+    <div class="sandbox-card">
+      <div style="min-width:0; flex:1;">
+        <div class="score-name">${g.name} Lab</div>
+        <div class="score-meta">${g.sandboxDesc}</div>
+      </div>
+      <button class="sandbox-card-btn" type="button" data-sandbox="${g.id}" style="background:${g.color}">
+        Open Lab
+      </button>
+    </div>
+  `).join("");
+}
+
+function switchTab(tab) {
+  playClick();
+  activeTab = tab;
+  stopGameLoop();
+  activeGameMeta = null;
+  activeGameInstance = null;
+
+  hubHeader.classList.remove("hidden");
+  gameHeader.classList.add("hidden");
+  bottomNav.classList.remove("hidden");
+
+  tabGamesView.classList.toggle("active", tab === "games");
+  tabScoresView.classList.toggle("active", tab === "scores");
+  tabSandboxView.classList.toggle("active", tab === "sandbox");
+  gamePlayView.classList.remove("active");
+
+  navTabs.forEach((btn) => {
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle("active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
+
+  if (tab === "games") renderHub();
+  if (tab === "scores") renderScoresTab();
+  if (tab === "sandbox") renderSandboxTab();
+}
+
+function resizeCanvas() {
+  if (!activeGameInstance) return;
+  const rect = canvasStage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.round(rect.width * dpr));
+  canvas.height = Math.max(1, Math.round(rect.height * dpr));
+
+  const lw = activeGameInstance.logicalWidth;
+  const lh = activeGameInstance.logicalHeight;
+  const scale = Math.min(rect.width / lw, rect.height / lh);
+  const offX = (rect.width - lw * scale) / 2;
+  const offY = (rect.height - lh * scale) / 2;
+  canvasTransform = { scale, offX, offY, dpr, cssW: rect.width, cssH: rect.height };
+}
+
+function toLogicalCoords(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const cx = clientX - rect.left;
+  const cy = clientY - rect.top;
+  return {
+    x: (cx - canvasTransform.offX) / canvasTransform.scale,
+    y: (cy - canvasTransform.offY) / canvasTransform.scale,
+  };
+}
+
+function startGameLoop() {
+  stopGameLoop();
+  lastTs = performance.now();
+  const frame = (ts) => {
+    if (!activeGameInstance) return;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+
+    activeGameInstance.update(dt);
+
+    const { dpr, scale, offX, offY, cssW, cssH } = canvasTransform;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    ctx.save();
+    ctx.translate(offX, offY);
+    ctx.scale(scale, scale);
+    ctx.beginPath();
+    ctx.rect(0, 0, activeGameInstance.logicalWidth, activeGameInstance.logicalHeight);
+    ctx.clip();
+    activeGameInstance.render();
+    ctx.restore();
+
+    rafId = requestAnimationFrame(frame);
+  };
+  rafId = requestAnimationFrame(frame);
+}
+
+function stopGameLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+function launchGame(gameId, levelNum = null, options = {}) {
+  const meta = GAMES.find((g) => g.id === gameId);
+  if (!meta) return;
+
+  playClick();
+  activeGameMeta = meta;
+  isSandboxMode = Boolean(options.sandbox);
+  isDailyMode = Boolean(options.daily);
+
+  const gs = appState.games[gameId];
+  activeLevel = levelNum ?? Math.min(meta.playable, gs.unlocked || 1);
+
+  const gameApi = {
+    setBanner(html) {
+      gameBanner.innerHTML = html;
+    },
+    setControls(html, onClick) {
+      gameControls.innerHTML = html;
+      gameControls.querySelectorAll("button[data-act]").forEach((btn) => {
+        btn.addEventListener("click", () => onClick(btn.dataset.act));
+      });
+    },
+    showGuides: () => Boolean(appState.settings.guides),
+    toast: (msg) => showToast(msg),
+    onWin({ stars, score, title }) {
+      recordLevelResult(appState, meta.id, activeLevel, stars, score, meta.playable, isDailyMode);
+      resultBadge.textContent = isDailyMode ? "DAILY CHALLENGE CLEAR!" : "LEVEL CLEAR!";
+      resultStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+      resultTitle.textContent = title || "Level Complete!";
+      resultSub.textContent = `Score: ${score.toLocaleString()}${isDailyMode ? " • +1 Daily Badge!" : ""}`;
+      resultNextBtn.classList.toggle("hidden", activeLevel >= meta.playable && !isDailyMode);
+      resultNextBtn.textContent = activeLevel < meta.playable ? "Next Level" : "Done";
+      resultModal.classList.remove("hidden");
+    },
+    onLose({ message }) {
+      showToast(message || "Try again!", 3000);
+    },
+  };
+
+  activeGameInstance = meta.factory(ctx, gameApi);
+
+  // Switch views
+  hubHeader.classList.add("hidden");
+  gameHeader.classList.remove("hidden");
+  bottomNav.classList.add("hidden");
+
+  tabGamesView.classList.remove("active");
+  tabScoresView.classList.remove("active");
+  tabSandboxView.classList.remove("active");
+  gamePlayView.classList.add("active");
+  hintOverlay.classList.add("hidden");
+
+  gameHeaderTitle.textContent = isSandboxMode ? `${meta.name} Lab` : meta.name;
+  levelPillBtn.textContent = isSandboxMode
+    ? "Sandbox Mode"
+    : isDailyMode
+    ? `Daily • Lvl ${activeLevel}`
+    : `Level ${activeLevel}/${meta.playable}`;
+
+  activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
+
+  requestAnimationFrame(() => {
+    resizeCanvas();
+    startGameLoop();
+  });
+}
+
+function openLevelModal() {
+  if (!activeGameMeta || isSandboxMode) return;
+  playClick();
+  const gs = appState.games[activeGameMeta.id];
+  levelModalTitle.textContent = `${activeGameMeta.name} — Levels`;
+  let html = "";
+  for (let i = 1; i <= activeGameMeta.playable; i++) {
+    const unlocked = i <= (gs.unlocked || 1);
+    const stars = Number(gs.stars[i] || 0);
+    const cls = `level-tile${i === activeLevel ? " current" : ""}${unlocked ? "" : " locked"}`;
+    html += `
+      <button class="${cls}" type="button" data-lvl="${i}" ${unlocked ? "" : "disabled"}>
+        <span class="level-num">${unlocked ? i : "🔒"}</span>
+        <span class="level-tile-stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span>
+      </button>
+    `;
+  }
+  levelGrid.innerHTML = html;
+  levelModal.classList.remove("hidden");
+}
+
+// Event Wiring
+gamesGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-play]");
+  if (!btn) return;
+  launchGame(btn.dataset.play);
+});
+
+sandboxList.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-sandbox]");
+  if (!btn) return;
+  launchGame(btn.dataset.sandbox, 1, { sandbox: true });
+});
+
+navTabs.forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+summaryBar.addEventListener("click", () => {
+  const daily = getDailyChallenge();
+  launchGame(daily.gameId, daily.level, { daily: true });
+});
+
+quickPracticeTrigger.addEventListener("click", () => {
+  const daily = getDailyChallenge();
+  launchGame(daily.gameId, daily.level, { daily: true });
+});
+
+dismissBannerBtn.addEventListener("click", () => {
+  appState.bannerDismissed = true;
+  saveState(appState);
+  quickPracticeBanner.classList.add("hidden");
+});
+
+soundToggleBtn.addEventListener("click", () => {
+  appState.settings.sound = !appState.settings.sound;
+  setMuted(!appState.settings.sound);
+  saveState(appState);
+  updateSoundIcons();
+  if (appState.settings.sound) playClick();
+});
+
+trophyHeaderBtn.addEventListener("click", () => switchTab("scores"));
+
+settingsHeaderBtn.addEventListener("click", () => {
+  playClick();
+  updateSoundIcons();
+  settingsModal.classList.remove("hidden");
+});
+
+closeSettingsModal.addEventListener("click", () => settingsModal.classList.add("hidden"));
+settingsModal.addEventListener("click", (e) => {
+  if (e.target === settingsModal) settingsModal.classList.add("hidden");
+});
+
+settingSound.addEventListener("change", () => {
+  appState.settings.sound = settingSound.checked;
+  setMuted(!appState.settings.sound);
+  saveState(appState);
+  updateSoundIcons();
+});
+
+settingGuides.addEventListener("change", () => {
+  appState.settings.guides = settingGuides.checked;
+  saveState(appState);
+});
+
+testChimeBtn.addEventListener("click", () => playChime(Math.floor(Math.random() * 5)));
+
+resetProgressBtn.addEventListener("click", () => {
+  appState = resetAllProgress();
+  setMuted(!appState.settings.sound);
+  updateSoundIcons();
+  settingsModal.classList.add("hidden");
+  renderHub();
+  renderScoresTab();
+  showToast("Saved progress reset.");
+});
+
+backToMenuBtn.addEventListener("click", () => switchTab(isSandboxMode ? "sandbox" : "games"));
+
+levelPillBtn.addEventListener("click", openLevelModal);
+closeLevelModal.addEventListener("click", () => levelModal.classList.add("hidden"));
+levelModal.addEventListener("click", (e) => {
+  if (e.target === levelModal) levelModal.classList.add("hidden");
+});
+levelGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lvl]");
+  if (!btn || btn.disabled) return;
+  levelModal.classList.add("hidden");
+  activeLevel = Number(btn.dataset.lvl);
+  levelPillBtn.textContent = `Level ${activeLevel}/${activeGameMeta.playable}`;
+  hintOverlay.classList.add("hidden");
+  activeGameInstance.loadLevel(activeLevel - 1, false);
+});
+
+hintBtn.addEventListener("click", () => {
+  if (!activeGameInstance) return;
+  playClick();
+  if (hintOverlay.classList.contains("hidden")) {
+    hintOverlay.textContent = activeGameInstance.getHint();
+    hintOverlay.classList.remove("hidden");
+  } else {
+    hintOverlay.classList.add("hidden");
+  }
+});
+
+restartBtn.addEventListener("click", () => {
+  if (!activeGameInstance) return;
+  playClick();
+  hintOverlay.classList.add("hidden");
+  activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
+});
+
+resultReplayBtn.addEventListener("click", () => {
+  resultModal.classList.add("hidden");
+  activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
+});
+
+resultNextBtn.addEventListener("click", () => {
+  resultModal.classList.add("hidden");
+  if (activeLevel < activeGameMeta.playable) {
+    activeLevel += 1;
+    isDailyMode = false;
+    levelPillBtn.textContent = `Level ${activeLevel}/${activeGameMeta.playable}`;
+    activeGameInstance.loadLevel(activeLevel - 1, false);
+  } else {
+    switchTab("games");
+  }
+});
+
+resultMenuBtn.addEventListener("click", () => {
+  resultModal.classList.add("hidden");
+  switchTab("games");
+});
+
+// Unified Pointer Events for Mobile Touch & Desktop Mouse
+canvas.addEventListener("pointerdown", (e) => {
+  if (!activeGameInstance) return;
+  canvas.setPointerCapture?.(e.pointerId);
+  const pt = toLogicalCoords(e.clientX, e.clientY);
+  activeGameInstance.onPointerDown(pt.x, pt.y);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!activeGameInstance) return;
+  const pt = toLogicalCoords(e.clientX, e.clientY);
+  activeGameInstance.onPointerMove(pt.x, pt.y);
+});
+
+canvas.addEventListener("pointerup", (e) => {
+  if (!activeGameInstance) return;
+  const pt = toLogicalCoords(e.clientX, e.clientY);
+  activeGameInstance.onPointerUp(pt.x, pt.y);
+});
+
+canvas.addEventListener("pointercancel", (e) => {
+  if (!activeGameInstance) return;
+  const pt = toLogicalCoords(e.clientX, e.clientY);
+  activeGameInstance.onPointerUp(pt.x, pt.y);
+});
+
+window.addEventListener("resize", () => {
+  if (activeGameInstance) resizeCanvas();
+});
+
+// Register PWA Service Worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+// Boot
+updateSoundIcons();
+renderHub();
+renderScoresTab();
+renderSandboxTab();

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Physics Ground" />
+  <title>Physics Ground — 4-in-1 Physics Arcade</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HUB HEADER (shown on Arcade Games / High Scores / Sandbox tabs) -->
+    <header id="hubHeader" class="hub-header">
+      <div class="hub-title-block">
+        <h1 class="hub-title">PHYSICS GROUND</h1>
+        <p class="hub-subtitle">4-in-1 Physics Arcade</p>
+      </div>
+      <div class="hub-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle Sound">
+          <svg id="soundOnSvg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg id="soundOffSvg" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="trophyHeaderBtn" class="icon-btn" type="button" aria-label="High Scores" title="High Scores">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8zm0-6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="settingsHeaderBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- GAMEPLAY TOP BAR (shown when playing a game or sandbox) -->
+    <header id="gameHeader" class="game-header hidden">
+      <button id="backToMenuBtn" class="back-btn" type="button" aria-label="Back to Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+      <div class="game-header-center">
+        <div id="gameHeaderTitle" class="game-header-title">Lens &amp; Beam</div>
+        <button id="levelPillBtn" class="level-pill" type="button">Level 1/5</button>
+      </div>
+      <div class="game-header-right">
+        <button id="hintBtn" class="icon-btn-sm" type="button" aria-label="Hint" title="Show Hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18h6m-5 3h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="restartBtn" class="icon-btn-sm" type="button" aria-label="Restart Level" title="Restart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="main-content">
+      <!-- TAB 1: ARCADE GAMES HUB -->
+      <section id="tabGamesView" class="view active" aria-label="Arcade Games">
+        <button id="summaryBar" class="summary-bar" type="button">
+          <span class="summary-star">★</span>
+          <span id="summaryStarsText" class="summary-strong">Total Stars: 0 / 48</span>
+          <span class="summary-sep">|</span>
+          <span id="summaryDailyText" class="summary-daily">Daily Challenge: Active</span>
+        </button>
+
+        <div id="gamesGrid" class="games-grid"></div>
+
+        <div id="quickPracticeBanner" class="practice-banner">
+          <div class="practice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 3h6m-5 0v5.5L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="practice-copy" id="quickPracticeTrigger" role="button" tabindex="0">
+            <div class="practice-title">Quick Practice: Daily Sandbox Mode</div>
+            <div class="practice-sub" id="practiceSubText">Play daily challenge to earn bonus badges!</div>
+            <div class="practice-progress-track">
+              <div id="practiceProgressFill" class="practice-progress-fill" style="width: 28%;"></div>
+            </div>
+          </div>
+          <button id="dismissBannerBtn" class="practice-dismiss" type="button" aria-label="Dismiss banner">×</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: HIGH SCORES -->
+      <section id="tabScoresView" class="view" aria-label="High Scores">
+        <div class="section-card stats-overview">
+          <div class="stats-kpi">
+            <div class="stats-num" id="kpiTotalStars">0</div>
+            <div class="stats-label">Total Stars</div>
+          </div>
+          <div class="stats-kpi">
+            <div class="stats-num" id="kpiLevelsCleared">0</div>
+            <div class="stats-label">Levels Cleared</div>
+          </div>
+          <div class="stats-kpi">
+            <div class="stats-num" id="kpiBadges">0</div>
+            <div class="stats-label">Badges</div>
+          </div>
+        </div>
+        <div id="scoresList" class="scores-list"></div>
+      </section>
+
+      <!-- TAB 3: SANDBOX / LABS -->
+      <section id="tabSandboxView" class="view" aria-label="Sandbox and Labs">
+        <div class="section-card sandbox-intro">
+          <h2>Sandbox &amp; Physics Labs</h2>
+          <p>Experiment freely with optics, gravity orbits, rhythm pendulums, and truss bridges — no limits, no scores.</p>
+        </div>
+        <div id="sandboxList" class="sandbox-list"></div>
+      </section>
+
+      <!-- ACTIVE GAME VIEW -->
+      <section id="gamePlayView" class="view game-view" aria-label="Active Physics Game">
+        <div id="gameBanner" class="game-info-banner"></div>
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="gameCanvas"></canvas>
+          <div id="hintOverlay" class="hint-overlay hidden"></div>
+        </div>
+        <div id="gameControls" class="game-controls"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (3 Tabs) -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-tab active" data-tab="games" type="button" aria-current="page">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Arcade Games</span>
+      </button>
+      <button class="nav-tab" data-tab="scores" type="button">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8zm0-6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>High Scores</span>
+      </button>
+      <button class="nav-tab" data-tab="sandbox" type="button">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6m-5 0v5.5L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 8.5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M7.5 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Sandbox / Labs</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- LEVEL SELECT MODAL -->
+  <div id="levelModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="levelModalTitle">Select Level</h3>
+        <button id="closeLevelModal" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Settings</h3>
+        <button id="closeSettingsModal" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="settings-list">
+        <label class="settings-row">
+          <span>Sound Effects</span>
+          <input id="settingSound" type="checkbox" checked />
+        </label>
+        <label class="settings-row">
+          <span>Show Guide Grids</span>
+          <input id="settingGuides" type="checkbox" checked />
+        </label>
+        <button id="testChimeBtn" class="btn-secondary-full" type="button">Test Audio Chime</button>
+        <button id="resetProgressBtn" class="btn-danger-full" type="button">Reset Saved Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE / WIN MODAL -->
+  <div id="resultModal" class="modal-backdrop hidden">
+    <div class="modal-card result-card">
+      <div id="resultBadge" class="result-badge">LEVEL CLEAR!</div>
+      <div id="resultStars" class="result-stars">★★★</div>
+      <h3 id="resultTitle">Awesome Optics!</h3>
+      <p id="resultSub" class="result-sub">Score: 1,250</p>
+      <div class="result-actions">
+        <button id="resultReplayBtn" class="btn-outline-lg" type="button">Replay</button>
+        <button id="resultNextBtn" class="btn-primary-lg" type="button">Next Level</button>
+      </div>
+      <button id="resultMenuBtn" class="result-menu-link" type="button">Back to Arcade Menu</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
