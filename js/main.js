@@ -207,7 +207,6 @@ function renderScoresTab() {
     const cleared = Object.keys(gs.stars || {}).length;
     return `
       <div class="score-row">
-        <span class="score-dot" style="background:${g.color}"></span>
         <div class="score-info">
           <div class="score-name">${g.name}</div>
           <div class="score-meta">${cleared}/${g.playable} playable levels cleared</div>
