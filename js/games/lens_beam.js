@@ -1,5 +1,5 @@
 /* Lens & Beam — Real-time 2D ray-tracing optics puzzle game */
-import { playClick, playLaserHit, playWin } from "../audio.js";
+import { playGemPing, playLaserLock, playOpticsPlace, playOpticsRotate, playOpticsWin } from "../audio.js";
 
 const W = 360;
 const H = 460;
@@ -298,11 +298,11 @@ export function createLensBeamGame(ctx, api) {
     }
 
     if (hitGemsSet.size > lastHitGems) {
-      playLaserHit();
+      playGemPing(hitGemsSet.size - 1);
     }
     lastHitGems = hitGemsSet.size;
     if (targetHit && !prevTargetHit) {
-      playLaserHit();
+      playLaserLock();
     }
     prevTargetHit = targetHit;
     return targetHit;
@@ -337,27 +337,30 @@ export function createLensBeamGame(ctx, api) {
   }
 
   function onControlClick(act) {
-    playClick();
     const sel = elements.find((e) => e.id === selectedId);
-    if (act === "rot-l" && sel) sel.angle -= (5 * Math.PI) / 180;
-    else if (act === "rot-r" && sel) sel.angle += (5 * Math.PI) / 180;
-    else if (act === "rot-l2" && sel) sel.angle -= (15 * Math.PI) / 180;
-    else if (act === "rot-r2" && sel) sel.angle += (15 * Math.PI) / 180;
+    if (act === "rot-l" && sel) { sel.angle -= (5 * Math.PI) / 180; playOpticsRotate(); }
+    else if (act === "rot-r" && sel) { sel.angle += (5 * Math.PI) / 180; playOpticsRotate(); }
+    else if (act === "rot-l2" && sel) { sel.angle -= (15 * Math.PI) / 180; playOpticsRotate(); }
+    else if (act === "rot-r2" && sel) { sel.angle += (15 * Math.PI) / 180; playOpticsRotate(); }
     else if (act === "add-mirror") {
       const id = `m${nextSandboxId++}`;
       elements.push({ id, type: "mirror", x: 180, y: 200, angle: 0.35, len: 68 });
       selectedId = id;
+      playOpticsPlace();
     } else if (act === "add-lens") {
       const id = `l${nextSandboxId++}`;
       elements.push({ id, type: "lens", x: 180, y: 260, angle: Math.PI / 2, len: 84, f: 110 });
       selectedId = id;
+      playOpticsPlace();
     } else if (act === "add-prism") {
       const id = `p${nextSandboxId++}`;
       elements.push({ id, type: "prism", x: 210, y: 170, angle: 0, size: 46, bend: -0.68 });
       selectedId = id;
+      playOpticsPlace();
     } else if (act === "remove" && sel) {
       elements = elements.filter((e) => e.id !== selectedId);
       selectedId = elements[0]?.id || null;
+      playOpticsRotate();
     }
     traceRays();
     updateUI();
@@ -391,7 +394,7 @@ export function createLensBeamGame(ctx, api) {
       selectedId = hit.el.id;
       dragMode = hit.mode;
       dragOffset = { x: px - hit.el.x, y: py - hit.el.y };
-      playClick();
+      playOpticsPlace();
     } else if (sandbox && Math.hypot(px - level.target.x, py - level.target.y) < 30) {
       dragMode = "move-target";
     }
@@ -429,7 +432,7 @@ export function createLensBeamGame(ctx, api) {
         charge = Math.min(1, charge + dt * 1.9);
         if (charge >= 1) {
           won = true;
-          playWin();
+          playOpticsWin();
           const allGems = level.gems.length === 0 || hitGemsSet.size === level.gems.length;
           const stars = allGems ? 3 : hitGemsSet.size > 0 ? 2 : 1;
           const score = 500 + hitGemsSet.size * 250 + stars * 150;

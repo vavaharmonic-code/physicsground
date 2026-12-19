@@ -1,5 +1,5 @@
 /* Gravity Well — Orbital slingshot puzzle game with live trajectory preview */
-import { playBounce, playChime, playClick, playFail, playLaunch, playWin } from "../audio.js";
+import { playOrbitCheckpoint, playOrbitWin, playProbeCrash, playProbeLaunch, playSlingshotWhoosh } from "../audio.js";
 
 const W = 360;
 const H = 460;
@@ -160,7 +160,7 @@ export function createGravityWellGame(ctx, api) {
   }
 
   function onControlClick(act) {
-    playClick();
+    playSlingshotWhoosh();
     if (act === "tool-launch") sandboxTool = "launch";
     else if (act === "tool-planet") sandboxTool = "planet";
     else if (act === "clear-planets") planets = [];
@@ -228,7 +228,7 @@ export function createGravityWellGame(ctx, api) {
           ring: planets.length % 2 === 1,
         });
       }
-      playClick();
+      playSlingshotWhoosh();
       updateUI();
       return;
     }
@@ -260,7 +260,7 @@ export function createGravityWellGame(ctx, api) {
     probe.active = true;
     trail = [{ x: probe.x, y: probe.y }];
     shots += 1;
-    playLaunch();
+    playProbeLaunch();
     updateUI();
   }
 
@@ -280,8 +280,7 @@ export function createGravityWellGame(ctx, api) {
       // Planet collision
       for (const p of planets) {
         if (Math.hypot(probe.x - p.x, probe.y - p.y) <= p.r + 6) {
-          playBounce(0.9);
-          playFail();
+          playProbeCrash();
           resetProbe();
           return;
         }
@@ -291,7 +290,7 @@ export function createGravityWellGame(ctx, api) {
       level.checkpoints.forEach((cp, idx) => {
         if (!checkpointsHit.has(idx) && Math.hypot(probe.x - cp.x, probe.y - cp.y) <= 22) {
           checkpointsHit.add(idx);
-          playChime(idx + 1);
+          playOrbitCheckpoint(idx);
           updateUI();
         }
       });
@@ -300,7 +299,7 @@ export function createGravityWellGame(ctx, api) {
       if (!sandbox && Math.hypot(probe.x - level.goal.x, probe.y - level.goal.y) <= level.goal.r + 6) {
         won = true;
         probe.active = false;
-        playWin();
+        playOrbitWin();
         const allCp = level.checkpoints.length === 0 || checkpointsHit.size === level.checkpoints.length;
         const stars = allCp && shots <= 3 ? 3 : allCp || checkpointsHit.size > 0 ? 2 : 1;
         const score = 600 + checkpointsHit.size * 250 + Math.max(0, 4 - shots) * 150;
@@ -310,7 +309,7 @@ export function createGravityWellGame(ctx, api) {
 
       // Out of bounds
       if (probe.x < -50 || probe.x > W + 50 || probe.y < -50 || probe.y > H + 50) {
-        playFail();
+        playProbeCrash();
         resetProbe();
         return;
       }

@@ -1,5 +1,5 @@
 /* Bridge Snap — Lightweight Verlet physics truss bridge builder & stress test */
-import { playClick, playFail, playSnap, playWin } from "../audio.js";
+import { playBeamErase, playBeamPlace, playBridgeCollapse, playBridgeWin, playSnap, playStressCreak, playTruckStart } from "../audio.js";
 
 const W = 360;
 const H = 460;
@@ -71,6 +71,7 @@ export function createBridgeSnapGame(ctx, api) {
   let truck = null;
   let particles = [];
   let snappedCount = 0;
+  let lastCreakTime = 0;
   let won = false;
   let failed = false;
   let sandboxWeight = 1.2;
@@ -228,13 +229,13 @@ export function createBridgeSnapGame(ctx, api) {
   }
 
   function onControlClick(act) {
-    playClick();
-    if (act === "tool-road") tool = "road";
-    else if (act === "tool-steel") tool = "steel";
-    else if (act === "tool-erase") tool = "erase";
+    if (act === "tool-road") { tool = "road"; playBeamPlace("road"); }
+    else if (act === "tool-steel") { tool = "steel"; playBeamPlace("steel"); }
+    else if (act === "tool-erase") { tool = "erase"; playBeamErase(); }
     else if (act === "cycle-wt") {
       sandboxWeight = sandboxWeight < 1.3 ? 1.5 : sandboxWeight < 1.9 ? 2.2 : 1.0;
       truck.weight = sandboxWeight;
+      playBeamPlace("steel");
     } else if (act === "test") {
       mode = "test";
       won = false;
@@ -252,7 +253,9 @@ export function createBridgeSnapGame(ctx, api) {
       }
       resetTruck();
       truck.driving = true;
+      playTruckStart();
     } else if (act === "stop") {
+      playBeamErase();
       resetToBuildMode();
       return;
     }
@@ -306,7 +309,7 @@ export function createBridgeSnapGame(ctx, api) {
       return;
     }
     struts.push(strut);
-    playClick();
+    playBeamPlace(tool);
     updateUI();
   }
 
@@ -321,7 +324,7 @@ export function createBridgeSnapGame(ctx, api) {
       });
       if (idx >= 0) {
         struts.splice(idx, 1);
-        playClick();
+        playBeamErase();
         updateUI();
       }
       return;
@@ -405,7 +408,7 @@ export function createBridgeSnapGame(ctx, api) {
     // Check failure (truck fell into canyon)
     if (truck.y > H + 10) {
       failed = true;
-      playFail();
+      playBridgeCollapse();
       api.onLose({ message: "Bridge collapsed! Add more steel triangles under high-stress beams." });
       resetToBuildMode();
       return;
@@ -414,7 +417,7 @@ export function createBridgeSnapGame(ctx, api) {
     // Check win (reached right cliff flag)
     if (!sandbox && truck.x >= level.rightCliff + 28) {
       won = true;
-      playWin();
+      playBridgeWin();
       const budgetRatio = spentBudget() / level.budget;
       const stars = snappedCount === 0 && budgetRatio <= 0.85
         ? 3
@@ -468,6 +471,10 @@ export function createBridgeSnapGame(ctx, api) {
 
         if (iter === 13) {
           s.stress = Math.min(1.2, strain / s.maxStrain);
+          if (s.stress >= 0.82 && s.stress < 1.0 && performance.now() - lastCreakTime > 380) {
+            lastCreakTime = performance.now();
+            playStressCreak();
+          }
           if (s.stress >= 1.0) {
             s.broken = true;
             snappedCount += 1;

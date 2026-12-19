@@ -91,11 +91,6 @@ const sandboxList = document.getElementById("sandboxList");
 const summaryBar = document.getElementById("summaryBar");
 const summaryStarsText = document.getElementById("summaryStarsText");
 const summaryDailyText = document.getElementById("summaryDailyText");
-const quickPracticeBanner = document.getElementById("quickPracticeBanner");
-const quickPracticeTrigger = document.getElementById("quickPracticeTrigger");
-const dismissBannerBtn = document.getElementById("dismissBannerBtn");
-const practiceProgressFill = document.getElementById("practiceProgressFill");
-const practiceSubText = document.getElementById("practiceSubText");
 
 const kpiTotalStars = document.getElementById("kpiTotalStars");
 const kpiLevelsCleared = document.getElementById("kpiLevelsCleared");
@@ -173,13 +168,6 @@ function renderHub() {
     ? "Daily Challenge: Cleared!"
     : "Daily Challenge: Active";
 
-  quickPracticeBanner.classList.toggle("hidden", appState.bannerDismissed);
-  const pct = Math.min(100, Math.round((totalStars / 48) * 100));
-  practiceProgressFill.style.width = `${Math.max(12, pct)}%`;
-  practiceSubText.textContent = appState.daily.completed
-    ? `Daily badge earned! (${appState.daily.badges} total)`
-    : "Play daily challenge to earn bonus badges!";
-
   gamesGrid.innerHTML = GAMES.map((g) => {
     const gs = appState.games[g.id];
     const unlocked = Math.min(g.playable, gs.unlocked || 1);
@@ -248,7 +236,6 @@ function renderSandboxTab() {
 }
 
 function switchTab(tab) {
-  playClick();
   activeTab = tab;
   stopGameLoop();
   activeGameMeta = null;
@@ -340,7 +327,6 @@ function launchGame(gameId, levelNum = null, options = {}) {
   const meta = GAMES.find((g) => g.id === gameId);
   if (!meta) return;
 
-  playClick();
   activeGameMeta = meta;
   isSandboxMode = Boolean(options.sandbox);
   isDailyMode = Boolean(options.daily);
@@ -405,7 +391,6 @@ function launchGame(gameId, levelNum = null, options = {}) {
 
 function openLevelModal() {
   if (!activeGameMeta || isSandboxMode) return;
-  playClick();
   const gs = appState.games[activeGameMeta.id];
   levelModalTitle.textContent = `${activeGameMeta.name} — Levels`;
   let html = "";
@@ -446,29 +431,16 @@ summaryBar.addEventListener("click", () => {
   launchGame(daily.gameId, daily.level, { daily: true });
 });
 
-quickPracticeTrigger.addEventListener("click", () => {
-  const daily = getDailyChallenge();
-  launchGame(daily.gameId, daily.level, { daily: true });
-});
-
-dismissBannerBtn.addEventListener("click", () => {
-  appState.bannerDismissed = true;
-  saveState(appState);
-  quickPracticeBanner.classList.add("hidden");
-});
-
 soundToggleBtn.addEventListener("click", () => {
   appState.settings.sound = !appState.settings.sound;
   setMuted(!appState.settings.sound);
   saveState(appState);
   updateSoundIcons();
-  if (appState.settings.sound) playClick();
 });
 
 trophyHeaderBtn.addEventListener("click", () => switchTab("scores"));
 
 settingsHeaderBtn.addEventListener("click", () => {
-  playClick();
   updateSoundIcons();
   settingsModal.classList.remove("hidden");
 });
@@ -521,7 +493,6 @@ levelGrid.addEventListener("click", (e) => {
 
 hintBtn.addEventListener("click", () => {
   if (!activeGameInstance) return;
-  playClick();
   if (hintOverlay.classList.contains("hidden")) {
     hintOverlay.textContent = activeGameInstance.getHint();
     hintOverlay.classList.remove("hidden");
@@ -532,7 +503,6 @@ hintBtn.addEventListener("click", () => {
 
 restartBtn.addEventListener("click", () => {
   if (!activeGameInstance) return;
-  playClick();
   hintOverlay.classList.add("hidden");
   activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
 });

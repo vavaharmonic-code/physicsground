@@ -1,5 +1,5 @@
 /* Pendulum Rhythm — Momentum & beat-timing musical physics arcade */
-import { playBeatTick, playBounce, playChime, playClick, playFail, playWin } from "../audio.js";
+import { playBeatTick, playChime, playCradleStrike, playPendulumRelease, playRhythmMiss, playRhythmWin } from "../audio.js";
 
 const W = 360;
 const H = 460;
@@ -172,7 +172,7 @@ export function createPendulumRhythmGame(ctx, api) {
     const len = level.length;
     bob.vx = omega * len * Math.cos(theta) * 0.72;
     bob.vy = -omega * len * Math.sin(theta) * 0.45 + 95;
-    playClick();
+    playPendulumRelease();
   }
 
   function onControlClick(act) {
@@ -214,11 +214,11 @@ export function createPendulumRhythmGame(ctx, api) {
       spawnFloat(hitX, hitY - 26, "GOOD! +150", "#CCFBF1");
       spawnRipple(hitX, hitY, "#5EEAD4");
     }
-    playChime(hits);
+    playChime(hits, onBeat);
 
     if (!sandbox && hits >= level.hitsNeeded) {
       won = true;
-      playWin();
+      playRhythmWin();
       const stars = misses === 0 && perfects >= Math.ceil(level.hitsNeeded / 2)
         ? 3
         : misses <= 1
@@ -231,7 +231,7 @@ export function createPendulumRhythmGame(ctx, api) {
 
   function registerMiss() {
     misses += 1;
-    playFail();
+    playRhythmMiss();
     spawnFloat(bob.x, Math.min(H - 50, bob.y - 16), "MISS", "#FCA5A5");
     if (!sandbox && misses >= level.maxMisses) {
       api.onLose({ message: "Out of misses! Watch the beat ring and release slightly earlier." });
@@ -291,7 +291,7 @@ export function createPendulumRhythmGame(ctx, api) {
       if (level.cradle && !cradleBob.active && Math.hypot(bob.x - cradleBob.x, bob.y - cradleBob.y) <= 30) {
         cradleBob.active = true;
         cradleBob.vx = (bob.vx * 0.85) + (Math.abs(bob.vx) < 20 ? 150 : 0);
-        playBounce(0.7);
+        playCradleStrike();
         spawnRipple(cradleBob.x, cradleBob.y, "#A7F3D0");
         registerHit(target.x, target.y);
         resetSwing();
