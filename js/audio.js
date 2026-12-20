@@ -223,3 +223,264 @@ export function playLaserHit() { playGemPing(0); }
 export function playLaunch() { playProbeLaunch(); }
 export function playFail() { playRhythmMiss(); }
 export function playWin() { playOpticsWin(); }
+
+// ============================================================
+// PROCEDURAL BACKGROUND MUSIC — Unique Soundtrack per Game
+// Uses a warm DynamicsCompressor + soft echo/delay reverb bus
+// ============================================================
+let musicTimer = null;
+let musicBus = null;
+let activeMusicGame = null;
+let musicStep = 0;
+
+function ensureMusicBus() {
+  const ctx = getCtx();
+  if (!ctx) return null;
+  if (!musicBus) {
+    const master = ctx.createGain();
+    master.gain.value = 0.34;
+
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
+
+    const delay = ctx.createDelay(0.6);
+    delay.delayTime.value = 0.28;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.28;
+    const wet = ctx.createGain();
+    wet.gain.value = 0.24;
+
+    const dry = ctx.createGain();
+    dry.gain.value = 0.9;
+
+    master.connect(dry);
+    master.connect(delay);
+    delay.connect(fb);
+    fb.connect(delay);
+    delay.connect(wet);
+    dry.connect(comp);
+    wet.connect(comp);
+    comp.connect(ctx.destination);
+
+    musicBus = { ctx, input: master, gain: master };
+  }
+  return musicBus;
+}
+
+function mNote(freq, dur, type = "sine", vol = 0.14, attack = 0.02, cutoff = 2800) {
+  const bus = ensureMusicBus();
+  if (!bus || muted) return;
+  const ctx = bus.ctx;
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const g = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(cutoff, now);
+
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(attack + 0.04, dur));
+
+  osc.connect(filter);
+  filter.connect(g);
+  g.connect(bus.input);
+
+  osc.start(now);
+  osc.stop(now + dur + 0.05);
+}
+
+function mChord(freqs, dur, type = "triangle", vol = 0.045, cutoff = 1100) {
+  freqs.forEach((f) => mNote(f, dur, type, vol, 0.22, cutoff));
+}
+
+function mTick(freq = 1800, dur = 0.035, vol = 0.025) {
+  const bus = ensureMusicBus();
+  if (!bus || muted) return;
+  const ctx = bus.ctx;
+  const now = ctx.currentTime;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = freq;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, now);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  src.connect(filter);
+  filter.connect(g);
+  g.connect(bus.input);
+  src.start(now);
+  src.stop(now + dur + 0.02);
+}
+
+const SOUNDTRACKS = {
+  // 1. Lens & Beam — Dreamy Crystalline Lydian Ambient (86 BPM)
+  lens: {
+    stepMs: 348,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [174.61, 220.0, 261.63, 329.63], // Fmaj7
+        [164.81, 196.0, 246.94, 293.66], // Em7
+        [146.83, 174.61, 220.0, 261.63], // Dm7
+        [130.81, 164.81, 196.0, 246.94], // Cmaj7
+      ];
+      const arps = [
+        [523.25, 659.25, 783.99, 698.46, 523.25, 659.25, 987.77, 783.99],
+        [493.88, 587.33, 659.25, 783.99, 587.33, 493.88, 659.25, 739.99],
+        [440.0, 523.25, 659.25, 587.33, 440.0, 523.25, 698.46, 659.25],
+        [392.0, 493.88, 523.25, 659.25, 493.88, 392.0, 659.25, 523.25],
+      ];
+      if (beat === 0) {
+        mChord(chords[bar], 2.75, "sine", 0.055, 900);
+        mNote(chords[bar][0] / 2, 2.5, "sine", 0.1, 0.18, 420);
+      }
+      if (beat % 2 === 0 || beat === 5 || beat === 7) {
+        mNote(arps[bar][beat], 0.85, "sine", 0.068, 0.015, 3200);
+      }
+      if (beat === 3) {
+        mNote(arps[bar][6] * 1.5, 0.65, "triangle", 0.025, 0.01, 4000);
+      }
+    },
+  },
+
+  // 2. Gravity Well — Deep Ethereal Space Synth (68 BPM)
+  gravity: {
+    stepMs: 440,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [110.0, 164.81, 220.0, 261.63], // Am
+        [87.31, 130.81, 174.61, 220.0], // F
+        [130.81, 196.0, 261.63, 329.63], // C
+        [98.0, 146.83, 196.0, 246.94],  // G
+      ];
+      const pings = [
+        [440.0, 523.25, 659.25, 523.25],
+        [349.23, 440.0, 523.25, 659.25],
+        [523.25, 659.25, 783.99, 659.25],
+        [392.0, 493.88, 587.33, 493.88],
+      ];
+      if (beat === 0) {
+        mChord(chords[bar], 3.5, "sawtooth", 0.028, 520);
+        mNote(chords[bar][0] / 2, 3.3, "sine", 0.13, 0.4, 240);
+      }
+      if (beat === 2 || beat === 5 || beat === 7) {
+        const idx = beat === 2 ? 0 : beat === 5 ? 1 : 2;
+        mNote(pings[bar][idx], 1.25, "sine", 0.055, 0.04, 2400);
+      }
+      if (beat === 4) {
+        mNote(pings[bar][3] * 1.5, 1.4, "triangle", 0.028, 0.06, 2200);
+      }
+    },
+  },
+
+  // 3. Pendulum Rhythm — Warm Kalimba / Marimba Groove (100 BPM)
+  pendulum: {
+    stepMs: 300,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const bass = [130.81, 110.0, 174.61, 196.0]; // C A F G
+      const melody = [
+        [523.25, 0, 659.25, 587.33, 0, 783.99, 659.25, 0],
+        [440.0, 0, 523.25, 659.25, 0, 523.25, 440.0, 0],
+        [349.23, 440.0, 0, 523.25, 659.25, 0, 523.25, 440.0],
+        [392.0, 0, 493.88, 587.33, 0, 659.25, 587.33, 493.88],
+      ];
+      if (beat === 0 || beat === 4) {
+        mNote(bass[bar], 0.42, "triangle", 0.11, 0.01, 700);
+      }
+      if (beat === 2 || beat === 6) {
+        mNote(bass[bar] * 1.5, 0.25, "sine", 0.05, 0.01, 900);
+      }
+      const n = melody[bar][beat];
+      if (n > 0) {
+        mNote(n, 0.34, "sine", 0.075, 0.008, 2800);
+        mNote(n * 2, 0.16, "triangle", 0.02, 0.006, 3600);
+      }
+      if (beat % 2 === 1) mTick(3400, 0.025, 0.018);
+    },
+  },
+
+  // 4. Bridge Snap — Cheerful Acoustic Workshop Groove (108 BPM)
+  bridge: {
+    stepMs: 278,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [196.0, 246.94, 293.66], // G
+        [146.83, 220.0, 293.66], // D
+        [164.81, 196.0, 246.94], // Em
+        [130.81, 196.0, 261.63], // C
+      ];
+      const bassWalk = [
+        [98.0, 123.47, 146.83, 123.47],
+        [73.42, 110.0, 146.83, 110.0],
+        [82.41, 98.0, 123.47, 98.0],
+        [65.41, 98.0, 130.81, 98.0],
+      ];
+      if (beat % 2 === 0) {
+        mNote(bassWalk[bar][beat / 2], 0.34, "triangle", 0.115, 0.01, 620);
+      }
+      if (beat === 1 || beat === 3 || beat === 6) {
+        mChord(chords[bar], 0.24, "triangle", 0.042, 1600);
+      }
+      if (beat === 0 || beat === 4) {
+        mNote(chords[bar][2] * 2, 0.28, "sine", 0.055, 0.01, 2600);
+      }
+      if (beat === 2 || beat === 6) {
+        mTick(2400, 0.032, 0.025);
+      } else {
+        mTick(4200, 0.018, 0.012);
+      }
+    },
+  },
+};
+
+export function startGameMusic(gameId) {
+  stopGameMusic();
+  const track = SOUNDTRACKS[gameId];
+  if (!track) return;
+  activeMusicGame = gameId;
+  musicStep = 0;
+
+  if (!muted) {
+    ensureMusicBus();
+    track.play(musicStep++);
+  }
+
+  musicTimer = setInterval(() => {
+    if (muted || activeMusicGame !== gameId) return;
+    track.play(musicStep++);
+  }, track.stepMs);
+}
+
+export function stopGameMusic() {
+  if (musicTimer !== null) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+  activeMusicGame = null;
+}
+
+export function syncMusicMute(isMutedNow) {
+  muted = Boolean(isMutedNow);
+  if (musicBus && musicBus.ctx) {
+    musicBus.gain.gain.setTargetAtTime(muted ? 0.0001 : 0.34, musicBus.ctx.currentTime, 0.08);
+  }
+}

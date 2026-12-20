@@ -9,7 +9,7 @@ import {
   resetAllProgress,
   saveState,
 } from "./storage.js";
-import { playChime, playClick, setMuted } from "./audio.js";
+import { playChime, setMuted, startGameMusic, stopGameMusic, syncMusicMute } from "./audio.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
 import { createGravityWellGame } from "./games/gravity_well.js";
@@ -96,6 +96,7 @@ const kpiTotalStars = document.getElementById("kpiTotalStars");
 const kpiLevelsCleared = document.getElementById("kpiLevelsCleared");
 const kpiBadges = document.getElementById("kpiBadges");
 
+const shareHeaderBtn = document.getElementById("shareHeaderBtn");
 const soundToggleBtn = document.getElementById("soundToggleBtn");
 const soundOnSvg = document.getElementById("soundOnSvg");
 const soundOffSvg = document.getElementById("soundOffSvg");
@@ -237,6 +238,7 @@ function renderSandboxTab() {
 function switchTab(tab) {
   activeTab = tab;
   stopGameLoop();
+  stopGameMusic();
   activeGameMeta = null;
   activeGameInstance = null;
 
@@ -381,6 +383,7 @@ function launchGame(gameId, levelNum = null, options = {}) {
     : `Level ${activeLevel}/${meta.playable}`;
 
   activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
+  startGameMusic(meta.id);
 
   requestAnimationFrame(() => {
     resizeCanvas();
@@ -430,11 +433,36 @@ summaryBar.addEventListener("click", () => {
   launchGame(daily.gameId, daily.level, { daily: true });
 });
 
+shareHeaderBtn.addEventListener("click", async () => {
+  const shareUrl = "https://physicsground.vercel.app";
+  const shareData = {
+    title: "Physics Ground — 4-in-1 Physics Arcade",
+    text: "Check out Physics Ground! Play Lens & Beam, Gravity Well, Pendulum Rhythm & Bridge Snap.",
+    url: shareUrl,
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    showToast("Link copied! Share with your friends.");
+  } catch {
+    showToast(shareUrl, 4000);
+  }
+});
+
 soundToggleBtn.addEventListener("click", () => {
   appState.settings.sound = !appState.settings.sound;
   setMuted(!appState.settings.sound);
+  syncMusicMute(!appState.settings.sound);
   saveState(appState);
   updateSoundIcons();
+  if (appState.settings.sound && activeGameMeta) startGameMusic(activeGameMeta.id);
 });
 
 trophyHeaderBtn.addEventListener("click", () => switchTab("scores"));
@@ -452,8 +480,10 @@ settingsModal.addEventListener("click", (e) => {
 settingSound.addEventListener("change", () => {
   appState.settings.sound = settingSound.checked;
   setMuted(!appState.settings.sound);
+  syncMusicMute(!appState.settings.sound);
   saveState(appState);
   updateSoundIcons();
+  if (appState.settings.sound && activeGameMeta) startGameMusic(activeGameMeta.id);
 });
 
 settingGuides.addEventListener("change", () => {

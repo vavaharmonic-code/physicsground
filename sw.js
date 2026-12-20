@@ -1,4 +1,4 @@
-const CACHE_NAME = "physics-ground-v3";
+const CACHE_NAME = "physics-ground-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,20 +31,21 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first strategy so live updates always show immediately on refresh
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached ||
-      fetch(event.request)
-        .then((resp) => {
-          if (resp.ok && new URL(event.request.url).origin === self.location.origin) {
-            const clone = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-          }
-          return resp;
-        })
-        .catch(() => cached)
-    )
+    fetch(event.request)
+      .then((resp) => {
+        if (resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

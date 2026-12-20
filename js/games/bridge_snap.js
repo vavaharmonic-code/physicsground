@@ -121,7 +121,7 @@ export function createBridgeSnapGame(ctx, api) {
 
   function makeStrut(a, b, mat) {
     const restLen = Math.hypot(b.origX - a.origX, b.origY - a.origY);
-    return {
+  return {
       aId: a.id,
       bId: b.id,
       mat,
@@ -360,8 +360,9 @@ export function createBridgeSnapGame(ctx, api) {
   }
 
   function deckHeightAt(x) {
-    if (x <= level.leftCliff || x >= level.rightCliff) return { y: DECK_Y, supported: true };
+    if (x <= level.leftCliff || x >= level.rightCliff) return { y: DECK_Y, slope: 0, supported: true };
     let bestY = Infinity;
+    let bestSlope = 0;
     for (const s of struts) {
       if (s.broken || s.mat !== "road") continue;
       const a = getNode(s.aId);
@@ -372,10 +373,16 @@ export function createBridgeSnapGame(ctx, api) {
       if (x >= minX - 2 && x <= maxX + 2 && Math.abs(b.x - a.x) > 1) {
         const t = Math.max(0, Math.min(1, (x - a.x) / (b.x - a.x)));
         const y = a.y + (b.y - a.y) * t;
-        if (y < bestY) bestY = y;
+        if (y < bestY) {
+          bestY = y;
+          bestSlope = Math.atan2(b.y - a.y, b.x - a.x);
+          if (b.x < a.x) bestSlope = Math.atan2(a.y - b.y, a.x - b.x);
+        }
       }
     }
-    return bestY < Infinity ? { y: bestY, supported: true } : { y: DECK_Y, supported: false };
+    return bestY < Infinity
+      ? { y: bestY, slope: Math.max(-0.45, Math.min(0.45, bestSlope)), supported: true }
+      : { y: DECK_Y, slope: 0, supported: false };
   }
 
   function update(dt) {
@@ -400,9 +407,11 @@ export function createBridgeSnapGame(ctx, api) {
     if (support.supported && Math.abs(truck.y - (support.y - 12)) < 26) {
       truck.y = support.y - 12;
       truck.vy = 0;
+      truck.angle += (support.slope - truck.angle) * 0.25;
     } else {
       truck.vy += 420 * cDt;
       truck.y += truck.vy * cDt;
+      truck.angle = Math.min(0.65, truck.angle + cDt * 0.9);
     }
 
     // Check failure (truck fell into canyon)
@@ -630,32 +639,8 @@ export function createBridgeSnapGame(ctx, api) {
       ctx.stroke();
     }
 
-    // Truck
-    ctx.save();
-    ctx.translate(truck.x, truck.y);
-    ctx.fillStyle = "#FDE68A";
-    ctx.strokeStyle = "#7C2D12";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.roundRect(-18, -14, 24, 15, 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#EF4444";
-    ctx.beginPath();
-    ctx.moveTo(6, -10);
-    ctx.lineTo(16, -10);
-    ctx.lineTo(20, -4);
-    ctx.lineTo(20, 1);
-    ctx.lineTo(6, 1);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#1E293B";
-    ctx.beginPath();
-    ctx.arc(-9, 3, 5, 0, Math.PI * 2);
-    ctx.arc(12, 3, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    // Shaded 3D Cargo Van with depth faces, windshield glare, headlight cone & spinning alloy wheels
+    draw3DVan(ctx, truck);
 
     // Snap spark particles
     for (const p of particles) {
@@ -666,6 +651,199 @@ export function createBridgeSnapGame(ctx, api) {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+  }
+
+  function draw3DVan(c, v) {
+    const bounce = v.driving ? Math.sin(v.x * 0.32) * 0.9 : 0;
+    const wheelRot = v.x * 0.14;
+
+    c.save();
+    c.translate(v.x, v.y + bounce);
+    c.rotate(v.angle || 0);
+
+    // Soft grounded contact shadow
+    c.fillStyle = "rgba(15, 23, 42, 0.25)";
+    c.beginPath();
+    c.ellipse(0, 10, 26, 4.2, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Subtle headlight cone when driving
+    if (v.driving) {
+      const beam = c.createLinearGradient(23, 0, 62, 6);
+      beam.addColorStop(0, "rgba(254, 240, 138, 0.5)");
+      beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+      c.fillStyle = beam;
+      c.beginPath();
+      c.moveTo(23, -4);
+      c.lineTo(62, -11);
+      c.lineTo(62, 11);
+      c.lineTo(23, 4);
+      c.closePath();
+      c.fill();
+    }
+
+    // Back-wheel shadow depth (3D parallax)
+    c.fillStyle = "#0F172A";
+    c.beginPath();
+    c.arc(-14, 5, 5.2, 0, Math.PI * 2);
+    c.arc(12, 5, 5.2, 0, Math.PI * 2);
+    c.fill();
+
+    // 3D Roof & Top Bevel Face (gives true isometric depth)
+    const roofGrad = c.createLinearGradient(-24, -22, 18, -14);
+    roofGrad.addColorStop(0, "#FFFFFF");
+    roofGrad.addColorStop(1, "#CBD5E1");
+    c.fillStyle = roofGrad;
+    c.beginPath();
+    c.moveTo(-25, -13);
+    c.lineTo(-19, -20);
+    c.lineTo(10, -20);
+    c.lineTo(16, -13);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = "#94A3B8";
+    c.lineWidth = 0.8;
+    c.stroke();
+
+    // Roof AC / Cargo Rack pod
+    c.fillStyle = "#E2E8F0";
+    c.strokeStyle = "#64748B";
+    c.lineWidth = 0.9;
+    c.beginPath();
+    c.roundRect(-14, -23.5, 13, 4.5, 1.5);
+    c.fill();
+    c.stroke();
+
+    // Side Body (Main 3D Shaded Metallic Panel)
+    const bodyGrad = c.createLinearGradient(0, -14, 0, 7);
+    bodyGrad.addColorStop(0, "#F8FAFC");
+    bodyGrad.addColorStop(0.55, "#E2E8F0");
+    bodyGrad.addColorStop(1, "#94A3B8");
+    c.fillStyle = bodyGrad;
+    c.beginPath();
+    c.moveTo(-25, -13);
+    c.lineTo(11, -13);
+    c.lineTo(19, -4);
+    c.lineTo(24, -1);
+    c.lineTo(24, 6);
+    c.lineTo(-25, 6);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = "#475569";
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    // Racing / Delivery Accent Stripe (Royal Blue + Orange accent)
+    const stripeGrad = c.createLinearGradient(-25, 0, 24, 0);
+    stripeGrad.addColorStop(0, "#EA580C");
+    stripeGrad.addColorStop(0.55, "#F97316");
+    stripeGrad.addColorStop(1, "#2563EB");
+    c.fillStyle = stripeGrad;
+    c.fillRect(-24.5, -2.5, 48, 3.8);
+
+    // Recessed Side Cargo Panel Seam
+    c.strokeStyle = "rgba(71, 85, 105, 0.35)";
+    c.lineWidth = 0.9;
+    c.beginPath();
+    c.moveTo(-3, -12.5);
+    c.lineTo(-3, 5.5);
+    c.moveTo(-22, -10.5);
+    c.lineTo(-6, -10.5);
+    c.lineTo(-6, -4);
+    c.lineTo(-22, -4);
+    c.closePath();
+    c.stroke();
+
+    // Side Cab Window (dark tinted glass + sheen)
+    const winGrad = c.createLinearGradient(0, -11, 14, -4);
+    winGrad.addColorStop(0, "#0F172A");
+    winGrad.addColorStop(0.65, "#1E3A5F");
+    winGrad.addColorStop(1, "#38BDF8");
+    c.fillStyle = winGrad;
+    c.beginPath();
+    c.moveTo(0, -11);
+    c.lineTo(10, -11);
+    c.lineTo(15.5, -4);
+    c.lineTo(0, -4);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = "#334155";
+    c.lineWidth = 0.8;
+    c.stroke();
+
+    // Diagonal glass reflection
+    c.strokeStyle = "rgba(255,255,255,0.45)";
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(4, -10.5);
+    c.lineTo(1.5, -4.5);
+    c.stroke();
+
+    // Front Windshield depth slice
+    c.fillStyle = "#38BDF8";
+    c.globalAlpha = 0.55;
+    c.beginPath();
+    c.moveTo(11, -13);
+    c.lineTo(16, -13);
+    c.lineTo(20.5, -4);
+    c.lineTo(18.5, -4);
+    c.closePath();
+    c.fill();
+    c.globalAlpha = 1;
+
+    // Headlight & Taillight + Chrome Bumpers
+    c.fillStyle = "#FEF08A";
+    c.fillRect(21.5, -0.5, 3, 3.2);
+    c.fillStyle = "#EF4444";
+    c.fillRect(-25.5, -1, 2.2, 4.5);
+    c.fillStyle = "#64748B";
+    c.beginPath();
+    c.roundRect(19.5, 4.2, 5.8, 2.8, 1);
+    c.roundRect(-26, 4.2, 4.8, 2.6, 1);
+    c.fill();
+
+    // Recessed Wheel Arches
+    c.fillStyle = "#1E293B";
+    c.beginPath();
+    c.arc(-13, 6.2, 6.9, Math.PI, 0);
+    c.arc(13, 6.2, 6.9, Math.PI, 0);
+    c.fill();
+
+    // 3D Rotating Alloy Wheels
+    for (const wx of [-13, 13]) {
+      c.save();
+      c.translate(wx, 6.4);
+      // Outer tire
+      const tireGrad = c.createRadialGradient(-1.5, -1.5, 1, 0, 0, 6);
+      tireGrad.addColorStop(0, "#475569");
+      tireGrad.addColorStop(1, "#0F172A");
+      c.fillStyle = tireGrad;
+      c.beginPath();
+      c.arc(0, 0, 5.8, 0, Math.PI * 2);
+      c.fill();
+      // Alloy rim
+      c.rotate(wheelRot);
+      c.fillStyle = "#E2E8F0";
+      c.beginPath();
+      c.arc(0, 0, 3.1, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = "#475569";
+      c.lineWidth = 0.9;
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(Math.cos(a) * 3, Math.sin(a) * 3);
+        c.stroke();
+      }
+      c.fillStyle = "#1E293B";
+      c.beginPath();
+      c.arc(0, 0, 1, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    c.restore();
   }
 
   return {
