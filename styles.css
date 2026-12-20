@@ -277,11 +277,17 @@ body {
   color: #1E3A5F;
 }
 
-/* 2x2 Game Menu Grid — original crisp thumbnail & card sizing */
+/* 2x2 Game Menu Grid — original crisp thumbnail & card sizing, scrolls smoothly inside locked viewport */
 .games-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 11px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 6px;
 }
 
 .game-card {
@@ -317,6 +323,38 @@ body {
 }
 .card-header.bridge {
   background: linear-gradient(135deg, #EA580C 0%, #FB923C 100%);
+}
+.card-header.echo {
+  background: linear-gradient(135deg, #0B1020 0%, #1E3A8A 100%);
+}
+.card-header.magnet {
+  background: linear-gradient(135deg, #B91C1C 0%, #1976D2 100%);
+}
+.card-header.glider {
+  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+}
+.card-header.chain {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+}
+
+.icon-btn-sm.torch-active {
+  background: #FEF3C7;
+  color: #D97706;
+  box-shadow: inset 0 0 0 1.5px #F59E0B;
+}
+
+.screen-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  z-index: 4;
+  animation: pgFlashOut 0.22s ease-out forwards;
+}
+
+@keyframes pgFlashOut {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
 }
 
 .card-title {

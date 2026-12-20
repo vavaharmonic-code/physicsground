@@ -1,7 +1,7 @@
 {
   "name": "Physics Ground",
   "short_name": "Physics Ground",
-  "description": "4-in-1 Physics Arcade featuring Lens & Beam, Gravity Well, Pendulum Rhythm, and Bridge Snap.",
+  "description": "8-in-1 Physics Arcade featuring Lens & Beam, Gravity Well, Pendulum Rhythm, Bridge Snap, Echo Pulse, Magnet Shift, Paper Glider & Fan, and Chain Reaction Box.",
   "start_url": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],

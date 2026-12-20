@@ -10,11 +10,16 @@ import {
   saveState,
 } from "./storage.js";
 import { playChime, setMuted, startGameMusic, stopGameMusic, syncMusicMute } from "./audio.js";
+import { disableTorchSync, enableTorchSync, getTorchStatus } from "./utils/torchSync.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
 import { createGravityWellGame } from "./games/gravity_well.js";
 import { createPendulumRhythmGame } from "./games/pendulum_rhythm.js";
 import { createBridgeSnapGame } from "./games/bridge_snap.js";
+import { createEchoPulseGame } from "./games/echo_pulse.js";
+import { createMagnetShiftGame } from "./games/magnet_shift.js";
+import { createPaperGliderGame } from "./games/paper_glider.js";
+import { createChainReactionGame } from "./games/chain_reaction.js";
 
 const GAMES = [
   {
@@ -56,6 +61,46 @@ const GAMES = [
     playable: 5,
     sandboxDesc: "Unlimited budget truss lab with variable truck weight.",
     factory: createBridgeSnapGame,
+  },
+  {
+    id: "echo",
+    name: "Echo Pulse",
+    tag: "ACOUSTICS • REFLECTION",
+    color: "#1E3A8A",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Dark chamber acoustic reflection with optional phone flash sync.",
+    factory: createEchoPulseGame,
+  },
+  {
+    id: "magnet",
+    name: "Magnet Shift",
+    tag: "MAGNETIC • FIELDS",
+    color: "#1976D2",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Toggle N/S polarity to curve metal spheres around hazards.",
+    factory: createMagnetShiftGame,
+  },
+  {
+    id: "glider",
+    name: "Paper Glider & Fan",
+    tag: "AERO • LIFT & WIND",
+    color: "#0284C7",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Tune fan angles and wind speed to guide your paper glider.",
+    factory: createPaperGliderGame,
+  },
+  {
+    id: "chain",
+    name: "Chain Reaction Box",
+    tag: "MOMENTUM • SANDBOX",
+    color: "#D97706",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Arrange ramps, springs & dominoes to trip the goal switch.",
+    factory: createChainReactionGame,
   },
 ];
 
@@ -106,11 +151,13 @@ const settingsHeaderBtn = document.getElementById("settingsHeaderBtn");
 const backToMenuBtn = document.getElementById("backToMenuBtn");
 const gameHeaderTitle = document.getElementById("gameHeaderTitle");
 const levelPillBtn = document.getElementById("levelPillBtn");
+const torchToggleBtn = document.getElementById("torchToggleBtn");
 const hintBtn = document.getElementById("hintBtn");
 const restartBtn = document.getElementById("restartBtn");
 const gameBanner = document.getElementById("gameBanner");
 const gameControls = document.getElementById("gameControls");
 const hintOverlay = document.getElementById("hintOverlay");
+const screenFlashOverlay = document.getElementById("screenFlashOverlay");
 
 const canvasStage = document.getElementById("canvasStage");
 const canvas = document.getElementById("gameCanvas");
@@ -164,7 +211,7 @@ function renderStarsInline(earned, total = 3) {
 
 function renderHub() {
   const totalStars = getTotalStars(appState);
-  summaryStarsText.textContent = `Total Stars: ${totalStars} / 48`;
+  summaryStarsText.textContent = `Total Stars: ${totalStars} / 96`;
   summaryDailyText.textContent = appState.daily.completed
     ? "Daily Challenge: Cleared!"
     : "Daily Challenge: Active";
@@ -214,7 +261,7 @@ function renderScoresTab() {
         </div>
         <div class="score-val">
           <div class="score-num">${(gs.highScore || 0).toLocaleString()}</div>
-          <div class="score-stars">★ ${stars} / 15</div>
+          <div class="score-stars">★ ${stars} / ${g.playable * 3}</div>
         </div>
       </div>
     `;
@@ -239,6 +286,7 @@ function switchTab(tab) {
   activeTab = tab;
   stopGameLoop();
   stopGameMusic();
+  if (activeGameMeta?.id === "echo") disableTorchSync();
   activeGameMeta = null;
   activeGameInstance = null;
 
@@ -346,6 +394,14 @@ function launchGame(gameId, levelNum = null, options = {}) {
       });
     },
     showGuides: () => Boolean(appState.settings.guides),
+    screenFlash() {
+      screenFlashOverlay.classList.remove("hidden");
+      void screenFlashOverlay.offsetWidth;
+      screenFlashOverlay.style.animation = "none";
+      void screenFlashOverlay.offsetWidth;
+      screenFlashOverlay.style.animation = "";
+      setTimeout(() => screenFlashOverlay.classList.add("hidden"), 230);
+    },
     toast: (msg) => showToast(msg),
     onWin({ stars, score, title }) {
       recordLevelResult(appState, meta.id, activeLevel, stars, score, meta.playable, isDailyMode);
@@ -381,6 +437,8 @@ function launchGame(gameId, levelNum = null, options = {}) {
     : isDailyMode
     ? `Daily • Lvl ${activeLevel}`
     : `Level ${activeLevel}/${meta.playable}`;
+  torchToggleBtn.classList.toggle("hidden", meta.id !== "echo");
+  torchToggleBtn.classList.toggle("torch-active", getTorchStatus().enabled && meta.id === "echo");
 
   activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
   startGameMusic(meta.id);
@@ -518,6 +576,19 @@ levelGrid.addEventListener("click", (e) => {
   levelPillBtn.textContent = `Level ${activeLevel}/${activeGameMeta.playable}`;
   hintOverlay.classList.add("hidden");
   activeGameInstance.loadLevel(activeLevel - 1, false);
+});
+
+torchToggleBtn.addEventListener("click", async () => {
+  const status = getTorchStatus();
+  if (status.enabled) {
+    disableTorchSync();
+    torchToggleBtn.classList.remove("torch-active");
+    showToast("Phone Flash Sync turned off.");
+  } else {
+    const res = await enableTorchSync();
+    torchToggleBtn.classList.add("torch-active");
+    showToast(res.message, 3400);
+  }
 });
 
 hintBtn.addEventListener("click", () => {

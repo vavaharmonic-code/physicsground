@@ -225,6 +225,78 @@ export function playFail() { playRhythmMiss(); }
 export function playWin() { playOpticsWin(); }
 
 // ============================================================
+// 5. ECHO PULSE — Dark sonar & resonant bell SFX
+// ============================================================
+export function playEchoFire() {
+  tone(880, 0.24, "sine", 0.14, 420);
+  tone(880, 0.22, "sine", 0.06, 420, 0.14);
+  tone(880, 0.18, "sine", 0.03, 420, 0.28);
+}
+export function playEchoBounce(idx = 0) {
+  const f = Math.max(320, 740 - idx * 55);
+  tone(f, 0.12, "sine", 0.09, f * 0.85);
+}
+export function playFoamAbsorb() {
+  tone(160, 0.14, "triangle", 0.08, 80);
+  noiseBurst(0.1, 0.04, 380, "lowpass");
+}
+export function playBellWin() {
+  [783.99, 1174.66, 1567.98].forEach((n, i) => {
+    tone(n, 0.72, "sine", 0.14, null, i * 0.07);
+    tone(n * 2, 0.45, "triangle", 0.04, null, i * 0.07);
+  });
+}
+
+// ============================================================
+// 6. MAGNET SHIFT — Polarity hums & field shift SFX
+// ============================================================
+export function playMagnetToggle(mode) {
+  if (mode === "N") tone(220, 0.18, "triangle", 0.12, 330);
+  else if (mode === "S") tone(330, 0.18, "sawtooth", 0.08, 175);
+  else tone(180, 0.07, "sine", 0.06, 130);
+}
+export function playMagnetHazard() {
+  tone(140, 0.28, "sawtooth", 0.12, 48);
+  noiseBurst(0.22, 0.1, 600, "lowpass");
+}
+export function playMagnetLaunch() {
+  tone(260, 0.15, "triangle", 0.1, 480);
+}
+
+// ============================================================
+// 7. PAPER GLIDER & FAN — Wind whoosh & fan SFX
+// ============================================================
+export function playWindWhoosh() {
+  noiseBurst(0.36, 0.11, 950, "bandpass");
+}
+export function playFanAdjust() {
+  noiseBurst(0.09, 0.06, 1100, "bandpass");
+  tone(420, 0.05, "sine", 0.05, 520);
+}
+export function playGliderLaunch() {
+  noiseBurst(0.28, 0.12, 700, "lowpass");
+  tone(320, 0.18, "sine", 0.07, 640);
+}
+
+// ============================================================
+// 8. CHAIN REACTION BOX — Dominoes, springs & switch SFX
+// ============================================================
+export function playDominoClick(idx = 0) {
+  const f = 460 + (idx % 6) * 65;
+  tone(f, 0.055, "square", 0.06, f * 0.72);
+  noiseBurst(0.035, 0.06, 2200, "bandpass");
+}
+export function playSpringBoing() {
+  tone(190, 0.32, "sine", 0.14, 620);
+  tone(290, 0.24, "triangle", 0.06, 510, 0.04);
+}
+export function playSwitchWin() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+    tone(n, 0.38, "triangle", 0.12, null, i * 0.08);
+  });
+}
+
+// ============================================================
 // PROCEDURAL BACKGROUND MUSIC — Unique Soundtrack per Game
 // Uses a warm DynamicsCompressor + soft echo/delay reverb bus
 // ============================================================
@@ -449,6 +521,94 @@ const SOUNDTRACKS = {
       } else {
         mTick(4200, 0.018, 0.012);
       }
+    },
+  },
+
+  // 5. Echo Pulse — Deep Midnight Sonar Ambient (76 BPM)
+  echo: {
+    stepMs: 394,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [146.83, 220.0, 261.63, 349.23], // Dm7
+        [130.81, 196.0, 246.94, 329.63], // Cmaj7
+        [116.54, 174.61, 220.0, 293.66], // Bbmaj7
+        [110.0, 164.81, 220.0, 261.63],  // Am7
+      ];
+      const sonar = [587.33, 523.25, 440.0, 659.25];
+      if (beat === 0) {
+        mChord(chords[bar], 3.1, "sine", 0.06, 760);
+        mNote(chords[bar][0] / 2, 2.9, "sine", 0.13, 0.25, 280);
+      }
+      if (beat === 3 || beat === 6) {
+        mNote(sonar[bar], 0.9, "sine", 0.085, 0.012, 2800);
+      }
+      if (beat === 4) {
+        mNote(sonar[bar] * 1.5, 0.75, "triangle", 0.03, 0.02, 3400);
+      }
+    },
+  },
+
+  // 6. Magnet Shift — Pulsing Electro-Lab Synth (112 BPM)
+  magnet: {
+    stepMs: 268,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [110.0, 130.81, 146.83, 98.0]; // A C D G
+      const arp = [
+        [220.0, 329.63, 440.0, 329.63],
+        [261.63, 392.0, 523.25, 392.0],
+        [293.66, 440.0, 587.33, 440.0],
+        [196.0, 293.66, 392.0, 293.66],
+      ];
+      mNote(roots[bar] / 2, 0.22, "sawtooth", 0.065, 0.01, 480);
+      mNote(arp[bar][beat % 4], 0.26, "triangle", 0.065, 0.01, 2200);
+      if (beat % 2 === 1) mTick(3200, 0.025, 0.02);
+    },
+  },
+
+  // 7. Paper Glider & Fan — Breezy Sky Kalimba Waltz (92 BPM)
+  glider: {
+    stepMs: 326,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const pads = [
+        [261.63, 329.63, 392.0], // C
+        [196.0, 246.94, 392.0],  // G/B
+        [220.0, 261.63, 329.63], // Am
+        [174.61, 220.0, 261.63], // F
+      ];
+      const breeze = [
+        [523.25, 659.25, 783.99, 1046.5],
+        [493.88, 587.33, 783.99, 987.77],
+        [440.0, 523.25, 659.25, 880.0],
+        [349.23, 440.0, 523.25, 698.46],
+      ];
+      if (beat === 0) mChord(pads[bar], 2.5, "sine", 0.052, 1300);
+      if (beat % 2 === 0) mNote(breeze[bar][beat / 2], 0.72, "sine", 0.068, 0.02, 3400);
+      if (beat === 5) mNote(breeze[bar][2] * 1.5, 0.45, "triangle", 0.025, 0.015, 3800);
+    },
+  },
+
+  // 8. Chain Reaction Box — Playful Toy-Clockwork Groove (116 BPM)
+  chain: {
+    stepMs: 258,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const bass = [196.0, 146.83, 164.81, 130.81]; // G D Em C
+      const mel = [
+        [392.0, 493.88, 587.33, 493.88, 659.25, 587.33, 493.88, 392.0],
+        [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 440.0, 493.88],
+        [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 493.88, 587.33],
+        [261.63, 329.63, 392.0, 523.25, 659.25, 523.25, 392.0, 329.63],
+      ];
+      if (beat % 2 === 0) mNote(bass[bar], 0.25, "triangle", 0.1, 0.01, 680);
+      mNote(mel[bar][beat], 0.22, "sine", 0.068, 0.008, 3000);
+      if (beat % 2 === 1) mTick(2900, 0.028, 0.026);
     },
   },
 };

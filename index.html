@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Physics Ground" />
-  <title>Physics Ground — 4-in-1 Physics Arcade</title>
+  <title>Physics Ground — 8-in-1 Physics Arcade</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/icon.svg" />
@@ -26,7 +26,7 @@
     <header id="hubHeader" class="hub-header">
       <div class="hub-title-block">
         <h1 class="hub-title">PHYSICS GROUND</h1>
-        <p class="hub-subtitle">4-in-1 Physics Arcade</p>
+        <p class="hub-subtitle">8-in-1 Physics Arcade</p>
       </div>
       <div class="hub-actions">
         <button id="shareHeaderBtn" class="icon-btn" type="button" aria-label="Share app" title="Share with Friends">
@@ -77,6 +77,11 @@
         <button id="levelPillBtn" class="level-pill" type="button">Level 1/5</button>
       </div>
       <div class="game-header-right">
+        <button id="torchToggleBtn" class="icon-btn-sm hidden" type="button" aria-label="Sync Phone Flash" title="Sync Phone Flash">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
         <button id="hintBtn" class="icon-btn-sm" type="button" aria-label="Hint" title="Show Hint">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 18h6m-5 3h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -96,7 +101,7 @@
       <section id="tabGamesView" class="view active" aria-label="Arcade Games">
         <button id="summaryBar" class="summary-bar" type="button">
           <span class="summary-star">★</span>
-          <span id="summaryStarsText" class="summary-strong">Total Stars: 0 / 48</span>
+          <span id="summaryStarsText" class="summary-strong">Total Stars: 0 / 96</span>
           <span class="summary-sep">|</span>
           <span id="summaryDailyText" class="summary-daily">Daily Challenge: Active</span>
         </button>
@@ -137,6 +142,7 @@
         <div id="gameBanner" class="game-info-banner"></div>
         <div class="canvas-stage" id="canvasStage">
           <canvas id="gameCanvas"></canvas>
+          <div id="screenFlashOverlay" class="screen-flash hidden" aria-hidden="true"></div>
           <div id="hintOverlay" class="hint-overlay hidden"></div>
         </div>
         <div id="gameControls" class="game-controls"></div>

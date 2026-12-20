@@ -149,4 +149,72 @@ export const CARD_ILLUSTRATIONS = {
       </g>
     </svg>
   `,
+
+  echo: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0B1020"/>
+      <circle cx="46" cy="50" r="10" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.9"/>
+      <circle cx="46" cy="50" r="24" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.55"/>
+      <circle cx="46" cy="50" r="38" fill="none" stroke="#60A5FA" stroke-width="1.2" opacity="0.32"/>
+      <line x1="46" y1="50" x2="112" y2="20" stroke="#7DD3FC" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="112" y1="20" x2="158" y2="58" stroke="#FDE047" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="90" y="13" width="46" height="6" rx="3" transform="rotate(8 113 16)" fill="#E0F2FE"/>
+      <circle cx="46" cy="50" r="6.5" fill="#38BDF8"/>
+      <circle cx="158" cy="60" r="14" fill="rgba(253,224,71,0.22)"/>
+      <path d="M158 47a9 9 0 0 0-9 9v6l-2 2h22l-2-2v-6a9 9 0 0 0-9-9z" fill="#FACC15"/>
+      <circle cx="158" cy="67" r="2.4" fill="#FEF08A"/>
+    </svg>
+  `,
+
+  magnet: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#EFF6FF"/>
+      <path d="M36 80 Q100 -10 164 80" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M58 80 Q100 18 142 80" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="3 4"/>
+      <circle cx="50" cy="52" r="17" fill="#EF4444" stroke="#FEE2E2" stroke-width="2.5"/>
+      <text x="50" y="57" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="150" cy="52" r="17" fill="#1976D2" stroke="#DBEAFE" stroke-width="2.5"/>
+      <text x="150" y="57" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Inter, sans-serif">S</text>
+      <circle cx="100" cy="30" r="11" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="96" cy="26" r="3" fill="#FFFFFF" opacity="0.75"/>
+      <circle cx="100" cy="78" r="10.5" fill="#DCFCE7" stroke="#10B981" stroke-width="2.5"/>
+    </svg>
+  `,
+
+  glider: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gliderSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#BAE6FD"/>
+          <stop offset="100%" stop-color="#F0F9FF"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="100" fill="url(#gliderSky)"/>
+      <path d="M18 76 C58 64 102 46 178 32" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M22 84 C65 76 112 64 166 48" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.65"/>
+      <g transform="translate(106,39) rotate(-14)">
+        <polygon points="-22,-6 24,0 -22,12 -10,2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="-10,2 24,0 -18,10" fill="#CBD5E1"/>
+      </g>
+      <circle cx="48" cy="74" r="15" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M48 61 L53 74 L43 74 Z" fill="#38BDF8"/>
+      <path d="M61 74 L48 79 L48 69 Z" fill="#7DD3FC"/>
+      <rect x="174" y="16" width="14" height="36" rx="3" fill="#DCFCE7" stroke="#10B981" stroke-width="2.5"/>
+    </svg>
+  `,
+
+  chain: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#FFFBEB"/>
+      <line x1="16" y1="24" x2="78" y2="58" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="34" cy="24" r="8.5" fill="#1976D2"/>
+      <path d="M84 74 L90 61 L96 74 L102 61 L108 74" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="122" y="45" width="7.5" height="34" rx="1.5" transform="rotate(14 125 79)" fill="#F59E0B" stroke="#92400E" stroke-width="1"/>
+      <rect x="140" y="45" width="7.5" height="34" rx="1.5" transform="rotate(6 143 79)" fill="#F59E0B" stroke="#92400E" stroke-width="1"/>
+      <rect x="156" y="45" width="7.5" height="34" rx="1.5" fill="#F59E0B" stroke="#92400E" stroke-width="1"/>
+      <rect x="172" y="58" width="18" height="22" rx="3" fill="#10B981"/>
+      <circle cx="181" cy="51" r="5" fill="#EF4444"/>
+      <line x1="14" y1="82" x2="190" y2="82" stroke="#78350F" stroke-width="3.5"/>
+    </svg>
+  `,
 };
