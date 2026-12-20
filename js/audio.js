@@ -238,11 +238,12 @@ function ensureMusicBus() {
   if (!ctx) return null;
   if (!musicBus) {
     const master = ctx.createGain();
-    master.gain.value = 0.34;
+    master.gain.value = 0.88;
 
     const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -18;
-    comp.ratio.value = 3;
+    comp.threshold.value = -12;
+    comp.knee.value = 18;
+    comp.ratio.value = 4;
 
     const delay = ctx.createDelay(0.6);
     delay.delayTime.value = 0.28;
@@ -481,6 +482,6 @@ export function stopGameMusic() {
 export function syncMusicMute(isMutedNow) {
   muted = Boolean(isMutedNow);
   if (musicBus && musicBus.ctx) {
-    musicBus.gain.gain.setTargetAtTime(muted ? 0.0001 : 0.34, musicBus.ctx.currentTime, 0.08);
+    musicBus.gain.gain.setTargetAtTime(muted ? 0.0001 : 0.88, musicBus.ctx.currentTime, 0.06);
   }
 }

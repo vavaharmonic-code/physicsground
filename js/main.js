@@ -595,6 +595,20 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+// Auto-enter fullscreen mode on first user gesture (when supported)
+function requestAppFullscreen() {
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (typeof req === "function") {
+    try {
+      const p = req.call(el);
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch {}
+  }
+}
+window.addEventListener("pointerdown", requestAppFullscreen, { passive: true });
+
 // Boot
 updateSoundIcons();
 renderHub();
