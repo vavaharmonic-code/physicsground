@@ -122,7 +122,8 @@ let canvasTransform = { scale: 1, offX: 0, offY: 0 };
 const hubHeader = document.getElementById("hubHeader");
 const gameHeader = document.getElementById("gameHeader");
 const bottomNav = document.getElementById("bottomNav");
-const navTabs = document.querySelectorAll(".nav-tab");
+const navTabs = document.querySelectorAll(".nav-tab[data-tab]");
+const refreshAppBtn = document.getElementById("refreshAppBtn");
 
 const tabGamesView = document.getElementById("tabGamesView");
 const tabScoresView = document.getElementById("tabScoresView");
@@ -484,6 +485,26 @@ sandboxList.addEventListener("click", (e) => {
 navTabs.forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
+
+if (refreshAppBtn) {
+  refreshAppBtn.addEventListener("click", async () => {
+    refreshAppBtn.classList.add("refreshing");
+    showToast("Refreshing app...");
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+    } catch {}
+    setTimeout(() => {
+      window.location.reload();
+    }, 250);
+  });
+}
 
 summaryBar.addEventListener("click", () => {
   const daily = getDailyChallenge();
