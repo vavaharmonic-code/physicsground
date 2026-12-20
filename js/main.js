@@ -11,6 +11,7 @@ import {
 } from "./storage.js";
 import { playChime, setMuted, startGameMusic, stopEngine, stopGameMusic, syncMusicMute } from "./audio.js";
 import { disableTorchSync, enableTorchSync, getTorchStatus } from "./utils/torchSync.js";
+import { addShake, clearFx, emitBurst, emitConfetti, getShakeOffset, renderAtmosphericOverlay, renderParticles, updateFx } from "./utils/fx.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
 import { createGravityWellGame } from "./games/gravity_well.js";
@@ -137,6 +138,7 @@ let isSandboxMode = false;
 let isDailyMode = false;
 let rafId = null;
 let lastTs = 0;
+let fxClock = 0;
 let toastTimer = null;
 let canvasTransform = { scale: 1, offX: 0, offY: 0 };
 
@@ -369,19 +371,24 @@ function startGameLoop() {
     lastTs = ts;
 
     activeGameInstance.update(dt);
+    fxClock += dt;
+    updateFx(dt);
 
     const { dpr, scale, offX, offY, cssW, cssH } = canvasTransform;
+    const shake = getShakeOffset();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#0F172A";
     ctx.fillRect(0, 0, cssW, cssH);
 
     ctx.save();
-    ctx.translate(offX, offY);
+    ctx.translate(offX + shake.x, offY + shake.y);
     ctx.scale(scale, scale);
     ctx.beginPath();
     ctx.rect(0, 0, activeGameInstance.logicalWidth, activeGameInstance.logicalHeight);
     ctx.clip();
     activeGameInstance.render();
+    renderAtmosphericOverlay(ctx, activeGameInstance.logicalWidth, activeGameInstance.logicalHeight, activeGameMeta?.id, fxClock);
+    renderParticles(ctx);
     ctx.restore();
 
     rafId = requestAnimationFrame(frame);
@@ -428,6 +435,8 @@ function launchGame(gameId, levelNum = null, options = {}) {
     },
     toast: (msg) => showToast(msg),
     onWin({ stars, score, title, coins = 0, time = 0 }) {
+      emitConfetti(activeGameInstance?.logicalWidth || 360, activeGameInstance?.logicalHeight || 460, 48);
+      emitBurst(180, 210, "#FDE047", 20, 170, 120);
       recordLevelResult(appState, meta.id, activeLevel, stars, score, meta.playable, isDailyMode, { coins, time });
       resultBadge.textContent = isDailyMode ? "DAILY CHALLENGE CLEAR!" : "LEVEL CLEAR!";
       resultStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
@@ -438,6 +447,8 @@ function launchGame(gameId, levelNum = null, options = {}) {
       resultModal.classList.remove("hidden");
     },
     onLose({ message }) {
+      addShake(7);
+      emitBurst(180, 230, "#F87171", 14, 120);
       showToast(message || "Try again!", 3000);
     },
   };
@@ -465,6 +476,7 @@ function launchGame(gameId, levelNum = null, options = {}) {
   torchToggleBtn.classList.toggle("torch-active", getTorchStatus().enabled && meta.id === "echo");
 
   activeGameInstance.loadLevel(activeLevel - 1, isSandboxMode);
+  clearFx();
   startGameMusic(meta.id);
 
   requestAnimationFrame(() => {

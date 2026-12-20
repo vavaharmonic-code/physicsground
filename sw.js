@@ -1,4 +1,4 @@
-const CACHE_NAME = "physics-ground-v10";
+const CACHE_NAME = "physics-ground-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,11 +8,12 @@ const ASSETS = [
   "./js/vendor/matter.min.js",
   "./js/physics/terrain.js",
   "./js/physics/vehicleBuilder.js",
+  "./js/utils/fx.js",
+  "./js/utils/torchSync.js",
   "./js/main.js",
   "./js/storage.js",
   "./js/audio.js",
   "./js/illustrations.js",
-  "./js/utils/torchSync.js",
   "./js/games/lens_beam.js",
   "./js/games/gravity_well.js",
   "./js/games/pendulum_rhythm.js",
