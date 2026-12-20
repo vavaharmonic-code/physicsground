@@ -53,6 +53,30 @@ body {
   box-shadow: 0 16px 48px rgba(15, 23, 42, 0.14);
 }
 
+/* Fullscreen & landscape gameplay fill 100% cleanly */
+.app-shell.in-game,
+:fullscreen .app-shell {
+  max-width: 100%;
+  box-shadow: none;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-shell.in-game {
+    max-width: 100%;
+    box-shadow: none;
+  }
+  .game-header {
+    padding: 5px 12px;
+  }
+  .game-controls {
+    padding: 5px 10px;
+  }
+  .game-info-banner {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}
+
 @media (max-width: 480px) {
   body {
     background: var(--bg-app);
@@ -456,6 +480,59 @@ body {
 
 .card-stars .star-dim {
   color: #CBD5E1;
+}
+
+.card-btn-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 6px;
+}
+
+.demo-btn {
+  height: 36px;
+  border: 1px solid #BFDBFE;
+  border-radius: 11px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.demo-btn:active {
+  transform: translateY(1px);
+  background: #DBEAFE;
+}
+
+.demo-canvas-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0F172A;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+#demoCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.demo-steps {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .play-btn {

@@ -13,6 +13,7 @@ import { playChime, setMuted, startGameMusic, stopEngine, stopGameMusic, syncMus
 import { disableTorchSync, enableTorchSync, getTorchStatus } from "./utils/torchSync.js";
 import { addShake, clearFx, emitBurst, emitConfetti, getShakeOffset, renderAtmosphericOverlay, renderParticles, updateFx } from "./utils/fx.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
+import { GAME_DEMOS } from "./demo.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
 import { createGravityWellGame } from "./games/gravity_well.js";
 import { createPendulumRhythmGame } from "./games/pendulum_rhythm.js";
@@ -176,6 +177,19 @@ const settingsHeaderBtn = document.getElementById("settingsHeaderBtn");
 const backToMenuBtn = document.getElementById("backToMenuBtn");
 const gameHeaderTitle = document.getElementById("gameHeaderTitle");
 const levelPillBtn = document.getElementById("levelPillBtn");
+const appShell = document.querySelector(".app-shell");
+const rotateScreenBtn = document.getElementById("rotateScreenBtn");
+const demoModal = document.getElementById("demoModal");
+const demoModalTitle = document.getElementById("demoModalTitle");
+const demoCanvas = document.getElementById("demoCanvas");
+const demoCtx = demoCanvas.getContext("2d");
+const demoStepsList = document.getElementById("demoStepsList");
+const closeDemoModal = document.getElementById("closeDemoModal");
+const demoStartPlayBtn = document.getElementById("demoStartPlayBtn");
+let demoRafId = null;
+let demoGameId = null;
+let demoStartTs = 0;
+
 const torchToggleBtn = document.getElementById("torchToggleBtn");
 const hintBtn = document.getElementById("hintBtn");
 const restartBtn = document.getElementById("restartBtn");
@@ -257,10 +271,16 @@ function renderHub() {
             <span>Level ${unlocked}/${g.maxLevels}</span>
             <span class="card-stars">${renderStarsInline(badgeStars, 3)}</span>
           </div>
-          <button class="play-btn" type="button" data-play="${g.id}">
-            <span>▶</span>
-            <span>PLAY</span>
-          </button>
+          <div class="card-btn-row">
+            <button class="play-btn" type="button" data-play="${g.id}">
+              <span>▶</span>
+              <span>PLAY</span>
+            </button>
+            <button class="demo-btn" type="button" data-demo="${g.id}">
+              <span>?</span>
+              <span>DEMO</span>
+            </button>
+          </div>
         </div>
       </article>
     `;
@@ -306,11 +326,44 @@ function renderSandboxTab() {
   `).join("");
 }
 
+function openDemoModal(gameId) {
+  const demo = GAME_DEMOS[gameId];
+  if (!demo) return;
+  demoGameId = gameId;
+  demoModalTitle.textContent = `${demo.title} — How to Play`;
+  demoStepsList.innerHTML = demo.steps.map((s) => `<li>${s}</li>`).join("");
+  demoModal.classList.remove("hidden");
+  stopDemoLoop();
+  demoStartTs = performance.now();
+  const step = (ts) => {
+    const t = (ts - demoStartTs) / 1000;
+    demo.render(demoCtx, demoCanvas.width, demoCanvas.height, t);
+    demoRafId = requestAnimationFrame(step);
+  };
+  demoRafId = requestAnimationFrame(step);
+}
+
+function stopDemoLoop() {
+  if (demoRafId !== null) {
+    cancelAnimationFrame(demoRafId);
+    demoRafId = null;
+  }
+}
+
+function closeDemo() {
+  stopDemoLoop();
+  demoModal.classList.add("hidden");
+}
+
 function switchTab(tab) {
   activeTab = tab;
   stopGameLoop();
   stopGameMusic();
   stopEngine();
+  appShell?.classList.remove("in-game");
+  if (screen.orientation && typeof screen.orientation.unlock === "function") {
+    try { screen.orientation.unlock(); } catch {}
+  }
   if (activeGameInstance && typeof activeGameInstance.destroy === "function") activeGameInstance.destroy();
   if (activeGameMeta?.id === "echo") disableTorchSync();
   activeGameMeta = null;
@@ -455,7 +508,12 @@ function launchGame(gameId, levelNum = null, options = {}) {
 
   activeGameInstance = meta.factory(ctx, gameApi);
 
-  // Switch views
+  // Switch views & enter fullscreen (horizontal or vertical freely supported)
+  appShell?.classList.add("in-game");
+  requestAppFullscreen();
+  if (screen.orientation && typeof screen.orientation.unlock === "function") {
+    try { screen.orientation.unlock(); } catch {}
+  }
   hubHeader.classList.add("hidden");
   gameHeader.classList.remove("hidden");
   bottomNav.classList.add("hidden");
@@ -507,9 +565,39 @@ function openLevelModal() {
 
 // Event Wiring
 gamesGrid.addEventListener("click", (e) => {
+  const demoBtn = e.target.closest("button[data-demo]");
+  if (demoBtn) { openDemoModal(demoBtn.dataset.demo); return; }
   const btn = e.target.closest("button[data-play]");
   if (!btn) return;
   launchGame(btn.dataset.play);
+});
+
+closeDemoModal?.addEventListener("click", closeDemo);
+demoModal?.addEventListener("click", (e) => { if (e.target === demoModal) closeDemo(); });
+demoStartPlayBtn?.addEventListener("click", () => {
+  const id = demoGameId;
+  closeDemo();
+  if (id) launchGame(id);
+});
+
+let lockedLandscape = false;
+rotateScreenBtn?.addEventListener("click", async () => {
+  requestAppFullscreen();
+  if (screen.orientation && typeof screen.orientation.lock === "function") {
+    try {
+      lockedLandscape = !lockedLandscape;
+      await screen.orientation.lock(lockedLandscape ? "landscape" : "portrait");
+      setTimeout(resizeCanvas, 120);
+      return;
+    } catch {
+      // Browsers on desktop/iOS ignore lock — show friendly tip
+    }
+  }
+  showToast("Rotate your phone sideways anytime for horizontal fullscreen!", 2800);
+});
+
+window.addEventListener("orientationchange", () => {
+  setTimeout(() => { if (activeGameInstance) resizeCanvas(); }, 180);
 });
 
 sandboxList.addEventListener("click", (e) => {

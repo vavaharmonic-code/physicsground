@@ -82,6 +82,12 @@
             <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
           </svg>
         </button>
+        <button id="rotateScreenBtn" class="icon-btn-sm" type="button" aria-label="Rotate Screen" title="Rotate Horizontal / Vertical">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9" />
+            <path d="M15 3l3 2-3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <button id="hintBtn" class="icon-btn-sm" type="button" aria-label="Hint" title="Show Hint">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 18h6m-5 3h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -228,6 +234,21 @@
         <button id="resultNextBtn" class="btn-primary-lg" type="button">Next Level</button>
       </div>
       <button id="resultMenuBtn" class="result-menu-link" type="button">Back to Arcade Menu</button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY DEMO MODAL -->
+  <div id="demoModal" class="modal-backdrop hidden">
+    <div class="modal-card demo-card">
+      <div class="modal-head">
+        <h3 id="demoModalTitle">How to Play</h3>
+        <button id="closeDemoModal" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="demo-canvas-wrap">
+        <canvas id="demoCanvas" width="280" height="152"></canvas>
+      </div>
+      <ol id="demoStepsList" class="demo-steps"></ol>
+      <button id="demoStartPlayBtn" class="btn-primary-lg" type="button" style="width:100%;">▶ Start Playing</button>
     </div>
   </div>
 

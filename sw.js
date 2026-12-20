@@ -1,4 +1,4 @@
-const CACHE_NAME = "physics-ground-v11";
+const CACHE_NAME = "physics-ground-v12";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "./js/physics/vehicleBuilder.js",
   "./js/utils/fx.js",
   "./js/utils/torchSync.js",
+  "./js/demo.js",
   "./js/main.js",
   "./js/storage.js",
   "./js/audio.js",
