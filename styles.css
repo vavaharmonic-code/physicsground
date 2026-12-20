@@ -338,6 +338,22 @@ body {
 .card-header.chain {
   background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
 }
+.card-header.car {
+  background: linear-gradient(135deg, #C62828 0%, #EF5350 100%);
+}
+.card-header.bike {
+  background: linear-gradient(135deg, #1565C0 0%, #E53935 100%);
+}
+
+.hold-btn {
+  flex: 1;
+  min-width: 82px;
+  height: 42px;
+  font-size: 12.5px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 .icon-btn-sm.torch-active {
   background: #FEF3C7;

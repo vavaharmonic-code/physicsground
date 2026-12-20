@@ -2,7 +2,7 @@
 
 const STORAGE_KEY = "physics_playground_state_v1";
 
-export const GAME_IDS = ["lens", "gravity", "pendulum", "bridge", "echo", "magnet", "glider", "chain"];
+export const GAME_IDS = ["lens", "gravity", "pendulum", "bridge", "echo", "magnet", "glider", "chain", "car", "bike"];
 
 function defaultState() {
   const games = {};
@@ -11,6 +11,8 @@ function defaultState() {
       unlocked: 1,
       stars: {},      // levelNum -> 1..3
       bestScores: {}, // levelNum -> numeric score
+      bestTimes: {},  // levelNum -> seconds (for racing games)
+      coins: 0,
       highScore: 0,
     };
   }
@@ -47,6 +49,8 @@ export function loadState() {
           ...parsed.games[id],
           stars: { ...(parsed.games[id].stars || {}) },
           bestScores: { ...(parsed.games[id].bestScores || {}) },
+          bestTimes: { ...(parsed.games[id].bestTimes || {}) },
+          coins: Number(parsed.games[id].coins || 0),
         };
       }
     }
@@ -78,7 +82,7 @@ export function saveState(state) {
   }
 }
 
-export function recordLevelResult(state, gameId, levelNum, stars, score, totalLevels, isDaily = false) {
+export function recordLevelResult(state, gameId, levelNum, stars, score, totalLevels, isDaily = false, extra = {}) {
   const g = state.games[gameId];
   if (!g) return;
 
@@ -87,6 +91,14 @@ export function recordLevelResult(state, gameId, levelNum, stars, score, totalLe
 
   const prevScore = Number(g.bestScores[levelNum] || 0);
   if (score > prevScore) g.bestScores[levelNum] = score;
+
+  if (typeof extra.time === "number" && extra.time > 0) {
+    const prevTime = Number(g.bestTimes[levelNum] || Infinity);
+    if (extra.time < prevTime) g.bestTimes[levelNum] = +extra.time.toFixed(2);
+  }
+  if (typeof extra.coins === "number" && extra.coins > 0) {
+    g.coins = Number(g.coins || 0) + extra.coins;
+  }
 
   const sumScore = Object.values(g.bestScores).reduce((a, b) => a + Number(b || 0), 0);
   g.highScore = Math.max(g.highScore || 0, sumScore);

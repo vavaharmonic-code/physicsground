@@ -9,7 +9,7 @@ import {
   resetAllProgress,
   saveState,
 } from "./storage.js";
-import { playChime, setMuted, startGameMusic, stopGameMusic, syncMusicMute } from "./audio.js";
+import { playChime, setMuted, startGameMusic, stopEngine, stopGameMusic, syncMusicMute } from "./audio.js";
 import { disableTorchSync, enableTorchSync, getTorchStatus } from "./utils/torchSync.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
@@ -20,6 +20,8 @@ import { createEchoPulseGame } from "./games/echo_pulse.js";
 import { createMagnetShiftGame } from "./games/magnet_shift.js";
 import { createPaperGliderGame } from "./games/paper_glider.js";
 import { createChainReactionGame } from "./games/chain_reaction.js";
+import { createCarRaceGame } from "./games/carRace.js";
+import { createBikeRaceGame } from "./games/bikeRace.js";
 
 const GAMES = [
   {
@@ -101,6 +103,26 @@ const GAMES = [
     playable: 4,
     sandboxDesc: "Arrange ramps, springs & dominoes to trip the goal switch.",
     factory: createChainReactionGame,
+  },
+  {
+    id: "car",
+    name: "Physics Car Race",
+    tag: "SUSPENSION • HILL CLIMB",
+    color: "#E53935",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Unlimited fuel hill-climb test track with full suspension physics.",
+    factory: createCarRaceGame,
+  },
+  {
+    id: "bike",
+    name: "Stunt Bike Race",
+    tag: "BALANCE • FLIPS",
+    color: "#1976D2",
+    maxLevels: 12,
+    playable: 4,
+    sandboxDesc: "Practice front flips, back flips, and Nitro landings freely.",
+    factory: createBikeRaceGame,
   },
 ];
 
@@ -212,7 +234,7 @@ function renderStarsInline(earned, total = 3) {
 
 function renderHub() {
   const totalStars = getTotalStars(appState);
-  summaryStarsText.textContent = `Total Stars: ${totalStars} / 96`;
+  summaryStarsText.textContent = `Total Stars: ${totalStars} / 120`;
   summaryDailyText.textContent = appState.daily.completed
     ? "Daily Challenge: Cleared!"
     : "Daily Challenge: Active";
@@ -286,6 +308,8 @@ function switchTab(tab) {
   activeTab = tab;
   stopGameLoop();
   stopGameMusic();
+  stopEngine();
+  if (activeGameInstance && typeof activeGameInstance.destroy === "function") activeGameInstance.destroy();
   if (activeGameMeta?.id === "echo") disableTorchSync();
   activeGameMeta = null;
   activeGameInstance = null;
@@ -403,8 +427,8 @@ function launchGame(gameId, levelNum = null, options = {}) {
       setTimeout(() => screenFlashOverlay.classList.add("hidden"), 230);
     },
     toast: (msg) => showToast(msg),
-    onWin({ stars, score, title }) {
-      recordLevelResult(appState, meta.id, activeLevel, stars, score, meta.playable, isDailyMode);
+    onWin({ stars, score, title, coins = 0, time = 0 }) {
+      recordLevelResult(appState, meta.id, activeLevel, stars, score, meta.playable, isDailyMode, { coins, time });
       resultBadge.textContent = isDailyMode ? "DAILY CHALLENGE CLEAR!" : "LEVEL CLEAR!";
       resultStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
       resultTitle.textContent = title || "Level Complete!";

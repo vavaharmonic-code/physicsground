@@ -297,6 +297,71 @@ export function playSwitchWin() {
 }
 
 // ============================================================
+// 9 & 10. RACING SFX — Engine RPM, Coins, Fuel, Flips, Crash
+// ============================================================
+let engineOsc = null;
+let engineGain = null;
+
+export function setEngineRpm(rpm = 0.2, active = true) {
+  if (muted || !active) { stopEngine(); return; }
+  const c = getCtx();
+  if (!c) return;
+  if (!engineOsc) {
+    engineOsc = c.createOscillator();
+    engineGain = c.createGain();
+    const filter = c.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 380;
+    engineOsc.type = "sawtooth";
+    engineOsc.frequency.value = 58;
+    engineGain.gain.value = 0.0001;
+    engineOsc.connect(filter);
+    filter.connect(engineGain);
+    engineGain.connect(c.destination);
+    engineOsc.start();
+  }
+  const targetFreq = 52 + Math.max(0, Math.min(1, rpm)) * 125;
+  engineOsc.frequency.setTargetAtTime(targetFreq, c.currentTime, 0.05);
+  engineGain.gain.setTargetAtTime(0.055, c.currentTime, 0.06);
+}
+
+export function stopEngine() {
+  if (engineOsc) {
+    try { engineOsc.stop(); engineOsc.disconnect(); } catch {}
+    engineOsc = null;
+    engineGain = null;
+  }
+}
+
+export function playCoinPickup() {
+  tone(987.77, 0.1, "sine", 0.11);
+  tone(1318.5, 0.16, "sine", 0.11, null, 0.055);
+}
+
+export function playFuelPickup() {
+  tone(392, 0.1, "triangle", 0.1, 523.25);
+  tone(587.33, 0.14, "triangle", 0.1, 783.99, 0.07);
+}
+
+export function playNitroBoost() {
+  noiseBurst(0.28, 0.12, 950, "bandpass");
+  tone(140, 0.26, "sawtooth", 0.08, 480);
+}
+
+export function playLandingThud() {
+  tone(110, 0.12, "triangle", 0.11, 48);
+}
+
+export function playFlipBonus() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.22, "sine", 0.11, null, i * 0.05));
+}
+
+export function playVehicleCrash() {
+  tone(125, 0.28, "sawtooth", 0.14, 36);
+  noiseBurst(0.3, 0.14, 580, "lowpass");
+}
+
+// ============================================================
 // PROCEDURAL BACKGROUND MUSIC — Unique Soundtrack per Game
 // Uses a warm DynamicsCompressor + soft echo/delay reverb bus
 // ============================================================
@@ -609,6 +674,41 @@ const SOUNDTRACKS = {
       if (beat % 2 === 0) mNote(bass[bar], 0.25, "triangle", 0.1, 0.01, 680);
       mNote(mel[bar][beat], 0.22, "sine", 0.068, 0.008, 3000);
       if (beat % 2 === 1) mTick(2900, 0.028, 0.026);
+    },
+  },
+
+  // 9. Physics Car Race — Driving Country-Rock Bass Groove (124 BPM)
+  car: {
+    stepMs: 242,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [110.0, 146.83, 164.81, 130.81]; // A D E C
+      const riffs = [
+        [440.0, 0, 523.25, 440.0, 392.0, 0, 440.0, 523.25],
+        [587.33, 0, 659.25, 587.33, 523.25, 0, 440.0, 523.25],
+        [659.25, 0, 587.33, 523.25, 493.88, 0, 523.25, 587.33],
+        [523.25, 0, 392.0, 440.0, 523.25, 0, 493.88, 440.0],
+      ];
+      mNote(roots[bar] / (beat % 2 === 0 ? 2 : 1), 0.2, "triangle", 0.11, 0.01, 680);
+      const r = riffs[bar][beat];
+      if (r > 0) mNote(r, 0.22, "triangle", 0.07, 0.01, 2400);
+      if (beat % 2 === 1) mTick(3100, 0.03, 0.028);
+    },
+  },
+
+  // 10. Stunt Bike Race — High-Energy Stunt Synth Beat (132 BPM)
+  bike: {
+    stepMs: 227,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [164.81, 130.81, 196.0, 146.83]; // E C G D
+      const lead = [659.25, 783.99, 659.25, 987.77, 880.0, 783.99, 659.25, 587.33];
+      mNote(roots[bar] / 2, 0.19, "sawtooth", 0.08, 0.01, 560);
+      if (beat % 2 === 0 || beat === 7) mNote(lead[beat], 0.18, "triangle", 0.072, 0.008, 2800);
+      if (beat === 2 || beat === 6) mTick(2400, 0.038, 0.034);
+      else mTick(4400, 0.018, 0.018);
     },
   },
 };

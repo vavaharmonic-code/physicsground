@@ -217,4 +217,55 @@ export const CARD_ILLUSTRATIONS = {
       <line x1="14" y1="82" x2="190" y2="82" stroke="#78350F" stroke-width="3.5"/>
     </svg>
   `,
+
+  car: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="carSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#93C5FD"/>
+          <stop offset="100%" stop-color="#EFF6FF"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="100" fill="url(#carSky)"/>
+      <path d="M0 78 Q50 52 105 68 T200 48 L200 100 L0 100 Z" fill="#15803D"/>
+      <path d="M0 78 Q50 52 105 68 T200 48" fill="none" stroke="#22C55E" stroke-width="6"/>
+      <!-- Coins & Fuel -->
+      <circle cx="144" cy="40" r="6" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <circle cx="160" cy="33" r="6" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <rect x="172" y="25" width="14" height="16" rx="2.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="179" y="36" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="Inter, sans-serif">F</text>
+      <!-- Rally SUV -->
+      <g transform="translate(82,52) rotate(-14)">
+        <rect x="-26" y="-8" width="52" height="15" rx="4" fill="#E53935" stroke="#7F1D1D" stroke-width="1.5"/>
+        <path d="M-16 -8 L-8 -18 L12 -18 L20 -8 Z" fill="#1E293B"/>
+        <path d="M2 -16 L10 -16 L16 -9 L2 -9 Z" fill="#93C5FD"/>
+        <circle cx="-17" cy="10" r="8" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="17" cy="10" r="8" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+      </g>
+    </svg>
+  `,
+
+  bike: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="bikeSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FECACA"/>
+          <stop offset="100%" stop-color="#FEF3C7"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="100" fill="url(#bikeSky)"/>
+      <path d="M0 92 Q60 54 112 72 L112 100 L0 100 Z" fill="#9A3412"/>
+      <path d="M0 92 Q60 54 112 72" fill="none" stroke="#F97316" stroke-width="5"/>
+      <path d="M40 52 C80 18 140 16 172 48" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <!-- Mid-air stunt dirt bike -->
+      <g transform="translate(114,38) rotate(-28)">
+        <polygon points="-24,-2 -4,-8 18,-6 24,-12 20,2 -18,6" fill="#1976D2" stroke="#0F2342" stroke-width="1.3"/>
+        <line x1="-6" y1="-8" x2="-4" y2="-20" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <line x1="-4" y1="-20" x2="12" y2="-11" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="-4" cy="-24" r="6" fill="#E53935" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="-18" cy="10" r="8" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="18" cy="10" r="8" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+      </g>
+    </svg>
+  `,
 };

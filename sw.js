@@ -1,10 +1,13 @@
-const CACHE_NAME = "physics-ground-v8";
+const CACHE_NAME = "physics-ground-v9";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./manifest.json",
   "./icons/icon.svg",
+  "./js/vendor/matter.min.js",
+  "./js/physics/terrain.js",
+  "./js/physics/vehicleBuilder.js",
   "./js/main.js",
   "./js/storage.js",
   "./js/audio.js",
@@ -17,7 +20,9 @@ const ASSETS = [
   "./js/games/echo_pulse.js",
   "./js/games/magnet_shift.js",
   "./js/games/paper_glider.js",
-  "./js/games/chain_reaction.js"
+  "./js/games/chain_reaction.js",
+  "./js/games/carRace.js",
+  "./js/games/bikeRace.js"
 ];
 
 self.addEventListener("install", (event) => {
