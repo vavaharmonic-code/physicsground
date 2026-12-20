@@ -54,6 +54,26 @@ export const BRIDGE_LEVELS = [
   },
 ];
 
+// Expand to 15 escalating bridge engineering challenges
+const _BR_NAMES = [
+  "Valley Crossing", "Iron Arch", "River Pier", "Highline Span", "Cargo Test",
+  "Double Truss", "Windy Ridge", "Steel Gorge", "Mega Freight", "Titan Bridge"
+];
+for (let i = 0; i < 10; i++) {
+  const hasPillar = i % 3 === 1;
+  BRIDGE_LEVELS.push({
+    name: _BR_NAMES[i],
+    hint: hasPillar
+      ? "Brace both halves symmetrically onto the central stone pillar!"
+      : "Use triangular steel trusses under the deck to keep beams green under the heavy van.",
+    budget: hasPillar ? 600 + i * 18 : 660 + i * 26,
+    leftCliff: 55,
+    rightCliff: 305,
+    truckWeight: +(1.35 + i * 0.1).toFixed(2),
+    pillarX: hasPillar ? 180 : null,
+  });
+}
+
 function costOf(mat, len) {
   return Math.round(len * (mat === "road" ? 0.95 : 0.62));
 }

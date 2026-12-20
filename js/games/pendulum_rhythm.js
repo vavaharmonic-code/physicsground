@@ -72,6 +72,27 @@ export const PENDULUM_LEVELS = [
   },
 ];
 
+// Expand to 15 escalating rhythm & momentum levels
+const _PEND_NAMES = [
+  "Echo Waltz", "Silver Swing", "Cradle Rush", "Pulse Drift", "Golden Beat",
+  "Rapid Chime", "Arc Maestro", "Momentum Wave", "Tempo Storm", "Grand Carillon"
+];
+for (let i = 0; i < 10; i++) {
+  PENDULUM_LEVELS.push({
+    name: _PEND_NAMES[i],
+    hint: "Listen to the beat pulse and release the swinging bob slightly ahead of the target!",
+    bpm: 102 + i * 5,
+    hitsNeeded: 5 + Math.floor(i / 2),
+    maxMisses: i < 5 ? 5 : 4,
+    length: Math.max(118, 146 - i * 2),
+    amp: Math.min(1.22, 1.0 + i * 0.022),
+    speed: +(1.25 + i * 0.08).toFixed(2),
+    targetSpeed: +(1.1 + i * 0.14).toFixed(2),
+    targetRadius: Math.max(20, 27 - Math.floor(i / 2)),
+    cradle: i % 2 === 0 || i >= 6,
+  });
+}
+
 export function createPendulumRhythmGame(ctx, api) {
   let levelIdx = 0;
   let sandbox = false;

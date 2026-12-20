@@ -59,6 +59,29 @@ export const GLIDER_LEVELS = [
   },
 ];
 
+// Expand to 15 aerodynamic wind-tunnel levels
+const _GLIDER_NAMES = [
+  "Thermal Lift", "Breeze Alley", "High Draft", "Gust Gate", "Ridge Glide",
+  "Jetstream", "Sky Slot", "Crosswind Pro", "Cloud Climb", "Turbulence", "Aero Master"
+];
+for (let i = 0; i < 11; i++) {
+  const high = i % 2 === 0;
+  GLIDER_LEVELS.push({
+    name: _GLIDER_NAMES[i],
+    launch: { x: 38, y: high ? 290 : 145, vx: 136 + (i % 3) * 4, vy: high ? -18 : 8 },
+    window: { x: 332, y: high ? 88 + (i % 3) * 20 : 275 - (i % 3) * 20, h: Math.max(66, 86 - Math.floor(i / 2) * 3) },
+    obstacles: [
+      { x: 145 + (i % 2) * 18, y: high ? 285 : 0, w: 26, h: high ? 175 : 175 },
+      { x: 235 - (i % 2) * 14, y: high ? 0 : 295, w: 26, h: high ? 140 : 165 },
+    ],
+    fans: [
+      { id: `gf1_${i}`, x: 105, y: high ? 390 : 265, angle: -Math.PI / 2.1, speed: 0.75 },
+      { id: `gf2_${i}`, x: 205, y: high ? 225 : 375, angle: high ? -Math.PI * 0.55 : -Math.PI * 0.45, speed: 0.65 },
+      ...(i >= 3 ? [{ id: `gf3_${i}`, x: 275, y: high ? 345 : 155, angle: high ? -Math.PI / 2 : Math.PI * 0.45, speed: 0.6 }] : []),
+    ],
+  });
+}
+
 export function createPaperGliderGame(ctx, api) {
   let levelIdx = 0;
   let level = null;

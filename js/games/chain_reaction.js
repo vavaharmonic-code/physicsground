@@ -55,6 +55,30 @@ export const CHAIN_LEVELS = [
   },
 ];
 
+// Expand to 15 progressive Rube Goldberg chain puzzles
+const _CH_NAMES = [
+  "Domino Drop", "Spring Relay", "Twin Hop", "Slope Bounce", "Clockwork Run",
+  "Triple Spring", "Switch Rush", "Zig-Zag Pro", "Cascade Box", "Kinetic Loop", "Master Chain"
+];
+for (let i = 0; i < 11; i++) {
+  const fromRight = i % 2 === 1;
+  const domCount = 4 + Math.min(4, Math.floor(i / 3));
+  const dominoes = [];
+  for (let d = 0; d < domCount; d++) dominoes.push(190 + d * 22);
+  CHAIN_LEVELS.push({
+    name: _CH_NAMES[i],
+    ball: { x: fromRight ? 310 : 46, y: 74 + (i % 3) * 8, r: 12 },
+    fixedRamps: [fromRight ? { x1: 336, y1: 110, x2: 244, y2: 158 } : { x1: 20, y1: 110, x2: 112, y2: 158 }],
+    pieces: [
+      { id: `cp1_${i}`, type: "ramp", x: 175, y: 230, w: 96, angle: fromRight ? -0.24 : 0.24 },
+      { id: `cp2_${i}`, type: "spring", x: fromRight ? 235 : 120, y: 325, w: 52, angle: 0 },
+      ...(i >= 2 ? [{ id: `cp3_${i}`, type: "ramp", x: fromRight ? 120 : 145, y: 345, w: 92, angle: 0.22 }] : []),
+    ],
+    dominoes,
+    goal: { x: Math.min(332, dominoes[dominoes.length - 1] + 28), y: FLOOR_Y - 14 },
+  });
+}
+
 function rampEndpoints(p) {
   const hw = p.w / 2;
   return {

@@ -71,6 +71,38 @@ export const GRAVITY_LEVELS = [
   },
 ];
 
+// Expand to 15 progressive playable orbital slingshot systems
+const _GRAV_NAMES = [
+  "Lunar Arc", "Outer Drift", "Nebula Gate", "Triple Orbit", "Saturn Whip",
+  "Comet Curve", "Deep Binary", "Pulsar Pass", "Horizon Loop", "Galactic Crown"
+];
+const _GRAV_COLORS = ["#38BDF8", "#F97316", "#A78BFA", "#EAB308", "#34D399", "#F472B6"];
+for (let i = 0; i < 10; i++) {
+  const flip = i % 2 === 0;
+  const planets = [
+    { x: flip ? 132 : 228, y: 255 - (i % 3) * 18, r: 24 + (i % 3) * 3, mass: 100 + (i % 4) * 14, color: _GRAV_COLORS[i % 6], ring: i % 2 === 0 },
+    { x: flip ? 245 : 115, y: 165 + (i % 2) * 35, r: 22 + ((i + 1) % 3) * 3, mass: 92 + (i % 3) * 15, color: _GRAV_COLORS[(i + 2) % 6], ring: i % 3 === 0 },
+  ];
+  if (i >= 3) {
+    planets.push({ x: 180 + (flip ? 55 : -55), y: 325 - (i % 2) * 20, r: 20, mass: 82 + (i % 3) * 10, color: _GRAV_COLORS[(i + 4) % 6], ring: false });
+  }
+  if (i >= 7) {
+    planets.push({ x: 180, y: 112, r: 18, mass: 78, color: _GRAV_COLORS[(i + 5) % 6], ring: true });
+  }
+  GRAVITY_LEVELS.push({
+    name: _GRAV_NAMES[i],
+    hint: "Watch the dashed trajectory preview and use the planets' gravity wells to thread every checkpoint into the portal.",
+    launch: { x: flip ? 52 : 308, y: 396 },
+    goal: { x: flip ? 304 : 56, y: 74, r: 21 },
+    checkpoints: [
+      { x: 180, y: 300 },
+      { x: flip ? 215 : 145, y: 190 },
+      ...(i >= 4 ? [{ x: flip ? 120 : 240, y: 125 }] : []),
+    ],
+    planets,
+  });
+}
+
 function makeStars() {
   const arr = [];
   for (let i = 0; i < 42; i++) {

@@ -59,6 +59,32 @@ export const ECHO_LEVELS = [
   },
 ];
 
+// Expand to 15 dark-chamber acoustic puzzles
+const _ECHO_NAMES = [
+  "Sonar Drift", "Vault Bounce", "Quiet Zone", "Twin Angles", "Deep Reverb",
+  "Foam Maze", "Bell Tower", "Triple Echo", "Silent Wall", "Shadow Ring", "Master Chamber"
+];
+for (let i = 0; i < 11; i++) {
+  const flip = i % 2 === 0;
+  const refs = [
+    { id: `er1_${i}`, x: 115 + (i % 3) * 18, y: flip ? 115 : 345, angle: flip ? 0.3 : -0.3, len: 68 },
+    { id: `er2_${i}`, x: 255 - (i % 2) * 20, y: flip ? 120 : 340, angle: flip ? -0.3 : 0.3, len: 68 },
+  ];
+  if (i >= 2) refs.push({ id: `er3_${i}`, x: 180, y: flip ? 355 : 105, angle: 0, len: 64 });
+  if (i >= 6) refs.push({ id: `er4_${i}`, x: 180, y: 225, angle: 0.5, len: 58 });
+  ECHO_LEVELS.push({
+    name: _ECHO_NAMES[i],
+    emitter: { x: 42, y: flip ? 110 + (i % 3) * 30 : 345 - (i % 3) * 28, angle: flip ? 0.08 : -0.08 },
+    bell: { x: 312, y: flip ? 340 - (i % 3) * 26 : 110 + (i % 3) * 26, r: 21 },
+    foams: [
+      { x: 138, y: 185, w: 84, h: 20 },
+      ...(i >= 3 ? [{ x: flip ? 232 : 98, y: 255, w: 22, h: 92 }] : []),
+    ],
+    walls: [],
+    reflectors: refs,
+  });
+}
+
 function segHit(ax, ay, dx, dy, x1, y1, x2, y2) {
   const sx = x2 - x1;
   const sy = y2 - y1;

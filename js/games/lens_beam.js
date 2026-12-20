@@ -88,6 +88,42 @@ export const LENS_LEVELS = [
   },
 ];
 
+// Expand to 15 progressive playable optics puzzles
+const _LENS_NAMES = [
+  "Crystal Split", "Narrow Corridor", "Prism Arc", "Mirror Vault", "Dual Refraction",
+  "Ruby Chamber", "Photon Zig-Zag", "Golden Focus", "Labyrinth Ray", "Grand Optics"
+];
+for (let i = 0; i < 10; i++) {
+  const n = i + 6;
+  const flip = i % 2 === 0;
+  const ey = flip ? 95 + (i % 3) * 35 : 350 - (i % 3) * 30;
+  const ty = flip ? 355 - (i % 3) * 28 : 95 + (i % 3) * 28;
+  const els = [
+    { id: `m1_${n}`, type: "mirror", x: 165 + (i % 2) * 30, y: flip ? 150 : 300, angle: flip ? 0.38 : -0.38, len: 66 },
+    { id: `m2_${n}`, type: "mirror", x: 120 + (i % 3) * 25, y: flip ? 320 : 140, angle: flip ? -0.32 : 0.32, len: 64 },
+    { id: `l1_${n}`, type: "lens", x: 215, y: 230, angle: Math.PI / 2, len: 78, f: 108 - (i % 3) * 10 },
+  ];
+  if (i >= 3) {
+    els.push({ id: `p1_${n}`, type: "prism", x: 255, y: flip ? 155 : 295, angle: flip ? -0.45 : 0.45, size: 46, bend: flip ? -0.68 : 0.68 });
+  }
+  LENS_LEVELS.push({
+    name: _LENS_NAMES[i],
+    hint: "Use mirrors to redirect around the walls, then fine-tune lens/prism angle to hit the star and bonus gems.",
+    emitter: { x: 36, y: ey, angle: 0 },
+    target: { x: 312, y: ty, r: 21 },
+    gems: [
+      { x: 150 + (i % 3) * 32, y: 220 + (flip ? -30 : 30) },
+      { x: 252, y: ty },
+      ...(i >= 5 ? [{ x: 185, y: flip ? 340 : 115 }] : []),
+    ],
+    obstacles: [
+      { x: 95 + (i % 3) * 18, y: 185, w: 98, h: 20 },
+      { x: 205 - (i % 2) * 20, y: 265, w: 92, h: 20 },
+    ],
+    elements: els,
+  });
+}
+
 function cloneElements(list) {
   return list.map((el) => ({ ...el }));
 }

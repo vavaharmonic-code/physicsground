@@ -17,6 +17,40 @@ export const BIKE_LEVELS = [
   { name: "Skyline Pro", theme: "alpine", length: 3100, amp: 82, freq: 0.0053, bridgeAt: 1520, gapAt: 960, rampBoost: 1.35 },
 ];
 
+// Expand both Car Race and Stunt Bike Race to 15 progressive stages
+const _TERRAIN_THEMES = ["meadow", "canyon", "sunset", "alpine"];
+const _CAR_EXTRA = [
+  "Dusty Trail", "Red Rock Run", "Switchback", "River Plank", "Foggy Peak",
+  "Canyon Leap", "Iron Ridge", "Thunder Valley", "Cloud Summit", "Ice Climber", "Rally Legend"
+];
+const _BIKE_EXTRA = [
+  "Desert Whip", "Double Air", "Cliff Hanger", "Sunset Loop", "Wood Kicker",
+  "Ridge Flyer", "Apex Jump", "Nitro Valley", "Storm Peak", "Sky Acrobat", "Stunt Champion"
+];
+for (let i = 0; i < 11; i++) {
+  const th = _TERRAIN_THEMES[i % 4];
+  CAR_LEVELS.push({
+    name: _CAR_EXTRA[i],
+    theme: th,
+    length: 2800 + i * 160,
+    amp: Math.min(96, 62 + i * 3.2),
+    freq: +(0.0046 + (i % 4) * 0.00025).toFixed(5),
+    bridgeAt: i % 2 === 0 ? 960 + (i % 3) * 140 : null,
+    gapAt: i % 2 === 1 || i >= 5 ? 1680 + (i % 3) * 150 : null,
+    steep: +(1.15 + i * 0.04).toFixed(2),
+  });
+  BIKE_LEVELS.push({
+    name: _BIKE_EXTRA[i],
+    theme: _TERRAIN_THEMES[(i + 2) % 4],
+    length: 2700 + i * 155,
+    amp: Math.min(94, 62 + i * 3),
+    freq: +(0.0047 + (i % 4) * 0.00025).toFixed(5),
+    bridgeAt: i % 3 === 1 ? 1050 + (i % 2) * 180 : null,
+    gapAt: i % 2 === 0 || i >= 4 ? 1420 + (i % 3) * 190 : null,
+    rampBoost: +(1.2 + i * 0.04).toFixed(2),
+  });
+}
+
 const THEMES = {
   meadow: { skyTop: "#BAE6FD", skyBot: "#F0FDF4", hill: "#86EFAC", ground: "#15803D", top: "#22C55E" },
   canyon: { skyTop: "#FED7AA", skyBot: "#FFF7ED", hill: "#FDBA74", ground: "#9A3412", top: "#EA580C" },

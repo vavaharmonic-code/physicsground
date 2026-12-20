@@ -56,6 +56,31 @@ export const MAGNET_LEVELS = [
   },
 ];
 
+// Expand to 15 progressive magnetic field puzzles
+const _MAG_NAMES = [
+  "Dipole Curve", "North Gate", "South Push", "Flux Corridor", "Iron Curve",
+  "Polarity Run", "Field Drift", "Coil Canyon", "Dual Barrier", "Gauss Master", "Tesla Crown"
+];
+for (let i = 0; i < 11; i++) {
+  const flip = i % 2 === 0;
+  const magnets = [
+    { id: `mm1_${i}`, x: 115 + (i % 3) * 18, y: 305 - (i % 2) * 35, mode: "OFF", strength: 1.15 },
+    { id: `mm2_${i}`, x: 250 - (i % 2) * 16, y: 170 + (i % 3) * 20, mode: "OFF", strength: 1.15 },
+  ];
+  if (i >= 2) magnets.push({ id: `mm3_${i}`, x: 180, y: 235, mode: "OFF", strength: 1.1 });
+  if (i >= 6) magnets.push({ id: `mm4_${i}`, x: flip ? 285 : 75, y: 305, mode: "OFF", strength: 1.0 });
+  MAGNET_LEVELS.push({
+    name: _MAG_NAMES[i],
+    start: { x: flip ? 52 : 308, y: 392, vx: flip ? 90 : -90, vy: -178 },
+    goal: { x: flip ? 302 : 58, y: 80, r: 23 },
+    hazards: [
+      { x: 130, y: 205, w: 96, h: 20 },
+      ...(i >= 4 ? [{ x: flip ? 60 : 210, y: 135, w: 88, h: 18 }] : []),
+    ],
+    magnets,
+  });
+}
+
 export function createMagnetShiftGame(ctx, api) {
   let levelIdx = 0;
   let level = null;
