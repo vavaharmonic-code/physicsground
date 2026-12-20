@@ -225,7 +225,6 @@ function renderHub() {
       <article class="game-card">
         <div class="card-header ${g.id}">
           <h2 class="card-title">${g.name}</h2>
-          <span class="card-tag">${g.tag}</span>
         </div>
         <div class="card-art">${CARD_ILLUSTRATIONS[g.id]}</div>
         <div class="card-foot">
