@@ -53,28 +53,11 @@ body {
   box-shadow: 0 16px 48px rgba(15, 23, 42, 0.14);
 }
 
-/* Fullscreen & landscape gameplay fill 100% cleanly */
+/* Fullscreen vertical portrait gameplay fill */
 .app-shell.in-game,
 :fullscreen .app-shell {
   max-width: 100%;
   box-shadow: none;
-}
-
-@media (orientation: landscape) and (max-height: 520px) {
-  .app-shell.in-game {
-    max-width: 100%;
-    box-shadow: none;
-  }
-  .game-header {
-    padding: 5px 12px;
-  }
-  .game-controls {
-    padding: 5px 10px;
-  }
-  .game-info-banner {
-    padding: 4px 10px;
-    font-size: 11px;
-  }
 }
 
 @media (max-width: 480px) {

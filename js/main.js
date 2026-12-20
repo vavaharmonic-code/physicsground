@@ -178,7 +178,6 @@ const backToMenuBtn = document.getElementById("backToMenuBtn");
 const gameHeaderTitle = document.getElementById("gameHeaderTitle");
 const levelPillBtn = document.getElementById("levelPillBtn");
 const appShell = document.querySelector(".app-shell");
-const rotateScreenBtn = document.getElementById("rotateScreenBtn");
 const demoModal = document.getElementById("demoModal");
 const demoModalTitle = document.getElementById("demoModalTitle");
 const demoCanvas = document.getElementById("demoCanvas");
@@ -361,9 +360,6 @@ function switchTab(tab) {
   stopGameMusic();
   stopEngine();
   appShell?.classList.remove("in-game");
-  if (screen.orientation && typeof screen.orientation.unlock === "function") {
-    try { screen.orientation.unlock(); } catch {}
-  }
   if (activeGameInstance && typeof activeGameInstance.destroy === "function") activeGameInstance.destroy();
   if (activeGameMeta?.id === "echo") disableTorchSync();
   activeGameMeta = null;
@@ -508,11 +504,11 @@ function launchGame(gameId, levelNum = null, options = {}) {
 
   activeGameInstance = meta.factory(ctx, gameApi);
 
-  // Switch views & enter fullscreen (horizontal or vertical freely supported)
+  // Switch views & enter vertical fullscreen mode
   appShell?.classList.add("in-game");
   requestAppFullscreen();
-  if (screen.orientation && typeof screen.orientation.unlock === "function") {
-    try { screen.orientation.unlock(); } catch {}
+  if (screen.orientation && typeof screen.orientation.lock === "function") {
+    try { screen.orientation.lock("portrait").catch(() => {}); } catch {}
   }
   hubHeader.classList.add("hidden");
   gameHeader.classList.remove("hidden");
@@ -578,26 +574,6 @@ demoStartPlayBtn?.addEventListener("click", () => {
   const id = demoGameId;
   closeDemo();
   if (id) launchGame(id);
-});
-
-let lockedLandscape = false;
-rotateScreenBtn?.addEventListener("click", async () => {
-  requestAppFullscreen();
-  if (screen.orientation && typeof screen.orientation.lock === "function") {
-    try {
-      lockedLandscape = !lockedLandscape;
-      await screen.orientation.lock(lockedLandscape ? "landscape" : "portrait");
-      setTimeout(resizeCanvas, 120);
-      return;
-    } catch {
-      // Browsers on desktop/iOS ignore lock — show friendly tip
-    }
-  }
-  showToast("Rotate your phone sideways anytime for horizontal fullscreen!", 2800);
-});
-
-window.addEventListener("orientationchange", () => {
-  setTimeout(() => { if (activeGameInstance) resizeCanvas(); }, 180);
 });
 
 sandboxList.addEventListener("click", (e) => {
