@@ -283,4 +283,113 @@ export const GAME_DEMOS = {
       ctx.restore();
     },
   },
+  ragdoll: {
+    title: "Ragdoll Dismount",
+    steps: [
+      "Drag anywhere to aim your push, or tap TURBO VAN HIT!",
+      "Big crashes trigger dramatic slow-mo & Tamil commentary.",
+      "Rack up bone hits, flips & bumper combos for 3 stars!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#FFEDD5"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#475569";
+      for (let i = 0; i < 4; i++) ctx.fillRect(i * 42, 42 + i * 26, 62, 110);
+      const p = (t * 0.65) % 1;
+      const x = 44 + p * 185, y = 32 + p * 100;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p * Math.PI * 4);
+      ctx.fillStyle = "#F97316"; ctx.fillRect(-7, -12, 14, 24);
+      ctx.fillStyle = "#FDE047"; ctx.beginPath(); ctx.arc(0, -18, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#0F172A"; ctx.font = "800 12px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("AYYO AMMA!!", 195, 34);
+    },
+  },
+  wheels: {
+    title: "Wheel Chaos",
+    steps: [
+      "Switch between Cycle, Wheelchair, or Segway anytime.",
+      "Use GAS, LEAN & JUMP to clear spikes, gaps & spinning saws.",
+      "Survive comic part-pops all the way to the GOAL flag!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#DCFCE7"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#15803D"; ctx.fillRect(0, 116, w, 36);
+      const x = 34 + ((t * 78) % 210);
+      const jump = Math.max(0, Math.sin((x - 100) * 0.045) * 44);
+      ctx.fillStyle = "#94A3B8"; ctx.beginPath(); ctx.arc(148, 108, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#16A34A"; ctx.fillRect(x - 14, 92 - jump, 28, 14);
+      ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(x - 10, 108 - jump, 6, 0, Math.PI * 2); ctx.arc(x + 10, 108 - jump, 6, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  tabs: {
+    title: "Wobbly Battle",
+    steps: [
+      "Pick Brawler, Shield, Archer, or Giant with your Gold.",
+      "Tap the LEFT blue zone to deploy your wobbly squad.",
+      "Hit ⚔ FIGHT and watch the hilarious ragdoll battle!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#86EFAC"; ctx.fillRect(0, 0, w, h);
+      const wob = Math.sin(t * 7) * 0.28;
+      const push = Math.abs(Math.sin(t * 2)) * 28;
+      ctx.save(); ctx.translate(92 + push, 82); ctx.rotate(wob);
+      ctx.fillStyle = "#2563EB"; ctx.fillRect(-10, -22, 20, 38); ctx.restore();
+      ctx.save(); ctx.translate(188 - push, 82); ctx.rotate(-wob);
+      ctx.fillStyle = "#DC2626"; ctx.fillRect(-12, -26, 24, 44); ctx.restore();
+      ctx.fillStyle = "#FDE047"; ctx.font = "800 13px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("BONK!", 140, 38);
+    },
+  },
+  bottle: {
+    title: "Bottle Flip Twist",
+    steps: [
+      "Swipe UP (or tap FLIP IT!) to launch the sloshing bottle.",
+      "Watch out for spinning fan wind gusts mid-air!",
+      "Land upright on the target shelf to clear each stage.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#E0F2FE"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#92400E"; ctx.fillRect(96, 118, 96, 14);
+      const p = (t * 0.6) % 1;
+      const y = 94 - Math.sin(p * Math.PI) * 58;
+      ctx.save(); ctx.translate(144, y); ctx.rotate(p * Math.PI * 2);
+      ctx.fillStyle = "#BAE6FD"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+      ctx.fillRect(-9, -16, 18, 32); ctx.strokeRect(-9, -16, 18, 32);
+      ctx.fillStyle = "#0EA5E9"; ctx.fillRect(-8, 2, 16, 13);
+      ctx.restore();
+    },
+  },
+  cupstack: {
+    title: "Cup Stack Fail",
+    steps: [
+      "Tap anywhere when the swaying cup lines up with your tower.",
+      "Hold steady after the last cup to win a Perfect Stack.",
+      "Or smash OOPS! KICK for a hilarious domino crash!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#FCE7F3"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#92400E"; ctx.fillRect(50, 122, 180, 12);
+      ctx.fillStyle = "#EC4899"; ctx.fillRect(108, 90, 24, 32);
+      ctx.fillStyle = "#8B5CF6"; ctx.fillRect(142, 90, 24, 32);
+      const sx = 140 + Math.sin(t * 2.5) * 46;
+      ctx.fillStyle = "#3B82F6"; ctx.fillRect(sx - 12, 26, 24, 30);
+    },
+  },
+  hammer: {
+    title: "Hammer Climb",
+    steps: [
+      "Drag around the pot climber to swing the steel hammer.",
+      "Hook ledges above and push DOWN to vault upward!",
+      "Big falls trigger slow-mo and 'Ayyo Pochae!' comedy!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#E0F2FE"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#475569"; ctx.fillRect(36, 108, 104, 44); ctx.fillRect(148, 66, 98, 86);
+      const a = -0.9 + Math.sin(t * 2.6) * 0.55;
+      ctx.strokeStyle = "#92400E"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(116, 92); ctx.lineTo(116 + Math.cos(a) * 52, 92 + Math.sin(a) * 52); ctx.stroke();
+      ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(116, 98, 13, 0, Math.PI); ctx.fill();
+      ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(116, 82, 6, 0, Math.PI * 2); ctx.fill();
+    },
+  },
 };

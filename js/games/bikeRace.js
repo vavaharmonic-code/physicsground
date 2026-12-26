@@ -49,8 +49,8 @@ export function createBikeRaceGame(ctx, api) {
     stopEngine();
   }
   function onKeyDown(e) {
-    if (e.code === "ArrowRight" || e.code === "KeyD") input.gas = true;
-    if (e.code === "ArrowLeft" || e.code === "KeyA") input.brake = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") { input.gas = true; e.preventDefault(); }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { input.brake = true; e.preventDefault(); }
     if (e.code === "Space" || e.code === "ShiftLeft") {
       if (!input.nitro && nitro > 10) playNitroBoost();
       input.nitro = true;
@@ -85,11 +85,12 @@ export function createBikeRaceGame(ctx, api) {
       return;
     }
 
-    engine = Matter.Engine.create({ gravity: { x: 0, y: 1.05 } });
+    engine = Matter.Engine.create({ gravity: { x: 0, y: 1.02 } });
     terrain = buildTerrain(Matter, levelCfg, "bike");
     terrain.addToWorld(engine.world);
-    vehicle = createVehicle(Matter, "bike", 110, 274);
+    vehicle = createVehicle(Matter, "bike", 115, 292);
     Matter.Composite.add(engine.world, vehicle.composite);
+    let wheelContacts = 0;
 
     Matter.Events.on(engine, "collisionStart", (evt) => {
       if (won || crashed) return;
@@ -99,7 +100,7 @@ export function createBikeRaceGame(ctx, api) {
         const headHit =
           (a === vehicle.crashSensor && b.isStatic) ||
           (b === vehicle.crashSensor && a.isStatic);
-        if (headHit) {
+        if (headHit && elapsed > 0.35) {
           crashed = true;
           stopEngine();
           playVehicleCrash();
@@ -111,11 +112,12 @@ export function createBikeRaceGame(ctx, api) {
           (a.label === "wheel" && b.isStatic) ||
           (b.label === "wheel" && a.isStatic);
         if (wheelHit) {
+          wheelContacts++;
           if (!grounded) {
             grounded = true;
             playLandingThud();
             // Award bonus for full mid-air flips completed
-            const fullFlips = Math.floor(Math.abs(airRotAccum) / (Math.PI * 1.75));
+            const fullFlips = Math.floor(Math.abs(airRotAccum) / (Math.PI * 1.7));
             if (fullFlips > 0) {
               flips += fullFlips;
               nitro = Math.min(100, nitro + fullFlips * 35);
@@ -130,6 +132,16 @@ export function createBikeRaceGame(ctx, api) {
             }
             airRotAccum = 0;
           }
+        }
+      }
+    });
+    Matter.Events.on(engine, "collisionEnd", (evt) => {
+      for (const pair of evt.pairs) {
+        const a = pair.bodyA;
+        const b = pair.bodyB;
+        if ((a.label === "wheel" && b.isStatic) || (b.label === "wheel" && a.isStatic)) {
+          wheelContacts = Math.max(0, wheelContacts - 1);
+          if (wheelContacts === 0) grounded = false;
         }
       }
     });
@@ -186,20 +198,44 @@ export function createBikeRaceGame(ctx, api) {
       if (boost) nitro = Math.max(0, nitro - cDt * 34);
       else nitro = Math.min(100, nitro + cDt * 9);
 
+      const ang = vehicle.chassis.angle;
       if (input.gas) {
-        const target = boost ? 0.6 : vehicle.maxAngularSpeed;
-        Body.setAngularVelocity(vehicle.wheelBack, Math.min(target, vehicle.wheelBack.angularVelocity + 0.055));
-        if (boost) Body.applyForce(vehicle.chassis, vehicle.chassis.position, { x: 0.0068, y: -0.001 });
-        // Lean forward in air / wheelie balance
-        Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity + (grounded ? 0.006 : 0.012));
-        if (!sandbox) fuel = Math.max(0, fuel - cDt * 2.8);
+        const target = boost ? 0.72 : vehicle.maxAngularSpeed;
+        Body.setAngularVelocity(vehicle.wheelBack, Math.min(target, vehicle.wheelBack.angularVelocity + 0.085));
+        Body.setAngularVelocity(vehicle.wheelFront, Math.min(target * 0.9, vehicle.wheelFront.angularVelocity + 0.065));
+        // Reliable tangent drive force when grounded so right arrow zooms smoothly uphill!
+        if (grounded) {
+          const push = boost ? 0.0115 : 0.0068;
+          Body.applyForce(vehicle.chassis, vehicle.chassis.position, {
+            x: Math.cos(ang) * push,
+            y: Math.sin(ang) * push,
+          });
+          // Gentle upright stabilization when grounded (no nose-dive!)
+          const normAng = Math.atan2(Math.sin(ang), Math.cos(ang));
+          if (Math.abs(normAng) > 0.35) {
+            Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity - normAng * 0.045);
+          }
+        } else {
+          if (boost) Body.applyForce(vehicle.chassis, vehicle.chassis.position, { x: 0.0055, y: -0.0014 });
+          // Mid-air forward flip torque
+          Body.setAngularVelocity(vehicle.chassis, Math.min(0.14, vehicle.chassis.angularVelocity + 0.011));
+        }
+        if (!sandbox) fuel = Math.max(0, fuel - cDt * 2.4);
       } else if (input.brake) {
-        Body.setAngularVelocity(vehicle.wheelBack, Math.max(-0.22, vehicle.wheelBack.angularVelocity - 0.04));
-        // Lean back for clean back flips!
-        Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity - (grounded ? 0.007 : 0.0135));
+        Body.setAngularVelocity(vehicle.wheelBack, Math.max(-0.28, vehicle.wheelBack.angularVelocity - 0.06));
+        Body.setAngularVelocity(vehicle.wheelFront, Math.max(-0.24, vehicle.wheelFront.angularVelocity - 0.045));
+        if (grounded) {
+          Body.applyForce(vehicle.chassis, vehicle.chassis.position, {
+            x: -Math.cos(ang) * 0.0038,
+            y: -Math.sin(ang) * 0.0038,
+          });
+          Body.setAngularVelocity(vehicle.chassis, Math.max(-0.08, vehicle.chassis.angularVelocity - 0.006));
+        } else {
+          // Mid-air backflip torque
+          Body.setAngularVelocity(vehicle.chassis, Math.max(-0.15, vehicle.chassis.angularVelocity - 0.013));
+        }
       }
 
-      if (Math.abs(vehicle.chassis.velocity.y) > 2.2) grounded = false;
       if (!grounded) airRotAccum += vehicle.chassis.angularVelocity * (cDt * 60);
 
       const spd = Math.abs(vehicle.chassis.velocity.x);

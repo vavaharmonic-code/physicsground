@@ -46,8 +46,8 @@ export function createCarRaceGame(ctx, api) {
     stopEngine();
   }
   function onKeyDown(e) {
-    if (e.code === "ArrowRight" || e.code === "KeyD") input.gas = true;
-    if (e.code === "ArrowLeft" || e.code === "KeyA") input.brake = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") { input.gas = true; e.preventDefault(); }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { input.brake = true; e.preventDefault(); }
     if (e.code === "Space" || e.code === "ShiftLeft") {
       if (!input.nitro && nitro > 10) playNitroBoost();
       input.nitro = true;
@@ -168,17 +168,26 @@ export function createCarRaceGame(ctx, api) {
       if (boost) nitro = Math.max(0, nitro - cDt * 38);
       else nitro = Math.min(100, nitro + cDt * 8);
 
+      const ang = vehicle.chassis.angle;
       if (input.gas && hasFuel) {
-        const target = boost ? 0.54 : vehicle.maxAngularSpeed;
-        Body.setAngularVelocity(vehicle.wheelBack, Math.min(target, vehicle.wheelBack.angularVelocity + (boost ? 0.08 : 0.045)));
-        Body.setAngularVelocity(vehicle.wheelFront, Math.min(target, vehicle.wheelFront.angularVelocity + (boost ? 0.07 : 0.036)));
-        if (boost) Body.applyForce(vehicle.chassis, vehicle.chassis.position, { x: 0.0085, y: 0 });
-        Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity - 0.003);
-        if (!sandbox) fuel = Math.max(0, fuel - cDt * 3.6);
+        const target = boost ? 0.62 : vehicle.maxAngularSpeed;
+        Body.setAngularVelocity(vehicle.wheelBack, Math.min(target, vehicle.wheelBack.angularVelocity + (boost ? 0.09 : 0.065)));
+        Body.setAngularVelocity(vehicle.wheelFront, Math.min(target, vehicle.wheelFront.angularVelocity + (boost ? 0.08 : 0.055)));
+        if (!inAir) {
+          const push = boost ? 0.014 : 0.0062;
+          Body.applyForce(vehicle.chassis, vehicle.chassis.position, {
+            x: Math.cos(ang) * push,
+            y: Math.sin(ang) * push,
+          });
+        } else if (boost) {
+          Body.applyForce(vehicle.chassis, vehicle.chassis.position, { x: 0.008, y: 0 });
+        }
+        if (inAir) Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity - 0.003);
+        if (!sandbox) fuel = Math.max(0, fuel - cDt * 3.4);
       } else if (input.brake && hasFuel) {
-        Body.setAngularVelocity(vehicle.wheelBack, Math.max(-0.26, vehicle.wheelBack.angularVelocity - 0.042));
-        Body.setAngularVelocity(vehicle.wheelFront, Math.max(-0.26, vehicle.wheelFront.angularVelocity - 0.036));
-        Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity + 0.004);
+        Body.setAngularVelocity(vehicle.wheelBack, Math.max(-0.28, vehicle.wheelBack.angularVelocity - 0.05));
+        Body.setAngularVelocity(vehicle.wheelFront, Math.max(-0.28, vehicle.wheelFront.angularVelocity - 0.045));
+        if (inAir) Body.setAngularVelocity(vehicle.chassis, vehicle.chassis.angularVelocity + 0.004);
         if (!sandbox) fuel = Math.max(0, fuel - cDt * 1.4);
       }
 

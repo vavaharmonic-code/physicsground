@@ -333,4 +333,155 @@ export const CARD_ILLUSTRATIONS = {
       </g>
     </svg>
   `,
+
+  ragdoll: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="rgBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FB923C"/>
+          <stop offset="100%" stop-color="#FEF3C7"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="100" fill="url(#rgBg)"/>
+      <!-- Staircase -->
+      <polygon points="0,30 48,30 48,48 76,48 76,66 106,66 106,84 136,84 136,100 0,100" fill="#475569"/>
+      <rect x="42" y="30" width="6" height="18" fill="#FACC15"/>
+      <rect x="70" y="48" width="6" height="18" fill="#FACC15"/>
+      <rect x="100" y="66" width="6" height="18" fill="#FACC15"/>
+      <!-- Tumbling Ragdoll -->
+      <g transform="translate(116,42) rotate(52)">
+        <rect x="-8" y="-14" width="16" height="28" rx="5" fill="#F97316" stroke="#0F172A" stroke-width="1.6"/>
+        <rect x="-24" y="-10" width="16" height="6" rx="3" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="8" y="-10" width="16" height="6" rx="3" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="-7" y="13" width="6" height="20" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="1" y="13" width="6" height="20" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+        <circle cx="0" cy="-24" r="9.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      </g>
+      <!-- Comic burst -->
+      <circle cx="152" cy="70" r="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="164" y="24" text-anchor="middle" fill="#7C2D12" font-size="11" font-weight="800" font-family="Inter, sans-serif">AYYO!</text>
+    </svg>
+  `,
+
+  wheels: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <linearGradient id="whBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#86EFAC"/>
+        <stop offset="100%" stop-color="#ECFCCB"/>
+      </linearGradient>
+      <rect width="200" height="100" fill="url(#whBg)"/>
+      <rect x="0" y="76" width="200" height="24" fill="#15803D"/>
+      <rect x="0" y="76" width="200" height="5" fill="#22C55E"/>
+      <!-- Spinning saw blade -->
+      <circle cx="144" cy="64" r="18" fill="#94A3B8" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 3"/>
+      <circle cx="144" cy="64" r="5" fill="#EF4444"/>
+      <!-- Bike rider -->
+      <g transform="translate(68,54) rotate(-14)">
+        <circle cx="-18" cy="14" r="10" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="18" cy="14" r="10" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+        <polyline points="-18,14 0,0 18,14 10,-12" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="-2" y1="-2" x2="-1" y2="-20" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="-1" cy="-26" r="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>
+      </g>
+      <rect x="112" y="24" width="18" height="10" rx="3" transform="rotate(24 121 29)" fill="#EF4444"/>
+    </svg>
+  `,
+
+  tabs: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#86EFAC"/>
+      <line x1="100" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <!-- Blue Wobbler Squad -->
+      <g transform="translate(46,56) rotate(12)">
+        <rect x="-10" y="-18" width="20" height="32" rx="9" fill="#2563EB" stroke="#0F172A" stroke-width="1.6"/>
+        <circle cx="1" cy="-8" r="3" fill="#FFF"/><circle cx="6" cy="-8" r="3" fill="#FFF"/>
+        <circle cx="2" cy="-8" r="1.4" fill="#0F172A"/><circle cx="7" cy="-8" r="1.4" fill="#0F172A"/>
+      </g>
+      <g transform="translate(76,42) rotate(-14)">
+        <rect x="-9" y="-16" width="18" height="28" rx="8" fill="#0284C7" stroke="#0F172A" stroke-width="1.5"/>
+        <rect x="5" y="-14" width="7" height="18" rx="2" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.2"/>
+      </g>
+      <!-- Red Wobbler Squad -->
+      <g transform="translate(132,46) rotate(-16)">
+        <rect x="-12" y="-22" width="24" height="40" rx="11" fill="#DC2626" stroke="#0F172A" stroke-width="1.8"/>
+        <circle cx="-4" cy="-10" r="3.4" fill="#FFF"/><circle cx="2" cy="-10" r="3.4" fill="#FFF"/>
+        <circle cx="-5" cy="-10" r="1.5" fill="#0F172A"/><circle cx="1" cy="-10" r="1.5" fill="#0F172A"/>
+      </g>
+      <text x="102" y="24" text-anchor="middle" fill="#FDE047" stroke="#0F172A" stroke-width="2.5" paint-order="stroke" font-size="14" font-weight="800" font-family="Inter, sans-serif">BONK!</text>
+    </svg>
+  `,
+
+  bottle: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <linearGradient id="btBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#F8FAFC"/>
+      </linearGradient>
+      <rect width="200" height="100" fill="url(#btBg)"/>
+      <!-- Spinning fan -->
+      <circle cx="38" cy="48" r="20" fill="#0F172A"/>
+      <ellipse cx="38" cy="36" rx="5" ry="10" fill="#38BDF8"/>
+      <ellipse cx="28" cy="54" rx="10" ry="5" fill="#38BDF8"/>
+      <ellipse cx="48" cy="54" rx="10" ry="5" fill="#38BDF8"/>
+      <path d="M62 40 H155 M62 50 H168 M62 60 H148" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+      <!-- Table -->
+      <rect x="86" y="76" width="94" height="12" rx="4" fill="#92400E"/>
+      <!-- Flipping water bottle -->
+      <g transform="translate(128,42) rotate(36)">
+        <rect x="-11" y="-14" width="22" height="36" rx="6" fill="rgba(226,232,240,0.8)" stroke="#334155" stroke-width="1.8"/>
+        <rect x="-10" y="6" width="20" height="15" rx="4" fill="#0EA5E9"/>
+        <rect x="-6" y="-22" width="12" height="9" rx="2" fill="#1D4ED8"/>
+      </g>
+    </svg>
+  `,
+
+  cupstack: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F3E8FF"/>
+        <stop offset="100%" stop-color="#FCE7F3"/>
+      </linearGradient>
+      <rect width="200" height="100" fill="url(#csBg)"/>
+      <rect x="24" y="80" width="152" height="10" rx="4" fill="#92400E"/>
+      <!-- Cup pyramid collapsing -->
+      <polygon points="56,56 76,56 73,80 59,80" fill="#EC4899" stroke="#0F172A" stroke-width="1.3"/>
+      <polygon points="82,56 102,56 99,80 85,80" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.3"/>
+      <g transform="translate(124,68) rotate(28)">
+        <polygon points="-10,-12 10,-12 7,12 -7,12" fill="#F59E0B" stroke="#0F172A" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(88,36) rotate(-18)">
+        <polygon points="-10,-12 10,-12 7,12 -7,12" fill="#3B82F6" stroke="#0F172A" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(114,26) rotate(42)">
+        <polygon points="-10,-12 10,-12 7,12 -7,12" fill="#10B981" stroke="#0F172A" stroke-width="1.3"/>
+      </g>
+      <!-- Comic shoe kicking -->
+      <rect x="2" y="64" width="38" height="16" rx="7" fill="#EF4444" stroke="#0F172A" stroke-width="1.6"/>
+    </svg>
+  `,
+
+  hammer: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#E0F2FE"/>
+      </linearGradient>
+      <rect width="200" height="100" fill="url(#hmBg)"/>
+      <!-- Cliffs -->
+      <rect x="0" y="68" width="110" height="32" rx="8" fill="#475569" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="116" y="34" width="84" height="66" rx="8" fill="#334155" stroke="#0F172A" stroke-width="1.8"/>
+      <!-- Summit Flag -->
+      <line x1="168" y1="34" x2="168" y2="6" stroke="#0F172A" stroke-width="3"/>
+      <polygon points="168,6 192,14 168,22" fill="#FACC15"/>
+      <!-- Climber in pot with Hammer -->
+      <g transform="translate(88,58)">
+        <line x1="0" y1="-6" x2="40" y2="-32" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="34" y="-41" width="12" height="20" rx="2.5" transform="rotate(-32 40 -31)" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+        <path d="M-13,0 A13,13 0 0 0 13,0 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="-6" y="-12" width="12" height="12" fill="#EF4444"/>
+        <circle cx="0" cy="-18" r="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>
+      </g>
+      <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="800" font-family="Inter, sans-serif">AYYO!</text>
+    </svg>
+  `,
 };

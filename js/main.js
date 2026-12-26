@@ -24,6 +24,12 @@ import { createPaperGliderGame } from "./games/paper_glider.js";
 import { createChainReactionGame } from "./games/chain_reaction.js";
 import { createCarRaceGame } from "./games/carRace.js";
 import { createBikeRaceGame } from "./games/bikeRace.js";
+import { createRagdollDismountGame } from "./games/ragdollDismount.js";
+import { createHappyWheelsGame } from "./games/happyWheels.js";
+import { createTabsBattleGame } from "./games/tabsBattle.js";
+import { createBottleFlipGame } from "./games/bottleFlip.js";
+import { createCupStackGame } from "./games/cupStack.js";
+import { createHammerClimbGame } from "./games/hammerClimb.js";
 
 const GAMES = [
   {
@@ -125,6 +131,66 @@ const GAMES = [
     playable: 15,
     sandboxDesc: "Practice front flips, back flips, and Nitro landings freely.",
     factory: createBikeRaceGame,
+  },
+  {
+    id: "ragdoll",
+    name: "Ragdoll Dismount",
+    tag: "COMEDY • SLOW-MO",
+    color: "#EA580C",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Push dummies, call turbo vans & enjoy Tamil slow-mo commentary!",
+    factory: createRagdollDismountGame,
+  },
+  {
+    id: "wheels",
+    name: "Wheel Chaos",
+    tag: "STUNT • OBSTACLES",
+    color: "#16A34A",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Cycle, Wheelchair & Segway mayhem past saws & spikes!",
+    factory: createHappyWheelsGame,
+  },
+  {
+    id: "tabs",
+    name: "Wobbly Battle",
+    tag: "ARMY • RAGDOLL",
+    color: "#2563EB",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Unlimited gold to spawn giant wobbly red vs blue battles!",
+    factory: createTabsBattleGame,
+  },
+  {
+    id: "bottle",
+    name: "Bottle Flip Twist",
+    tag: "SLOSH • FAN WIND",
+    color: "#0284C7",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Flip a half-full sloshing water bottle through spinning fans!",
+    factory: createBottleFlipGame,
+  },
+  {
+    id: "cupstack",
+    name: "Cup Stack Fail",
+    tag: "STACK • DOMINO",
+    color: "#9333EA",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Build crazy tall cup towers and trigger dramatic collapses!",
+    factory: createCupStackGame,
+  },
+  {
+    id: "hammer",
+    name: "Hammer Climb",
+    tag: "CLIMB • RAGE",
+    color: "#D97706",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Swing your hammer up cliffs — watch out for 'Ayyo Pochae!' falls!",
+    factory: createHammerClimbGame,
   },
 ];
 
@@ -249,7 +315,8 @@ function renderStarsInline(earned, total = 3) {
 
 function renderHub() {
   const totalStars = getTotalStars(appState);
-  summaryStarsText.textContent = `Total Stars: ${totalStars} / 450`;
+  const maxTotalStars = GAMES.reduce((sum, g) => sum + g.playable * 3, 0);
+  summaryStarsText.textContent = `Total Stars: ${totalStars} / ${maxTotalStars}`;
   summaryDailyText.textContent = appState.daily.completed
     ? "Daily Challenge: Cleared!"
     : "Daily Challenge: Active";
@@ -504,9 +571,11 @@ function launchGame(gameId, levelNum = null, options = {}) {
 
   activeGameInstance = meta.factory(ctx, gameApi);
 
-  // Switch views & enter vertical fullscreen mode
+  // Switch views; request OS fullscreen only on touch/mobile devices so desktop stays portrait!
   appShell?.classList.add("in-game");
-  requestAppFullscreen();
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    requestAppFullscreen();
+  }
   if (screen.orientation && typeof screen.orientation.lock === "function") {
     try { screen.orientation.lock("portrait").catch(() => {}); } catch {}
   }
@@ -614,8 +683,8 @@ summaryBar.addEventListener("click", () => {
 shareHeaderBtn.addEventListener("click", async () => {
   const shareUrl = "https://physicsground.vercel.app";
   const shareData = {
-    title: "Physics Ground — 4-in-1 Physics Arcade",
-    text: "Check out Physics Ground! Play Lens & Beam, Gravity Well, Pendulum Rhythm & Bridge Snap.",
+    title: "Physics Ground — 16-in-1 Physics Arcade",
+    text: "Play 16 hilarious physics puzzle & comedy games — Lens & Beam, Ragdoll Dismount, Wobbly Battle, Hammer Climb & more!",
     url: shareUrl,
   };
   try {
@@ -786,7 +855,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-// Auto-enter fullscreen mode on first user gesture (when supported)
+// Enter fullscreen only when explicitly invoked on touch devices (no global hijack on desktop clicks)
 function requestAppFullscreen() {
   if (document.fullscreenElement || document.webkitFullscreenElement) return;
   const el = document.documentElement;
@@ -798,7 +867,6 @@ function requestAppFullscreen() {
     } catch {}
   }
 }
-window.addEventListener("pointerdown", requestAppFullscreen, { passive: true });
 
 // Boot
 updateSoundIcons();

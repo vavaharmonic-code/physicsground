@@ -362,6 +362,53 @@ export function playVehicleCrash() {
 }
 
 // ============================================================
+// 11–16. COMEDY PHYSICS SFX
+// ============================================================
+export function playCartoonBonk(intensity = 0.6) {
+  tone(180 + intensity * 190, 0.11, "triangle", 0.12 + intensity * 0.04, 72);
+  noiseBurst(0.06, 0.08, 1200, "bandpass");
+}
+export function playSlowMoBoom() {
+  tone(110, 0.55, "sawtooth", 0.15, 28);
+  tone(55, 0.65, "sine", 0.18, 22);
+}
+export function playScreamGasp() {
+  tone(780, 0.26, "sine", 0.09, 260);
+  tone(640, 0.18, "triangle", 0.06, 320, 0.06);
+}
+export function playPopDetach() {
+  tone(420, 0.09, "sine", 0.14, 1080);
+  noiseBurst(0.06, 0.08, 2400, "bandpass");
+}
+export function playArrowTwang() {
+  tone(290, 0.14, "sawtooth", 0.08, 145);
+  tone(580, 0.08, "triangle", 0.05, 420);
+}
+export function playWaterSplash() {
+  noiseBurst(0.24, 0.11, 1450, "bandpass");
+  tone(320, 0.12, "sine", 0.07, 560);
+}
+export function playBottleClink() {
+  tone(920, 0.09, "sine", 0.11, 780);
+  tone(1840, 0.06, "triangle", 0.05);
+}
+export function playCupCrash() {
+  for (let i = 0; i < 4; i++) {
+    tone(480 + Math.random() * 640, 0.07, "square", 0.055, 210, i * 0.045);
+    noiseBurst(0.045, 0.065, 2600, "bandpass", i * 0.045);
+  }
+}
+export function playHammerClang() {
+  tone(820, 0.14, "square", 0.065, 360);
+  tone(1640, 0.12, "sine", 0.05, 1120);
+}
+export function playAyyoFall() {
+  tone(680, 0.55, "sine", 0.12, 110);
+  tone(95, 0.25, "sawtooth", 0.13, 32, 0.45);
+  noiseBurst(0.2, 0.12, 420, "lowpass", 0.45);
+}
+
+// ============================================================
 // PROCEDURAL BACKGROUND MUSIC — Unique Soundtrack per Game
 // Uses a warm DynamicsCompressor + soft echo/delay reverb bus
 // ============================================================
@@ -709,6 +756,97 @@ const SOUNDTRACKS = {
       if (beat % 2 === 0 || beat === 7) mNote(lead[beat], 0.18, "triangle", 0.072, 0.008, 2800);
       if (beat === 2 || beat === 6) mTick(2400, 0.038, 0.034);
       else mTick(4400, 0.018, 0.018);
+    },
+  },
+
+  // 11. Ragdoll Dismount — Slapstick Funk Bounce (118 BPM)
+  ragdoll: {
+    stepMs: 254,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const bass = [146.83, 174.61, 130.81, 196.0];
+      const lead = [587.33, 0, 698.46, 523.25, 659.25, 0, 587.33, 440.0];
+      mNote(bass[bar] / (beat % 2 ? 1 : 2), 0.2, "sawtooth", 0.08, 0.01, 620);
+      if (lead[beat]) mNote(lead[beat], 0.18, "triangle", 0.075, 0.008, 2800);
+      if (beat % 2 === 1) mTick(2800, 0.03, 0.028);
+    },
+  },
+
+  // 12. Wheel Chaos — Goofy Circus-Skate Punk (138 BPM)
+  wheels: {
+    stepMs: 217,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [130.81, 146.83, 164.81, 196.0];
+      const mel = [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880.0, 739.99];
+      mNote(roots[bar] / 2, 0.16, "square", 0.055, 0.01, 700);
+      if (beat % 2 === 0 || beat === 5) mNote(mel[beat], 0.15, "triangle", 0.068, 0.008, 2900);
+      mTick(beat % 2 ? 2400 : 4200, 0.024, 0.024);
+    },
+  },
+
+  // 13. Wobbly Battle — Epic Silly Medieval March (112 BPM)
+  tabs: {
+    stepMs: 268,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [146.83, 220.0, 293.66],
+        [130.81, 196.0, 261.63],
+        [116.54, 174.61, 233.08],
+        [130.81, 196.0, 261.63],
+      ];
+      if (beat % 4 === 0) mChord(chords[bar], 0.9, "sawtooth", 0.042, 850);
+      if (beat === 0 || beat === 3 || beat === 6) mNote(chords[bar][0] / 2, 0.28, "triangle", 0.12, 0.01, 480);
+      mNote(chords[bar][beat % 3] * 2, 0.18, "triangle", 0.06, 0.01, 2200);
+      if (beat === 2 || beat === 6) mTick(1800, 0.04, 0.032);
+    },
+  },
+
+  // 14. Bottle Flip Twist — Lo-fi Chill Bounce (96 BPM)
+  bottle: {
+    stepMs: 312,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [220.0, 261.63, 329.63, 392.0],
+        [174.61, 220.0, 261.63, 329.63],
+        [196.0, 246.94, 293.66, 392.0],
+        [164.81, 196.0, 246.94, 329.63],
+      ];
+      if (beat === 0) mChord(chords[bar], 2.2, "sine", 0.052, 1100);
+      if (beat === 0 || beat === 5) mNote(chords[bar][0] / 2, 0.45, "sine", 0.12, 0.02, 360);
+      if (beat % 2 === 1) mTick(3600, 0.022, 0.02);
+    },
+  },
+
+  // 15. Cup Stack Fail — Tiptoe Suspense Pizzicato (104 BPM)
+  cupstack: {
+    stepMs: 288,
+    play(step) {
+      const beat = step % 8;
+      const walk = [261.63, 0, 311.13, 0, 329.63, 349.23, 392.0, 0];
+      if (walk[beat]) mNote(walk[beat], 0.18, "triangle", 0.085, 0.008, 2200);
+      if (beat === 0 || beat === 4) mNote(130.81, 0.25, "sine", 0.1, 0.01, 480);
+      mTick(3800, 0.02, 0.016);
+    },
+  },
+
+  // 16. Hammer Climb — Determined Mountain Banjo Pulse (92 BPM)
+  hammer: {
+    stepMs: 326,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [110.0, 130.81, 146.83, 164.81];
+      const pluck = [440.0, 523.25, 440.0, 392.0, 440.0, 659.25, 587.33, 523.25];
+      if (beat % 2 === 0) mNote(roots[bar], 0.3, "triangle", 0.11, 0.01, 560);
+      mNote(pluck[beat], 0.24, "sine", 0.068, 0.008, 2600);
+      if (beat === 2 || beat === 6) mTick(2100, 0.032, 0.022);
     },
   },
 };
