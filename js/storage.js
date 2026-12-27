@@ -5,6 +5,7 @@ const STORAGE_KEY = "physics_playground_state_v1";
 export const GAME_IDS = [
   "lens", "gravity", "pendulum", "bridge", "echo", "magnet", "glider", "chain", "car", "bike",
   "ragdoll", "wheels", "tabs", "bottle", "cupstack", "hammer",
+  "magbot", "gravrun", "buoyancy", "swing", "prism",
 ];
 
 function defaultState() {

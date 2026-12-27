@@ -392,4 +392,92 @@ export const GAME_DEMOS = {
       ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(116, 82, 6, 0, Math.PI * 2); ctx.fill();
     },
   },
+  magbot: {
+    title: "MagBot Lab",
+    steps: [
+      "Tap magnets to cycle N (PULL), S (PUSH), or OFF.",
+      "Hit yellow KEY switches to unlock blocking gates.",
+      "Guide MagBot past red laser barriers into GOAL!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#0B1220"; ctx.fillRect(0, 0, w, h);
+      const bx = 66 + Math.abs(Math.sin(t * 1.4)) * 140;
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(54, 76, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2563EB"; ctx.beginPath(); ctx.arc(226, 76, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#38BDF8"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(54, 76); ctx.lineTo(226, 76); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#E2E8F0"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(bx, 76, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    },
+  },
+  gravrun: {
+    title: "Gravity Flip Run",
+    steps: [
+      "Tap anywhere or press Spacebar to invert gravity.",
+      "Dodge floor spikes, ceiling spikes & moving drones.",
+      "Grab Energy Cores and beat your endless best distance!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#0A0F1F"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(0, 22, w, 4); ctx.fillRect(0, 126, w, 4);
+      const up = Math.sin(t * 2.2) > 0;
+      const py = up ? 38 : 114;
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(62, py - 10, 20, 20);
+      const ox = 280 - ((t * 110) % 280);
+      ctx.fillStyle = "#EF4444";
+      ctx.beginPath(); ctx.moveTo(ox - 12, 126); ctx.lineTo(ox, 92); ctx.lineTo(ox + 12, 126); ctx.fill();
+    },
+  },
+  buoyancy: {
+    title: "Density Tank",
+    steps: [
+      "Pour Oil (0.7), Water (1.0), Brine (1.2), or Syrup (1.45).",
+      "Liquids auto-stratify by density with real buoyancy!",
+      "Hold the target sphere steady inside the green zone.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#F0F9FF"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(250,204,21,0.75)"; ctx.fillRect(72, 46, 136, 30);
+      ctx.fillStyle = "rgba(56,189,248,0.75)"; ctx.fillRect(72, 76, 136, 30);
+      ctx.fillStyle = "rgba(180,83,9,0.82)"; ctx.fillRect(72, 106, 136, 30);
+      const by = 76 + Math.sin(t * 2.4) * 14;
+      ctx.fillStyle = "#4F46E5"; ctx.beginPath(); ctx.arc(140, by, 14, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  swing: {
+    title: "Pendulum Swing",
+    steps: [
+      "Hold anywhere (or Space) to hook an overhead anchor.",
+      "Follow the yellow dotted release arc across wind zones!",
+      "Switch Light / Normal / Heavy mass to beat strong gusts.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, w, h);
+      const a = Math.sin(t * 2.4) * 0.9;
+      const bx = 140 + Math.sin(a) * 68, by = 22 + Math.cos(a) * 68;
+      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(140, 22); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.fillStyle = "#38BDF8"; ctx.beginPath(); ctx.arc(140, 22, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#F59E0B"; ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  prism: {
+    title: "Prism & Shadow",
+    steps: [
+      "Drag & rotate mirrors, RGB prisms & dark blockers.",
+      "Split white lasers into Red, Green & Blue beams!",
+      "Cast shadows to keep SHADE sensors completely dark.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#090E1A"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(16, 76); ctx.lineTo(120, 76); ctx.stroke();
+      const spread = 32 + Math.sin(t * 2) * 8;
+      ctx.strokeStyle = "#F87171"; ctx.beginPath(); ctx.moveTo(120, 76); ctx.lineTo(256, 76 - spread); ctx.stroke();
+      ctx.strokeStyle = "#4ADE80"; ctx.beginPath(); ctx.moveTo(120, 76); ctx.lineTo(256, 76); ctx.stroke();
+      ctx.strokeStyle = "#38BDF8"; ctx.beginPath(); ctx.moveTo(120, 76); ctx.lineTo(256, 76 + spread); ctx.stroke();
+      ctx.fillStyle = "rgba(186,230,253,0.45)";
+      ctx.beginPath(); ctx.moveTo(120, 44); ctx.lineTo(94, 102); ctx.lineTo(146, 102); ctx.closePath(); ctx.fill();
+    },
+  },
 };

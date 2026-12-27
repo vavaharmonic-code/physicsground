@@ -30,6 +30,11 @@ import { createTabsBattleGame } from "./games/tabsBattle.js";
 import { createBottleFlipGame } from "./games/bottleFlip.js";
 import { createCupStackGame } from "./games/cupStack.js";
 import { createHammerClimbGame } from "./games/hammerClimb.js";
+import { createMagbotLabGame } from "./games/magbotLab.js";
+import { createGravityFlipRunGame } from "./games/gravityFlipRun.js";
+import { createDensityTankGame } from "./games/densityTank.js";
+import { createPendulumSwingGame } from "./games/pendulumSwing.js";
+import { createPrismShadowGame } from "./games/prismShadow.js";
 
 const GAMES = [
   {
@@ -192,6 +197,56 @@ const GAMES = [
     sandboxDesc: "Swing your hammer up cliffs — watch out for 'Ayyo Pochae!' falls!",
     factory: createHammerClimbGame,
   },
+  {
+    id: "magbot",
+    name: "MagBot Lab",
+    tag: "MAGNETS • SWITCHES",
+    color: "#2563EB",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Toggle N/S polarity magnets to steer MagBot past lasers & gates!",
+    factory: createMagbotLabGame,
+  },
+  {
+    id: "gravrun",
+    name: "Gravity Flip Run",
+    tag: "INVERT • ENDLESS",
+    color: "#6366F1",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Endless high-score gravity inversion runner with speed scaling!",
+    factory: createGravityFlipRunGame,
+  },
+  {
+    id: "buoyancy",
+    name: "Density Tank",
+    tag: "FLUIDS • BUOYANCY",
+    color: "#0D9488",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Layer Oil, Water, Brine & Syrup to float spheres to exact depths!",
+    factory: createDensityTankGame,
+  },
+  {
+    id: "swing",
+    name: "Pendulum Swing",
+    tag: "MOMENTUM • WIND",
+    color: "#F59E0B",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Hook anchors, switch mass & ride wind gusts with dotted arc preview!",
+    factory: createPendulumSwingGame,
+  },
+  {
+    id: "prism",
+    name: "Prism & Shadow",
+    tag: "OPTICS • RGB SPLIT",
+    color: "#EC4899",
+    maxLevels: 15,
+    playable: 15,
+    sandboxDesc: "Split white lasers into RGB rays and shield dark sensors in shadow!",
+    factory: createPrismShadowGame,
+  },
 ];
 
 let appState = loadState();
@@ -343,7 +398,6 @@ function renderHub() {
               <span>PLAY</span>
             </button>
             <button class="demo-btn" type="button" data-demo="${g.id}">
-              <span>?</span>
               <span>DEMO</span>
             </button>
           </div>
@@ -683,8 +737,8 @@ summaryBar.addEventListener("click", () => {
 shareHeaderBtn.addEventListener("click", async () => {
   const shareUrl = "https://physicsground.vercel.app";
   const shareData = {
-    title: "Physics Ground — 16-in-1 Physics Arcade",
-    text: "Play 16 hilarious physics puzzle & comedy games — Lens & Beam, Ragdoll Dismount, Wobbly Battle, Hammer Climb & more!",
+    title: "Physics Ground — 21-in-1 Physics Arcade",
+    text: "Play 21 physics puzzles, racers & comedy games — MagBot Lab, Gravity Flip Run, Density Tank, Prism & Shadow & more!",
     url: shareUrl,
   };
   try {

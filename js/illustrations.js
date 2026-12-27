@@ -484,4 +484,78 @@ export const CARD_ILLUSTRATIONS = {
       <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="800" font-family="Inter, sans-serif">AYYO!</text>
     </svg>
   `,
+
+  magbot: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0B1220"/>
+      <path d="M0 50 H200 M100 0 V100" stroke="rgba(148,163,184,0.12)"/>
+      <circle cx="46" cy="52" r="24" fill="none" stroke="rgba(239,68,68,0.45)" stroke-dasharray="4 4" stroke-width="2"/>
+      <circle cx="46" cy="52" r="16" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="46" y="57" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="154" cy="52" r="16" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="154" y="57" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800" font-family="Inter, sans-serif">S</text>
+      <line x1="64" y1="52" x2="136" y2="52" stroke="#38BDF8" stroke-dasharray="4 4" stroke-width="2"/>
+      <circle cx="100" cy="52" r="13" fill="#E2E8F0" stroke="#38BDF8" stroke-width="2.4"/>
+      <rect x="98" y="45" width="10" height="14" rx="4" fill="#0F172A"/>
+      <circle cx="103" cy="49" r="1.8" fill="#38BDF8"/>
+      <circle cx="103" cy="55" r="1.8" fill="#38BDF8"/>
+    </svg>
+  `,
+
+  gravrun: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0A0F1F"/>
+      <rect x="0" y="0" width="200" height="14" fill="#1E293B"/>
+      <rect x="0" y="14" width="200" height="3" fill="#38BDF8"/>
+      <rect x="0" y="86" width="200" height="14" fill="#1E293B"/>
+      <rect x="0" y="83" width="200" height="3" fill="#6366F1"/>
+      <polygon points="82,83 94,55 106,83" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.2"/>
+      <polygon points="142,17 154,44 166,17" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.2"/>
+      <path d="M48 64 L78 32" stroke="rgba(56,189,248,0.6)" stroke-dasharray="4 4" stroke-width="2.4"/>
+      <rect x="40" y="60" width="18" height="18" rx="4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="122" cy="50" r="6" fill="#FACC15"/>
+      <circle cx="140" cy="50" r="6" fill="#FACC15"/>
+    </svg>
+  `,
+
+  buoyancy: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#F0F9FF"/>
+      <rect x="46" y="12" width="108" height="78" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+      <rect x="48" y="34" width="104" height="18" fill="rgba(250,204,21,0.75)"/>
+      <rect x="48" y="52" width="104" height="18" fill="rgba(56,189,248,0.75)"/>
+      <rect x="48" y="70" width="104" height="18" fill="rgba(180,83,9,0.82)"/>
+      <rect x="52" y="44" width="96" height="18" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="100" cy="52" r="11" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="100" y="55" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800" font-family="Inter, sans-serif">1.0</text>
+    </svg>
+  `,
+
+  swing: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0F172A"/>
+      <line x1="100" y1="18" x2="142" y2="56" stroke="#E2E8F0" stroke-width="2.6"/>
+      <circle cx="100" cy="18" r="7" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M52 60 Q100 94 142 56 Q168 38 186 58" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="142" cy="56" r="9.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="16" y1="36" x2="48" y2="36" stroke="#7DD3FC" stroke-width="2" opacity="0.6"/>
+      <line x1="22" y1="48" x2="58" y2="48" stroke="#7DD3FC" stroke-width="2" opacity="0.5"/>
+      <rect x="16" y="76" width="44" height="10" rx="4" fill="#475569"/>
+      <rect x="150" y="72" width="40" height="10" rx="4" fill="#10B981"/>
+    </svg>
+  `,
+
+  prism: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#090E1A"/>
+      <line x1="0" y1="50" x2="88" y2="50" stroke="#FFFFFF" stroke-width="3.5"/>
+      <line x1="88" y1="50" x2="195" y2="22" stroke="#F87171" stroke-width="3"/>
+      <line x1="88" y1="50" x2="195" y2="50" stroke="#4ADE80" stroke-width="3"/>
+      <line x1="88" y1="50" x2="195" y2="78" stroke="#38BDF8" stroke-width="3"/>
+      <polygon points="88,24 62,74 114,74" fill="rgba(186,230,253,0.38)" stroke="#E0F2FE" stroke-width="2"/>
+      <circle cx="172" cy="28" r="7" fill="#F87171"/>
+      <circle cx="172" cy="50" r="7" fill="#4ADE80"/>
+      <circle cx="172" cy="72" r="7" fill="#38BDF8"/>
+    </svg>
+  `,
 };

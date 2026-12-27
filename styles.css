@@ -394,6 +394,21 @@ body {
 .card-header.hammer {
   background: linear-gradient(135deg, #334155 0%, #F59E0B 100%);
 }
+.card-header.magbot {
+  background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
+}
+.card-header.gravrun {
+  background: linear-gradient(135deg, #312E81 0%, #0EA5E9 100%);
+}
+.card-header.buoyancy {
+  background: linear-gradient(135deg, #0D9488 0%, #F59E0B 100%);
+}
+.card-header.swing {
+  background: linear-gradient(135deg, #1E3A5F 0%, #F59E0B 100%);
+}
+.card-header.prism {
+  background: linear-gradient(135deg, #701A75 0%, #38BDF8 100%);
+}
 
 .hold-btn {
   flex: 1;

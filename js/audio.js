@@ -409,6 +409,26 @@ export function playAyyoFall() {
 }
 
 // ============================================================
+// 17–21. NEW PHYSICS ARCADE SFX
+// ============================================================
+export function playSwitchClick() {
+  tone(520, 0.08, "triangle", 0.11, 1040);
+  tone(1040, 0.12, "sine", 0.08, 1320, 0.05);
+}
+export function playGravFlip(dir = 1) {
+  tone(dir > 0 ? 440 : 220, 0.14, "sine", 0.11, dir > 0 ? 220 : 520);
+  noiseBurst(0.08, 0.06, 1200, "bandpass");
+}
+export function playLiquidPour() {
+  noiseBurst(0.26, 0.1, 780, "bandpass");
+  tone(260, 0.18, "sine", 0.06, 460);
+}
+export function playRopeLatch() {
+  tone(360, 0.07, "square", 0.06, 620);
+  tone(780, 0.09, "sine", 0.08, 520);
+}
+
+// ============================================================
 // PROCEDURAL BACKGROUND MUSIC — Unique Soundtrack per Game
 // Uses a warm DynamicsCompressor + soft echo/delay reverb bus
 // ============================================================
@@ -847,6 +867,82 @@ const SOUNDTRACKS = {
       if (beat % 2 === 0) mNote(roots[bar], 0.3, "triangle", 0.11, 0.01, 560);
       mNote(pluck[beat], 0.24, "sine", 0.068, 0.008, 2600);
       if (beat === 2 || beat === 6) mTick(2100, 0.032, 0.022);
+    },
+  },
+
+  // 17. MagBot Lab — Clean Cyber Magnetic Pulse (114 BPM)
+  magbot: {
+    stepMs: 263,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [110.0, 146.83, 130.81, 98.0];
+      const arp = [440.0, 523.25, 659.25, 523.25];
+      mNote(roots[bar] / 2, 0.22, "sawtooth", 0.065, 0.01, 520);
+      mNote(arp[beat % 4], 0.22, "sine", 0.065, 0.01, 2800);
+      if (beat % 2 === 1) mTick(3400, 0.024, 0.022);
+    },
+  },
+
+  // 18. Gravity Flip Run — Fast Synthwave Runner (142 BPM)
+  gravrun: {
+    stepMs: 211,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [130.81, 164.81, 196.0, 146.83];
+      const lead = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 659.25];
+      mNote(roots[bar] / 2, 0.16, "sawtooth", 0.085, 0.008, 680);
+      if (beat % 2 === 0 || beat === 7) mNote(lead[beat], 0.16, "triangle", 0.072, 0.008, 3200);
+      mTick(beat % 2 ? 2600 : 4400, 0.022, 0.025);
+    },
+  },
+
+  // 19. Density Tank — Underwater Glass Ambient (74 BPM)
+  buoyancy: {
+    stepMs: 405,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [174.61, 220.0, 261.63],
+        [146.83, 196.0, 220.0],
+        [130.81, 164.81, 196.0],
+        [164.81, 196.0, 246.94],
+      ];
+      if (beat === 0) mChord(chords[bar], 3.1, "sine", 0.06, 900);
+      if (beat === 2 || beat === 5) mNote(chords[bar][beat % 3] * 2, 0.9, "sine", 0.06, 0.04, 2400);
+    },
+  },
+
+  // 20. Pendulum Swing — Breezy Sky Momentum Groove (108 BPM)
+  swing: {
+    stepMs: 278,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const roots = [146.83, 110.0, 196.0, 130.81];
+      const mel = [587.33, 0, 659.25, 783.99, 659.25, 0, 587.33, 493.88];
+      if (beat % 2 === 0) mNote(roots[bar], 0.28, "triangle", 0.1, 0.01, 640);
+      if (mel[beat]) mNote(mel[beat], 0.28, "sine", 0.072, 0.01, 2800);
+      if (beat === 2 || beat === 6) mTick(2800, 0.028, 0.02);
+    },
+  },
+
+  // 21. Prism & Shadow — Ethereal Crystal Refraction (82 BPM)
+  prism: {
+    stepMs: 365,
+    play(step) {
+      const bar = Math.floor(step / 8) % 4;
+      const beat = step % 8;
+      const chords = [
+        [164.81, 196.0, 246.94, 329.63],
+        [130.81, 164.81, 196.0, 261.63],
+        [146.83, 174.61, 220.0, 293.66],
+        [123.47, 146.83, 196.0, 246.94],
+      ];
+      if (beat === 0) mChord(chords[bar], 2.8, "sine", 0.055, 1100);
+      if (beat % 2 === 0 || beat === 5) mNote(chords[bar][beat % 4] * 2, 0.85, "triangle", 0.052, 0.015, 3600);
     },
   },
 };
