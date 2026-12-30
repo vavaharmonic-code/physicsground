@@ -359,7 +359,7 @@ export const CARD_ILLUSTRATIONS = {
       </g>
       <!-- Comic burst -->
       <circle cx="152" cy="70" r="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="164" y="24" text-anchor="middle" fill="#7C2D12" font-size="12" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
+      <text x="52" y="20" text-anchor="middle" fill="#7C2D12" font-size="12" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
     </svg>
   `,
 
