@@ -157,7 +157,7 @@ export function createMagStackGame(ctx, api) {
                 levitates += 1;
                 playCoinPickup();
                 spawnSparks(b.x, b.y + b.h / 2, "#38BDF8", 12);
-                say("மிதக்கும் காந்தம்! ✨");
+                say("LEVITATING! ✨");
               }
             }
           } else {
@@ -172,7 +172,7 @@ export function createMagStackGame(ctx, api) {
                 snaps += 1;
                 playCartoonBonk(0.32);
                 spawnSparks(b.x, b.y + b.h / 2, "#4ADE80", 10);
-                say("ஒட்டிக்குச்சு! 🧲");
+                say("SNAPPED TIGHT! 🧲");
               }
             }
           }
@@ -188,7 +188,7 @@ export function createMagStackGame(ctx, api) {
         // Prevent going below floor top
         if (b.y > H + 30 && !sandbox) {
           phase = "done";
-          say("சரிஞ்சு விழுந்துடுச்சு!");
+          say("TOWER TIPPED!");
           api.onLose({ message: "Tower tipped off! Drop magnets closer to the center." });
           clearTimer();
           resetTimer = setTimeout(() => { if (phase === "done") loadLevel(levelIdx, sandbox); }, 1050);
@@ -200,14 +200,14 @@ export function createMagStackGame(ctx, api) {
       if (!sandbox && phase === "play" && stacked >= cfg.targetBlocks && bars.every((b) => b.settled)) {
         phase = "hold";
         holdT = 0;
-        say("நிலையாக வையுங்க...");
+        say("HOLD STEADY...");
       } else if (phase === "hold") {
         holdT += cDt;
         if (holdT >= 1.9) {
           phase = "done";
           playWin();
           const stars = levitates >= 2 ? 3 : levitates >= 1 ? 2 : 1;
-          api.onWin({ stars, score: 600 + stacked * 120 + levitates * 180 + snaps * 60 + levelIdx * 30, title: "அருமையான கோபுரம்!" });
+          api.onWin({ stars, score: 600 + stacked * 120 + levitates * 180 + snaps * 60 + levelIdx * 30, title: "Awesome Tower!" });
         }
       }
     }
@@ -294,7 +294,7 @@ export function createMagStackGame(ctx, api) {
       ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
       ctx.beginPath(); ctx.roundRect(54, 14, W - 108, 34, 12); ctx.fill();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif";
+      ctx.font = "800 13px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(msg, W / 2, 36);
     }

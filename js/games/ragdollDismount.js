@@ -1,4 +1,4 @@
-/* Ragdoll Dismount — Matter.js jointed dummy + slow-mo tumbles & pure Tamil comedy commentary */
+/* Ragdoll Dismount — Matter.js jointed dummy + slow-mo tumbles & comedy commentary */
 import { playCartoonBonk, playSlowMoBoom, playScreamGasp, playWin } from "../audio.js";
 
 const W = 360;
@@ -15,30 +15,30 @@ const CAT_CAR = 0x0004;
 const CAT_WALL = 0x0008;
 
 const COMMENTS_LIGHT = [
-  "சின்ன அடி!",
-  "தொப்புனு விழுந்துச்சு!",
-  "ஐயோ மெதுவா!",
-  "கொஞ்சம் தப்பு!",
-  "உருண்டு உருண்டு!",
-  "அடேங்கப்பா!",
-  "பார்த்துடா தம்பி!",
-  "குதிக்குது பாரு!",
+  "SMALL BUMP!",
+  "OOPS! TUMBLE!",
+  "EASY THERE!",
+  "LOST BALANCE!",
+  "ROLL & SPIN!",
+  "WHOA! TWIST!",
+  "WATCH OUT!",
+  "BOUNCY LANDING!",
 ];
 const COMMENTS_HEAVY = [
-  "ஐயோ அம்மா!!",
-  "முழு சுழற்சி!!",
-  "மருத்துவமனை வண்டி!",
-  "தலை அடி!!",
-  "செம மோதல்!!",
-  "போச்சு போச்சு!!",
-  "எலும்பு காலி!",
-  "ராக்கெட் பாய்ச்சல்!!",
+  "WHOA!! BIG HIT!",
+  "FULL FLIP COMBO!",
+  "MEDIC EXPRESS!",
+  "DIRECT HEADSHOT!",
+  "MASSIVE CRASH!",
+  "OUCH! OUCH!",
+  "MEGA IMPACT!",
+  "ROCKET LAUNCH!",
 ];
 const COMMENTS_CAR = [
-  "வேன் வந்து இடிச்சிருச்சு!",
-  "சூப்பர் பம்பர் அடி!",
-  "பறக்கும் பொம்மை!",
-  "முழு வேகம்!!",
+  "VAN SMASH HIT!",
+  "SUPER BUMPER HIT!",
+  "FLYING DUMMY!",
+  "FULL SPEED SMASH!",
 ];
 
 const LEVELS = Array.from({ length: 15 }, (_, i) => {
@@ -192,7 +192,7 @@ export function createRagdollDismountGame(ctx, api) {
     Body.setAngularVelocity(carBody, 0);
     Body.setPosition(carBody, { x: -56, y: carLaneY });
     Body.setVelocity(carBody, { x: carSpeed, y: 0 });
-    say(fromSecondRound ? "இரண்டாவது சுற்று வேன்!!" : "வண்டி ஆரம்பம்!! விருர்ர்!", "#FB923C", 1.5);
+    say(fromSecondRound ? "SECOND ROUND VAN!!" : "TURBO VAN INCOMING!", "#FB923C", 1.5);
   }
 
   function loadLevel(idx, isSandbox = false) {
@@ -429,7 +429,7 @@ export function createRagdollDismountGame(ctx, api) {
     if (withCar && carBody) {
       spawnCarHit(cfg.mode === "carhit" ? ROAD_TOP - 19 : FLOOR_TOP - 20, false);
     } else {
-      say("தள்ளி விட்டாச்சு!!", "#38BDF8", 1.25);
+      say("LAUNCHED!!", "#38BDF8", 1.25);
     }
     renderControls();
   }
@@ -519,7 +519,7 @@ export function createRagdollDismountGame(ctx, api) {
         floats.push({
           x: Math.max(38, Math.min(W - 38, dummy.torso.position.x)),
           y: Math.max(30, dummy.torso.position.y - 26),
-          text: "சுழற்சி +130!",
+          text: "FLIP +130!",
           color: "#38BDF8",
           life: 1.25,
         });
@@ -541,7 +541,7 @@ export function createRagdollDismountGame(ctx, api) {
         if (score >= cfg.targetScore) {
           playWin();
           const stars = score >= cfg.targetScore * 1.85 ? 3 : score >= cfg.targetScore * 1.3 ? 2 : 1;
-          api.onWin({ stars, score, title: "செம சாதனை!" });
+          api.onWin({ stars, score, title: "Awesome Dismount!" });
         } else {
           api.onLose({ message: `Need ${cfg.targetScore} pts! Drag harder or tap TURBO VAN HIT!` });
           clearPendingTimer();
@@ -723,7 +723,7 @@ export function createRagdollDismountGame(ctx, api) {
       ctx.fillStyle = "rgba(15,23,42,0.74)";
       ctx.beginPath(); ctx.roundRect(54, 18, 252, 28, 14); ctx.fill();
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 11.5px 'Noto Sans Tamil', Inter, sans-serif";
+      ctx.font = "700 11.5px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("Drag to aim or tap PUSH / TURBO VAN!", W / 2, 36);
     }
@@ -737,7 +737,7 @@ export function createRagdollDismountGame(ctx, api) {
     ctx.globalAlpha = 1;
 
     // Score floats
-    ctx.font = "800 13px 'Noto Sans Tamil', Inter, sans-serif";
+    ctx.font = "800 13px Inter, sans-serif";
     ctx.textAlign = "center";
     for (const f of floats) {
       ctx.globalAlpha = Math.max(0, f.life);
@@ -760,7 +760,7 @@ export function createRagdollDismountGame(ctx, api) {
       ctx.fillText("● SLOW-MO", 14, 24);
     }
 
-    // Pure Tamil comedy commentary banner
+    // Comedy commentary banner
     if (commentTimer > 0 && commentText) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, commentTimer * 1.4);
@@ -770,7 +770,7 @@ export function createRagdollDismountGame(ctx, api) {
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.fillStyle = commentColor;
-      ctx.font = "700 15.5px 'Noto Sans Tamil', Inter, sans-serif";
+      ctx.font = "800 15.5px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(commentText, W / 2, H - 46);
       ctx.restore();
@@ -782,7 +782,7 @@ export function createRagdollDismountGame(ctx, api) {
     logicalHeight: H,
     totalLevels: LEVELS.length,
     loadLevel,
-    getHint: () => "Drag to aim the dummy at bumpers, or hit TURBO VAN HIT for max bone points & slow-mo Tamil comedy!",
+    getHint: () => "Drag to aim the dummy at bumpers, or hit TURBO VAN HIT for max points & slow-mo crashes!",
     update,
     render,
     onPointerDown(x, y) {

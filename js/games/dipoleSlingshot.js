@@ -220,7 +220,7 @@ export function createDipoleSlingshotGame(ctx, api) {
           playWin();
           spawnSparks(cfg.goal.x, cfg.goal.y, "#4ADE80", 24);
           const stars = shots <= 1 ? 3 : shots <= 3 ? 2 : 1;
-          api.onWin({ stars, score: Math.max(450, 1300 - shots * 140 + cores.length * 100 + levelIdx * 35), title: "சூப்பர் குறி!" });
+          api.onWin({ stars, score: Math.max(450, 1300 - shots * 140 + cores.length * 100 + levelIdx * 35), title: "Great Shot!" });
           return;
         }
       }

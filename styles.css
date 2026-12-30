@@ -10,7 +10,7 @@
   --pill-bg: #EAF2FD;
   --pill-border: #D2E3FA;
   --star-gold: #F59E0B;
-  --font: "Inter", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
@@ -420,6 +420,21 @@ body {
 }
 .card-header.magstack {
   background: linear-gradient(135deg, #B91C1C 0%, #2563EB 100%);
+}
+.card-header.shadowbalance {
+  background: linear-gradient(135deg, #1E293B 0%, #F59E0B 100%);
+}
+.card-header.polarityferry {
+  background: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+}
+.card-header.bubblelift {
+  background: linear-gradient(135deg, #EC4899 0%, #38BDF8 100%);
+}
+.card-header.dosachef {
+  background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%);
+}
+.card-header.gearchain {
+  background: linear-gradient(135deg, #15803D 0%, #38BDF8 100%);
 }
 
 .hold-btn {

@@ -359,7 +359,7 @@ export const CARD_ILLUSTRATIONS = {
       </g>
       <!-- Comic burst -->
       <circle cx="152" cy="70" r="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="52" y="20" text-anchor="middle" fill="#7C2D12" font-size="12" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
+      <text x="48" y="20" text-anchor="middle" fill="#7C2D12" font-size="11" font-weight="800" font-family="Inter, sans-serif">WHOA!</text>
     </svg>
   `,
 
@@ -481,7 +481,7 @@ export const CARD_ILLUSTRATIONS = {
         <rect x="-6" y="-12" width="12" height="12" fill="#EF4444"/>
         <circle cx="0" cy="-18" r="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>
       </g>
-      <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
+      <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="800" font-family="Inter, sans-serif">OOPS!</text>
     </svg>
   `,
 
@@ -612,6 +612,78 @@ export const CARD_ILLUSTRATIONS = {
       <rect x="64" y="18" width="72" height="16" rx="4" fill="#EF4444" stroke="#38BDF8" stroke-width="2"/>
       <text x="100" y="30" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">N</text>
       <text x="100" y="62" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">N</text>
+    </svg>
+  `,
+
+  shadowbalance: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#1E293B"/>
+      <polygon points="74,8 28,74 126,74" fill="rgba(254,240,138,0.28)"/>
+      <circle cx="74" cy="14" r="9" fill="#FDE047"/>
+      <circle cx="62" cy="54" r="14" fill="rgba(15,23,42,0.75)" stroke="#FDE047" stroke-width="1.6"/>
+      <polygon points="100,72 86,96 114,96" fill="#64748B"/>
+      <rect x="34" y="68" width="132" height="8" rx="4" fill="#E2E8F0"/>
+      <rect x="130" y="48" width="24" height="20" rx="4" fill="#D97706" stroke="#FEF3C7" stroke-width="1.5"/>
+    </svg>
+  `,
+
+  polarityferry: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0284C7"/>
+      <path d="M0 30 Q25 22 50 30 T100 30 T150 30 T200 30" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none"/>
+      <circle cx="48" cy="40" r="13" fill="#EF4444" stroke="#FFF" stroke-width="2"/>
+      <text x="48" y="44" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="150" cy="60" r="13" fill="#1D4ED8" stroke="#FFF" stroke-width="2"/>
+      <text x="150" y="64" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">S</text>
+      <line x1="60" y1="44" x2="100" y2="54" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M84,56 Q100,40 120,56 Q100,72 84,56 Z" fill="#B45309" stroke="#FEF3C7" stroke-width="1.8"/>
+      <circle cx="102" cy="56" r="6" fill="#2563EB"/>
+      <circle cx="170" cy="22" r="12" fill="rgba(16,185,129,0.28)" stroke="#4ADE80" stroke-width="2"/>
+    </svg>
+  `,
+
+  bubblelift: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#BAE6FD"/>
+      <circle cx="100" cy="20" r="14" fill="#FFFFFF" stroke="#FACC15" stroke-width="2"/>
+      <circle cx="84" cy="24" r="10" fill="#FFFFFF"/>
+      <circle cx="116" cy="24" r="10" fill="#FFFFFF"/>
+      <line x1="100" y1="74" x2="76" y2="52" stroke="#475569" stroke-width="1.4"/>
+      <line x1="100" y1="74" x2="100" y2="48" stroke="#475569" stroke-width="1.4"/>
+      <line x1="100" y1="74" x2="124" y2="52" stroke="#475569" stroke-width="1.4"/>
+      <circle cx="76" cy="48" r="10" fill="#F472B6" stroke="#FFF" stroke-width="1.8" opacity="0.85"/>
+      <circle cx="100" cy="42" r="11" fill="#38BDF8" stroke="#FFF" stroke-width="1.8" opacity="0.85"/>
+      <circle cx="124" cy="48" r="10" fill="#34D399" stroke="#FFF" stroke-width="1.8" opacity="0.85"/>
+      <rect x="80" y="70" width="40" height="22" rx="7" fill="#475569" stroke="#0F172A" stroke-width="2"/>
+      <circle cx="158" cy="54" r="8" fill="#EF4444" stroke="#7F1D1D" stroke-width="2" stroke-dasharray="4 2"/>
+    </svg>
+  `,
+
+  dosachef: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#FEF3C7"/>
+      <rect x="0" y="84" width="200" height="16" fill="#B45309"/>
+      <rect x="14" y="68" width="44" height="10" rx="4" fill="#1E293B"/>
+      <rect x="78" y="62" width="38" height="9" rx="4" fill="#10B981" stroke="#064E3B" stroke-width="1.5"/>
+      <ellipse cx="160" cy="74" rx="26" ry="8" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+      <g transform="translate(106,30) rotate(-24)">
+        <ellipse cx="0" cy="0" rx="24" ry="8" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+      </g>
+      <path d="M36 62 Q86 8 156 64" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+  `,
+
+  gearchain: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#E0F2FE"/>
+      <rect x="0" y="82" width="200" height="18" fill="#16A34A"/>
+      <circle cx="48" cy="52" r="22" fill="#FACC15" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="8 4"/>
+      <circle cx="48" cy="52" r="6" fill="#0F172A"/>
+      <circle cx="96" cy="52" r="16" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <circle cx="96" cy="52" r="5" fill="#0F172A"/>
+      <circle cx="144" cy="52" r="20" fill="#10B981" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="8 4"/>
+      <circle cx="144" cy="52" r="5" fill="#0F172A"/>
+      <rect x="170" y="42" width="14" height="40" fill="#38BDF8" rx="6"/>
     </svg>
   `,
 };

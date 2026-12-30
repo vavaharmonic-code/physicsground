@@ -240,7 +240,7 @@ export function createHappyWheelsGame(ctx, api) {
             rider.vy = -5.6;
             rider.grounded = false;
             playSlowMoBoom();
-            say(["அச்சோ! தொப்பி போச்சு!", "கால் பிய்ஞ்சுடுச்சு!", "செருப்பு பறக்குது!"][partsLost % 3]);
+            say(["OOPS! MY HAT!", "LOST A WHEEL!", "MY SHOE FLEW OFF!"][partsLost % 3]);
             if (partsLost >= 4 && !sandbox) {
               dead = true;
               api.onLose({ message: "Too many comic crashes! Jump over spinning saws." });
@@ -254,7 +254,7 @@ export function createHappyWheelsGame(ctx, api) {
             rider.vx = Math.max(-2.5, rider.vx * 0.4);
             rider.grounded = false;
             playCartoonBonk(0.9);
-            say("ஐயோ முள்ளு குத்திருச்சு!");
+            say("OUCH! SPIKES!");
             if (partsLost >= 4 && !sandbox) {
               dead = true;
               api.onLose({ message: "Out of spare parts! Tap JUMP before spikes." });
@@ -267,7 +267,7 @@ export function createHappyWheelsGame(ctx, api) {
       if (rider.y > H + 50 && !sandbox) {
         dead = true;
         playSlowMoBoom();
-        say("பாதாளத்திற்கு போயாச்சு!");
+        say("INTO THE PIT!");
         api.onLose({ message: "Fell in the pit! Build speed and JUMP." });
         setTimeout(() => { if (dead) loadLevel(levelIdx, sandbox); }, 900);
       }
@@ -451,7 +451,7 @@ export function createHappyWheelsGame(ctx, api) {
       ctx.fillStyle = "rgba(15,23,42,0.88)";
       ctx.beginPath(); ctx.roundRect(28, 22, W - 56, 36, 12); ctx.fill();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif";
+      ctx.font = "800 13px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(comment, W / 2, 45);
     }

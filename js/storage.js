@@ -7,6 +7,7 @@ export const GAME_IDS = [
   "ragdoll", "wheels", "tabs", "bottle", "cupstack", "hammer",
   "magbot", "gravrun", "buoyancy", "swing", "prism",
   "magrail", "dipolesling", "ferrodrops", "magstack",
+  "shadowbalance", "polarityferry", "bubblelift", "dosachef", "gearchain",
 ];
 
 function defaultState() {

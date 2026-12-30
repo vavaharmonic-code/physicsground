@@ -1,4 +1,4 @@
-const CACHE_NAME = "physics-ground-v17";
+const CACHE_NAME = "physics-ground-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -39,7 +39,12 @@ const ASSETS = [
   "./js/games/magRail.js",
   "./js/games/dipoleSlingshot.js",
   "./js/games/ferroDrops.js",
-  "./js/games/magStack.js"
+  "./js/games/magStack.js",
+  "./js/games/shadowBalance.js",
+  "./js/games/polarityFerry.js",
+  "./js/games/bubbleLift.js",
+  "./js/games/dosaChef.js",
+  "./js/games/gearChain.js"
 ];
 
 self.addEventListener("install", (event) => {

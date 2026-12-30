@@ -253,10 +253,10 @@ export function createMagRailGame(ctx, api) {
             boostT = 0.55;
             playCoinPickup();
             spawnBurst(sx, g.y, "#4ADE80", 14);
-            say("சூப்பர் வேகம்!");
+            say("TURBO BOOST!");
           } else {
             g.hit = true;
-            damage("துருவம் தப்பு!");
+            damage("WRONG POLE!");
           }
         }
       }
@@ -266,7 +266,7 @@ export function createMagRailGame(ctx, api) {
         const sx = b.x - dist + POD_X;
         if (Math.abs(sx - POD_X) < b.w / 2 + 16 && Math.abs(b.y - podY) < b.h / 2 + 12) {
           b.x = -9999; // consume once
-          damage("தடுப்பு மோதல்!");
+          damage("BARRIER HIT!");
         }
       }
 
@@ -275,7 +275,7 @@ export function createMagRailGame(ctx, api) {
         playWin();
         const stars = shields === 3 ? 3 : shields === 2 ? 2 : 1;
         const score = 700 + shields * 250 + coinsGot * 80 + gatesCleared * 60 + levelIdx * 40;
-        api.onWin({ stars, score, title: "சூப்பர் பயணம்!" });
+        api.onWin({ stars, score, title: "Station Reached!" });
       }
     }
 
@@ -438,7 +438,7 @@ export function createMagRailGame(ctx, api) {
       ctx.fillStyle = "rgba(15,23,42,0.9)";
       ctx.beginPath(); ctx.roundRect(72, H - 62, W - 144, 34, 12); ctx.fill();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif";
+      ctx.font = "800 13px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(msg, W / 2, H - 40);
     }

@@ -287,7 +287,7 @@ export const GAME_DEMOS = {
     title: "Ragdoll Dismount",
     steps: [
       "Drag anywhere to aim your push, or tap TURBO VAN HIT!",
-      "Big crashes trigger dramatic slow-mo & Tamil commentary.",
+      "Big crashes trigger dramatic slow-mo & fun popups.",
       "Rack up bone hits, flips & bumper combos for 3 stars!",
     ],
     render(ctx, w, h, t) {
@@ -300,8 +300,8 @@ export const GAME_DEMOS = {
       ctx.fillStyle = "#F97316"; ctx.fillRect(-7, -12, 14, 24);
       ctx.fillStyle = "#FDE047"; ctx.beginPath(); ctx.arc(0, -18, 8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = "#0F172A"; ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("ஐயோ அம்மா!!", 195, 34);
+      ctx.fillStyle = "#0F172A"; ctx.font = "800 12px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("WHOA! BIG HIT!", 195, 34);
     },
   },
   wheels: {
@@ -380,7 +380,7 @@ export const GAME_DEMOS = {
     steps: [
       "Drag around the pot climber to swing the steel hammer.",
       "Hook ledges above and push DOWN to vault upward!",
-      "Big falls trigger slow-mo and 'ஐயோ போச்சே!' comedy!",
+      "Big falls trigger slow-mo and funny comeback popups!",
     ],
     render(ctx, w, h, t) {
       ctx.fillStyle = "#E0F2FE"; ctx.fillRect(0, 0, w, h);
@@ -549,6 +549,90 @@ export const GAME_DEMOS = {
       const fy = 60 + Math.sin(t * 4) * 5;
       ctx.fillStyle = "#EF4444"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2;
       ctx.fillRect(104, fy, 72, 18); ctx.strokeRect(104, fy, 72, 18);
+    },
+  },
+  shadowbalance: {
+    title: "Shadow Balance",
+    steps: [
+      "Drag the yellow Torch and Moon/Bird/Tree cutouts.",
+      "Moving the shape closer to the torch casts a BIGGER shadow!",
+      "Match the target weight on the seesaw and hold steady.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, 0, w, h);
+      const tx = 95 + Math.sin(t * 1.6) * 28;
+      ctx.fillStyle = "#FDE047"; ctx.beginPath(); ctx.arc(tx, 26, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(15,23,42,0.75)"; ctx.beginPath(); ctx.arc(tx, 92, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(46, 114, 188, 10);
+      ctx.fillStyle = "#D97706"; ctx.fillRect(188, 92, 32, 22);
+    },
+  },
+  polarityferry: {
+    title: "Polarity Ferry",
+    steps: [
+      "Drag the red (N) and blue (S) buoy magnets on water.",
+      "Opposite poles PULL the boat; same poles PUSH it away.",
+      "Steer safely around rocks into the green PORT dock!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#0284C7"; ctx.fillRect(0, 0, w, h);
+      const bx = 76 + ((t * 50) % 130);
+      ctx.fillStyle = "#B45309"; ctx.fillRect(bx - 18, 66, 36, 18);
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(54, 75, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1D4ED8"; ctx.beginPath(); ctx.arc(226, 75, 13, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  bubblelift: {
+    title: "Bubble Lift",
+    steps: [
+      "Tap the sky to attach colorful soap bubbles under the stone.",
+      "Tap any bubble to pop it and control upward lift.",
+      "Float the heavy stone past moving spikes to the Star Cloud!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#BAE6FD"; ctx.fillRect(0, 0, w, h);
+      const y = 104 - Math.abs(Math.sin(t * 1.4)) * 50;
+      ctx.fillStyle = "#475569"; ctx.fillRect(120, y, 40, 22);
+      ctx.fillStyle = "#F472B6"; ctx.beginPath(); ctx.arc(124, y - 22, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#38BDF8"; ctx.beginPath(); ctx.arc(140, y - 28, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#34D399"; ctx.beginPath(); ctx.arc(156, y - 22, 10, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  dosachef: {
+    title: "Dosa & Appam Flip",
+    steps: [
+      "Swipe UP & RIGHT (or tap FLIP!) to toss the dosa/appam.",
+      "Bounce off green springs & dodge fan wind gusts.",
+      "Pull a 360° flip and land flat on the serving plate!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#FEF3C7"; ctx.fillRect(0, 0, w, h);
+      const p = (t * 0.7) % 1;
+      const x = 44 + p * 188, y = 108 - Math.sin(p * Math.PI) * 72;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p * Math.PI * 2);
+      ctx.fillStyle = "#D97706"; ctx.beginPath(); ctx.ellipse(0, 0, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.ellipse(232, 118, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  gearchain: {
+    title: "Gear & Windmill",
+    steps: [
+      "Choose Small (fast), Medium, or Large (strong torque).",
+      "Tap each dashed socket to link the windmill to the pump.",
+      "Match the target RPM range to start pumping water!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#E0F2FE"; ctx.fillRect(0, 0, w, h);
+      const draw = (x, y, r, c, spd) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * spd);
+        ctx.fillStyle = c; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 3;
+        ctx.setLineDash([7, 4]); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([]); ctx.restore();
+      };
+      draw(76, 76, 24, "#FACC15", 2);
+      draw(140, 76, 18, "#38BDF8", -2.8);
+      draw(204, 76, 24, "#10B981", 2);
     },
   },
 };

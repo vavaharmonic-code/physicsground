@@ -241,7 +241,7 @@ export function createFerroDropsGame(ctx, api) {
         won = true;
         playWin();
         const stars = pct >= 92 ? 3 : pct >= cfg.targetPct + 10 ? 2 : 1;
-        api.onWin({ stars, score: 500 + saved * 60 + stars * 180 + levelIdx * 30, title: "திரவ வெற்றி!" });
+        api.onWin({ stars, score: 500 + saved * 60 + stars * 180 + levelIdx * 30, title: "Beaker Filled!" });
       } else if (aliveLeft === 0 && pct < cfg.targetPct) {
         failed = true;
         api.onLose({ message: `Only ${pct}% reached the beaker. Avoid red spike traps!` });

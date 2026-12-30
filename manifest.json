@@ -1,7 +1,7 @@
 {
   "name": "Physics Ground",
   "short_name": "Physics Ground",
-  "description": "25-in-1 Physics Arcade featuring Optics, Gravity, Magnetic Labs, MagLev Rail, Dipole Slingshot, Ferrofluid Lab, MagFloat Stack, Hill Climb Racers & Tamil comedy physics games.",
+  "description": "30-in-1 Physics Arcade featuring Optics, Gravity, Magnetic Labs, Shadow Balance, Polarity Ferry, Bubble Lift, Dosa & Appam Flip, Gear & Windmill Chain, Racers & Comedy physics games.",
   "start_url": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],

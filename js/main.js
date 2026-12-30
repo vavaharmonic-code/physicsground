@@ -39,6 +39,11 @@ import { createMagRailGame } from "./games/magRail.js";
 import { createDipoleSlingshotGame } from "./games/dipoleSlingshot.js";
 import { createFerroDropsGame } from "./games/ferroDrops.js";
 import { createMagStackGame } from "./games/magStack.js";
+import { createShadowBalanceGame } from "./games/shadowBalance.js";
+import { createPolarityFerryGame } from "./games/polarityFerry.js";
+import { createBubbleLiftGame } from "./games/bubbleLift.js";
+import { createDosaChefGame } from "./games/dosaChef.js";
+import { createGearChainGame } from "./games/gearChain.js";
 
 const GAMES = [
   {
@@ -148,7 +153,7 @@ const GAMES = [
     color: "#EA580C",
     maxLevels: 15,
     playable: 15,
-    sandboxDesc: "Push dummies, call turbo vans & enjoy Tamil slow-mo commentary!",
+    sandboxDesc: "Push dummies, call turbo vans & enjoy slow-mo crash comedy!",
     factory: createRagdollDismountGame,
   },
   {
@@ -198,7 +203,7 @@ const GAMES = [
     color: "#D97706",
     maxLevels: 15,
     playable: 15,
-    sandboxDesc: "Swing your hammer up cliffs — watch out for 'ஐயோ போச்சே!' falls!",
+    sandboxDesc: "Swing your hammer up cliffs — watch out for big slippery falls!",
     factory: createHammerClimbGame,
   },
   {
@@ -290,6 +295,56 @@ const GAMES = [
     playable: 25,
     sandboxDesc: "Snap opposite poles tight or levitate same-pole bars on flux cushions!",
     factory: createMagStackGame,
+  },
+  {
+    id: "shadowbalance",
+    name: "Shadow Balance",
+    tag: "OPTICS • SEESAW",
+    color: "#F59E0B",
+    maxLevels: 20,
+    playable: 20,
+    sandboxDesc: "Move a torch & Moon/Bird/Tree silhouettes to balance shadow weight!",
+    factory: createShadowBalanceGame,
+  },
+  {
+    id: "polarityferry",
+    name: "Polarity Ferry",
+    tag: "MAGNETS • BOAT MAZE",
+    color: "#0284C7",
+    maxLevels: 20,
+    playable: 20,
+    sandboxDesc: "Drag N/S buoy magnets to push & pull your ferry safely into port!",
+    factory: createPolarityFerryGame,
+  },
+  {
+    id: "bubblelift",
+    name: "Bubble Lift",
+    tag: "BUOYANCY • WEIGHT",
+    color: "#EC4899",
+    maxLevels: 20,
+    playable: 20,
+    sandboxDesc: "Attach soap bubbles under a heavy stone to float past spikes to the cloud!",
+    factory: createBubbleLiftGame,
+  },
+  {
+    id: "dosachef",
+    name: "Dosa & Appam Flip",
+    tag: "FLIP • KITCHEN",
+    color: "#EA580C",
+    maxLevels: 20,
+    playable: 20,
+    sandboxDesc: "Flip golden dosas & appams off springs & fans onto the serving plate!",
+    factory: createDosaChefGame,
+  },
+  {
+    id: "gearchain",
+    name: "Gear & Windmill",
+    tag: "GEARS • SPEED RATIO",
+    color: "#16A34A",
+    maxLevels: 20,
+    playable: 20,
+    sandboxDesc: "Snap Small, Medium & Large gears to power the water pump at target RPM!",
+    factory: createGearChainGame,
   },
 ];
 
@@ -781,8 +836,8 @@ summaryBar.addEventListener("click", () => {
 shareHeaderBtn.addEventListener("click", async () => {
   const shareUrl = "https://physicsground.vercel.app";
   const shareData = {
-    title: "Physics Ground — 25-in-1 Physics Arcade",
-    text: "Play 25 physics puzzles, magnetic labs, racers & comedy games — MagLev Rail, Dipole Slingshot, Ferrofluid Lab, MagFloat Stack & more!",
+    title: "Physics Ground — 30-in-1 Physics Arcade",
+    text: "Play 30 physics puzzles, magnetic labs, optics balance, dosa flip, gear chains, racers & comedy games!",
     url: shareUrl,
   };
   try {
