@@ -1,4 +1,4 @@
-const CACHE_NAME = "physics-ground-v18";
+const CACHE_NAME = "physics-ground-v19";
 const ASSETS = [
   "./",
   "./index.html",

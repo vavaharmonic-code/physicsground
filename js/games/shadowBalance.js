@@ -52,8 +52,8 @@ export function createShadowBalanceGame(ctx, api) {
     sandbox = isSandbox;
     levelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
     cfg = LEVELS[levelIdx];
-    torch = { x: 132, y: cfg.startTorchY };
-    obj = { x: 122, y: cfg.startObjY, shape: cfg.shapeKey };
+    torch = { x: 205, y: cfg.startTorchY };
+    obj = { x: 215, y: Math.min(240, cfg.startObjY + 38), shape: cfg.shapeKey };
     beamAngle = 0.22;
     beamVel = 0;
     dragging = null;

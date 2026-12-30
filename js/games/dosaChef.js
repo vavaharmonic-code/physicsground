@@ -250,7 +250,7 @@ export function createDosaChefGame(ctx, api) {
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "700 10.5px Inter, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`Drag to flick ${cfg.snack} onto the green plate!`, W / 2, 33);
+      ctx.fillText(`Drag to flick ${cfg.snack} onto the SERVE plate!`, W / 2, 33);
     }
 
     if (msgT > 0 && msg) {
