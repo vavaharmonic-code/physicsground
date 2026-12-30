@@ -56,26 +56,30 @@ export const MAGNET_LEVELS = [
   },
 ];
 
-// Expand to 15 progressive magnetic field puzzles
+// Expand to 25 progressive magnetic field puzzles
 const _MAG_NAMES = [
   "Dipole Curve", "North Gate", "South Push", "Flux Corridor", "Iron Curve",
-  "Polarity Run", "Field Drift", "Coil Canyon", "Dual Barrier", "Gauss Master", "Tesla Crown"
+  "Polarity Run", "Field Drift", "Coil Canyon", "Dual Barrier", "Gauss Master", "Tesla Crown",
+  "Twin Repel", "Ampere Loop", "Lorentz Bend", "Faraday Arc", "Solenoid Pass",
+  "Flux Zigzag", "North Vortex", "South Cannon", "Magnet Gauntlet", "Plasma Coil",
 ];
-for (let i = 0; i < 11; i++) {
+for (let i = 0; i < 21; i++) {
   const flip = i % 2 === 0;
   const magnets = [
-    { id: `mm1_${i}`, x: 115 + (i % 3) * 18, y: 305 - (i % 2) * 35, mode: "OFF", strength: 1.15 },
-    { id: `mm2_${i}`, x: 250 - (i % 2) * 16, y: 170 + (i % 3) * 20, mode: "OFF", strength: 1.15 },
+    { id: `mm1_${i}`, x: 112 + (i % 4) * 14, y: 310 - (i % 3) * 28, mode: "OFF", strength: 1.15 + (i > 12 ? 0.12 : 0) },
+    { id: `mm2_${i}`, x: 252 - (i % 3) * 14, y: 170 + (i % 3) * 18, mode: "OFF", strength: 1.15 + (i > 14 ? 0.15 : 0) },
   ];
-  if (i >= 2) magnets.push({ id: `mm3_${i}`, x: 180, y: 235, mode: "OFF", strength: 1.1 });
-  if (i >= 6) magnets.push({ id: `mm4_${i}`, x: flip ? 285 : 75, y: 305, mode: "OFF", strength: 1.0 });
+  if (i >= 2) magnets.push({ id: `mm3_${i}`, x: 180 + (i >= 10 ? (flip ? -22 : 22) : 0), y: 235, mode: "OFF", strength: 1.1 });
+  if (i >= 6) magnets.push({ id: `mm4_${i}`, x: flip ? 286 : 74, y: 305 - (i % 2) * 32, mode: "OFF", strength: 1.05 });
+  if (i >= 13) magnets.push({ id: `mm5_${i}`, x: flip ? 84 : 276, y: 120 + (i % 2) * 24, mode: "OFF", strength: 1.12 });
   MAGNET_LEVELS.push({
     name: _MAG_NAMES[i],
-    start: { x: flip ? 52 : 308, y: 392, vx: flip ? 90 : -90, vy: -178 },
-    goal: { x: flip ? 302 : 58, y: 80, r: 23 },
+    start: { x: flip ? 52 : 308, y: 392, vx: flip ? 92 + (i % 4) * 6 : -(92 + (i % 4) * 6), vy: -178 - (i % 3) * 5 },
+    goal: { x: flip ? 302 : 58, y: 78 + (i % 2) * 10, r: i >= 16 ? 21 : 23 },
     hazards: [
-      { x: 130, y: 205, w: 96, h: 20 },
-      ...(i >= 4 ? [{ x: flip ? 60 : 210, y: 135, w: 88, h: 18 }] : []),
+      { x: 126 + (i % 3) * 12, y: 205, w: 94 + (i > 11 ? 14 : 0), h: 20 },
+      ...(i >= 4 ? [{ x: flip ? 58 : 208, y: 132 + (i % 2) * 14, w: 86, h: 18 }] : []),
+      ...(i >= 12 ? [{ x: flip ? 214 : 62, y: 332, w: 80, h: 16 }] : []),
     ],
     magnets,
   });

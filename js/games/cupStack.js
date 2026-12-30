@@ -105,7 +105,7 @@ export function createCupStackGame(ctx, api) {
     slowMo = 0.75;
     playSlowMoBoom();
     playCupCrash();
-    say(["AYYO KAAL PATTUDUCHU!! 😂", "LAST CUP DISASTER!!", "DOMINO FAIL COMBO!!"][Math.floor(Math.random() * 3)]);
+    say(["ஐயோ கால் பட்டுடுச்சு! 😂", "கடைசி கப் போச்சு!", "மொத்தமும் சரிஞ்சுடுச்சு!"][Math.floor(Math.random() * 3)]);
     // Kick bottom-most left cup dramatically!
     const target = cups.reduce((a, b) => (a.position.y > b.position.y ? a : b));
     Matter.Body.setVelocity(target, { x: 11.5, y: -3.2 });
@@ -249,7 +249,7 @@ export function createCupStackGame(ctx, api) {
       ctx.fillStyle = "rgba(15,23,42,0.88)";
       ctx.beginPath(); ctx.roundRect(30, 18, W - 60, 36, 12); ctx.fill();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "800 13.5px Inter, sans-serif";
+      ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(msg, W / 2, 41);
     }

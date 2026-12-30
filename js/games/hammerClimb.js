@@ -5,8 +5,8 @@ const W = 360;
 const H = 460;
 
 const FALL_QUOTES = [
-  "AYYO POCHAE!! 😭", "THIRUMBA MUDHAL-LA IRUNDHU!", "SLIP-U!! HAHA!",
-  "MOUNTAIN 1 - YOU 0!", "PAATHU YERU DA!", "RIP PROGRESS-U!",
+  "ஐயோ போச்சே!! 😭", "திரும்ப முதல்ல இருந்து!", "சறுக்கிடுச்சே!!",
+  "மலை 1 - நீ 0!", "பார்த்து ஏறுடா!", "முயற்சி போச்சு!",
 ];
 
 function makeMountain(idx) {
@@ -191,7 +191,7 @@ export function createHammerClimbGame(ctx, api) {
         won = true;
         playWin();
         const stars = falls === 0 ? 3 : falls <= 2 ? 2 : 1;
-        api.onWin({ stars, score: 1000 + stars * 300 - falls * 90, title: falls === 0 ? "Flawless Climb!" : `Made It! (${falls} Ayyo falls!)` });
+        api.onWin({ stars, score: 1000 + stars * 300 - falls * 90, title: falls === 0 ? "அருமையான ஏற்றம்!" : `வெற்றி! (${falls} முறை விழுந்தீங்க!)` });
       }
     }
 
@@ -272,7 +272,7 @@ export function createHammerClimbGame(ctx, api) {
     ctx.globalAlpha = 1;
     ctx.restore();
 
-    // Big funny Ayyo Pochae! fall banner
+    // Big funny Tamil fall banner
     if (quoteT > 0 && quote) {
       ctx.save();
       ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
@@ -280,7 +280,7 @@ export function createHammerClimbGame(ctx, api) {
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.roundRect(22, 22, W - 44, 42, 14); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "800 15px Inter, sans-serif";
+      ctx.font = "700 14.5px 'Noto Sans Tamil', Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(quote, W / 2, 48);
       ctx.restore();

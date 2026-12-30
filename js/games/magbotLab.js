@@ -85,34 +85,45 @@ const LEVELS = [
   },
 ];
 
-// Expand with 10 escalating corridor & switch levels (total 15 levels)
+// Expand with 20 escalating corridor & switch levels (total 25 levels)
 const _EXTRA_NAMES = [
   "Polarity Drift", "Laser Maze", "Double Dipole", "Iron Canyon", "Core Circuit",
   "Coil Chamber", "Flux Tunnel", "Pulse Lock", "Tesla Vault", "MagBot Master",
+  "Vector Vault", "Gauss Alley", "Faraday Lock", "Dual Switch", "Flux Citadel",
+  "Magnet Core", "Plasma Grid", "Polarity Maze", "Induction Run", "Grand Dynamo",
 ];
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 20; i++) {
   const alt = i % 2 === 0;
+  const magnets = [
+    { x: alt ? 105 : 255, y: 310 - (i % 3) * 14, mode: "OFF", power: 31500 },
+    { x: 180 + (i >= 10 ? (alt ? -18 : 18) : 0), y: 230, mode: "OFF", power: 32500 },
+    { x: alt ? 268 : 92, y: 160, mode: "OFF", power: 32500 },
+    { x: alt ? 132 : 228, y: 102, mode: "OFF", power: 31000 },
+  ];
+  if (i >= 12) magnets.push({ x: alt ? 290 : 70, y: 356, mode: "OFF", power: 30000 });
   LEVELS.push({
     name: _EXTRA_NAMES[i],
     start: { x: alt ? 60 : 300, y: 400 },
-    goal: { x: alt ? 298 : 62, y: 84, r: 24 },
-    magnets: [
-      { x: alt ? 105 : 255, y: 310, mode: "OFF", power: 31000 },
-      { x: 180, y: 230, mode: "OFF", power: 32000 },
-      { x: alt ? 268 : 92, y: 160, mode: "OFF", power: 32000 },
-      { x: alt ? 132 : 228, y: 102, mode: "OFF", power: 30000 },
-    ],
+    goal: { x: alt ? 298 : 62, y: 82, r: i >= 15 ? 22 : 24 },
+    magnets,
     walls: [
-      { x: alt ? 142 : 218, y: 316, w: 20, h: 160 },
-      { x: alt ? 222 : 138, y: 182, w: 110, h: 18 },
+      { x: alt ? 142 : 218, y: 316, w: 20, h: 156 },
+      { x: alt ? 222 : 138, y: 182, w: 112, h: 18 },
+      ...(i >= 11 ? [{ x: alt ? 106 : 254, y: 120, w: 66, h: 14 }] : []),
     ],
     hazards: [
-      { x: 180, y: 392, w: 72, h: 12 },
+      { x: 180, y: 394, w: 72, h: 12 },
       { x: alt ? 92 : 268, y: 202, w: 54, h: 12 },
-      ...(i >= 4 ? [{ x: alt ? 292 : 68, y: 274, w: 12, h: 66 }] : []),
+      ...(i >= 4 ? [{ x: alt ? 292 : 68, y: 274, w: 12, h: 68 }] : []),
+      ...(i >= 14 ? [{ x: 180, y: 138, w: 56, h: 12 }] : []),
     ],
-    switches: i % 3 === 0
+    switches: i % 2 === 0
       ? [{ id: "s1", x: alt ? 76 : 284, y: 248, r: 15, gate: { x: alt ? 276 : 84, y: 128, w: 106, h: 16 } }]
+      : i >= 11
+      ? [
+          { id: "sa", x: alt ? 76 : 284, y: 320, r: 14, gate: { x: alt ? 274 : 86, y: 136, w: 102, h: 15 } },
+          { id: "sb", x: alt ? 268 : 92, y: 240, r: 14, gate: { x: alt ? 224 : 136, y: 82, w: 16, h: 86 } },
+        ]
       : [],
   });
 }

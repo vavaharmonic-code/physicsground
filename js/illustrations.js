@@ -359,7 +359,7 @@ export const CARD_ILLUSTRATIONS = {
       </g>
       <!-- Comic burst -->
       <circle cx="152" cy="70" r="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="164" y="24" text-anchor="middle" fill="#7C2D12" font-size="11" font-weight="800" font-family="Inter, sans-serif">AYYO!</text>
+      <text x="164" y="24" text-anchor="middle" fill="#7C2D12" font-size="12" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
     </svg>
   `,
 
@@ -481,7 +481,7 @@ export const CARD_ILLUSTRATIONS = {
         <rect x="-6" y="-12" width="12" height="12" fill="#EF4444"/>
         <circle cx="0" cy="-18" r="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>
       </g>
-      <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="800" font-family="Inter, sans-serif">AYYO!</text>
+      <text x="48" y="24" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="800" font-family="'Noto Sans Tamil', Inter, sans-serif">ஐயோ!</text>
     </svg>
   `,
 
@@ -556,6 +556,62 @@ export const CARD_ILLUSTRATIONS = {
       <circle cx="172" cy="28" r="7" fill="#F87171"/>
       <circle cx="172" cy="50" r="7" fill="#4ADE80"/>
       <circle cx="172" cy="72" r="7" fill="#38BDF8"/>
+    </svg>
+  `,
+
+  magrail: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#071021"/>
+      <rect x="0" y="34" width="200" height="4" fill="#38BDF8"/>
+      <rect x="0" y="74" width="200" height="4" fill="#38BDF8"/>
+      <rect x="132" y="12" width="18" height="42" rx="6" fill="rgba(239,68,68,0.32)" stroke="#EF4444" stroke-width="2"/>
+      <text x="141" y="38" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <rect x="158" y="48" width="18" height="42" rx="6" fill="rgba(59,130,246,0.32)" stroke="#3B82F6" stroke-width="2"/>
+      <text x="167" y="74" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">S</text>
+      <rect x="46" y="46" width="42" height="24" rx="10" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="70" y="51" width="12" height="14" rx="3" fill="#E0F2FE"/>
+      <text x="58" y="62" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="108" cy="60" r="6" fill="#FACC15" stroke="#FEF08A" stroke-width="1.5"/>
+    </svg>
+  `,
+
+  dipolesling: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#1E1B4B"/>
+      <path d="M30 82 Q96 18 172 28" fill="none" stroke="#FDE047" stroke-width="2.4" stroke-dasharray="5 5"/>
+      <circle cx="78" cy="48" r="14" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="78" y="53" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="134" cy="62" r="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="134" y="67" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">S</text>
+      <circle cx="110" cy="28" r="7" fill="#FACC15" stroke="#FEF08A" stroke-width="1.5"/>
+      <circle cx="32" cy="80" r="9" fill="#CBD5E1" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="172" cy="28" r="11" fill="rgba(16,185,129,0.28)" stroke="#4ADE80" stroke-width="2.4"/>
+    </svg>
+  `,
+
+  ferrodrops: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#E2E8F0"/>
+      <polyline points="132,42 132,88 182,88 182,42" fill="rgba(16,185,129,0.22)" stroke="#0F172A" stroke-width="3"/>
+      <circle cx="54" cy="36" r="10" fill="#1E293B"/><circle cx="72" cy="42" r="8" fill="#334155"/>
+      <circle cx="64" cy="54" r="9" fill="#0F172A"/><circle cx="84" cy="56" r="7" fill="#1E293B"/>
+      <circle cx="146" cy="76" r="7" fill="#059669"/><circle cx="162" cy="78" r="8" fill="#059669"/>
+      <circle cx="104" cy="32" r="14" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.4"/>
+      <text x="104" y="37" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <circle cx="94" cy="76" r="11" fill="#EF4444" stroke="#FEE2E2" stroke-width="2" stroke-dasharray="4 3"/>
+    </svg>
+  `,
+
+  magstack: `
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="100" fill="#0F172A"/>
+      <rect x="0" y="84" width="200" height="16" fill="#334155"/>
+      <rect x="52" y="68" width="96" height="16" rx="4" fill="#475569" stroke="#FFF" stroke-width="1.6"/>
+      <rect x="64" y="50" width="72" height="16" rx="4" fill="#EF4444" stroke="#FFF" stroke-width="1.6"/>
+      <path d="M80 48 Q75 40 80 34 M100 48 Q105 40 100 34 M120 48 Q115 40 120 34" stroke="#38BDF8" fill="none" stroke-width="2"/>
+      <rect x="64" y="18" width="72" height="16" rx="4" fill="#EF4444" stroke="#38BDF8" stroke-width="2"/>
+      <text x="100" y="30" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">N</text>
+      <text x="100" y="62" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">N</text>
     </svg>
   `,
 };

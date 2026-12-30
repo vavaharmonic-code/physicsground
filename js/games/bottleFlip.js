@@ -185,7 +185,7 @@ export function createBottleFlipGame(ctx, api) {
           bottle.vang = (Math.random() - 0.5) * 12;
           state = "settle";
           settleT = 0.9;
-          say(cfg.fans.length && !landedOnPlat ? "FAN BLOWN!! 😂" : norm >= 0.48 ? "THAPPU FLIP! SPLASH!" : "EDGE WOBBLE FAIL!");
+          say(cfg.fans.length && !landedOnPlat ? "காற்றில் பறந்துடுச்சு! 😂" : norm >= 0.48 ? "தப்பு சுழற்சி! தண்ணீர் சிந்திச்சு!" : "விளிம்பு ஆட்டம்!");
         }
       }
     } else if (state === "settle") {
@@ -313,7 +313,7 @@ export function createBottleFlipGame(ctx, api) {
       ctx.fillStyle = "rgba(15,23,42,0.86)";
       ctx.beginPath(); ctx.roundRect(42, 24, W - 84, 34, 12); ctx.fill();
       ctx.fillStyle = "#FDE047";
-      ctx.font = "800 13.5px Inter, sans-serif";
+      ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(msg, W / 2, 46);
     }

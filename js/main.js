@@ -35,6 +35,10 @@ import { createGravityFlipRunGame } from "./games/gravityFlipRun.js";
 import { createDensityTankGame } from "./games/densityTank.js";
 import { createPendulumSwingGame } from "./games/pendulumSwing.js";
 import { createPrismShadowGame } from "./games/prismShadow.js";
+import { createMagRailGame } from "./games/magRail.js";
+import { createDipoleSlingshotGame } from "./games/dipoleSlingshot.js";
+import { createFerroDropsGame } from "./games/ferroDrops.js";
+import { createMagStackGame } from "./games/magStack.js";
 
 const GAMES = [
   {
@@ -92,8 +96,8 @@ const GAMES = [
     name: "Magnet Shift",
     tag: "MAGNETIC • FIELDS",
     color: "#1976D2",
-    maxLevels: 15,
-    playable: 15,
+    maxLevels: 25,
+    playable: 25,
     sandboxDesc: "Toggle N/S polarity to curve metal spheres around hazards.",
     factory: createMagnetShiftGame,
   },
@@ -194,7 +198,7 @@ const GAMES = [
     color: "#D97706",
     maxLevels: 15,
     playable: 15,
-    sandboxDesc: "Swing your hammer up cliffs — watch out for 'Ayyo Pochae!' falls!",
+    sandboxDesc: "Swing your hammer up cliffs — watch out for 'ஐயோ போச்சே!' falls!",
     factory: createHammerClimbGame,
   },
   {
@@ -202,8 +206,8 @@ const GAMES = [
     name: "MagBot Lab",
     tag: "MAGNETS • SWITCHES",
     color: "#2563EB",
-    maxLevels: 15,
-    playable: 15,
+    maxLevels: 25,
+    playable: 25,
     sandboxDesc: "Toggle N/S polarity magnets to steer MagBot past lasers & gates!",
     factory: createMagbotLabGame,
   },
@@ -246,6 +250,46 @@ const GAMES = [
     playable: 15,
     sandboxDesc: "Split white lasers into RGB rays and shield dark sensors in shadow!",
     factory: createPrismShadowGame,
+  },
+  {
+    id: "magrail",
+    name: "MagLev Rail",
+    tag: "MAGLEV • HYPERLOOP",
+    color: "#0EA5E9",
+    maxLevels: 25,
+    playable: 25,
+    sandboxDesc: "Switch rails & flip N/S polarity mid-flight through hyperloop gates!",
+    factory: createMagRailGame,
+  },
+  {
+    id: "dipolesling",
+    name: "Dipole Slingshot",
+    tag: "MAGNETS • ORBIT SHOT",
+    color: "#7C3AED",
+    maxLevels: 25,
+    playable: 25,
+    sandboxDesc: "Slingshot a steel puck through N/S poles to grab all Flux Cores!",
+    factory: createDipoleSlingshotGame,
+  },
+  {
+    id: "ferrodrops",
+    name: "Ferrofluid Lab",
+    tag: "FERRO • LIQUID METAL",
+    color: "#0F172A",
+    maxLevels: 25,
+    playable: 25,
+    sandboxDesc: "Drag a live magnet to herd shimmering liquid-metal drops into the beaker!",
+    factory: createFerroDropsGame,
+  },
+  {
+    id: "magstack",
+    name: "MagFloat Stack",
+    tag: "LEVITATION • TOWER",
+    color: "#DC2626",
+    maxLevels: 25,
+    playable: 25,
+    sandboxDesc: "Snap opposite poles tight or levitate same-pole bars on flux cushions!",
+    factory: createMagStackGame,
   },
 ];
 
@@ -737,8 +781,8 @@ summaryBar.addEventListener("click", () => {
 shareHeaderBtn.addEventListener("click", async () => {
   const shareUrl = "https://physicsground.vercel.app";
   const shareData = {
-    title: "Physics Ground — 21-in-1 Physics Arcade",
-    text: "Play 21 physics puzzles, racers & comedy games — MagBot Lab, Gravity Flip Run, Density Tank, Prism & Shadow & more!",
+    title: "Physics Ground — 25-in-1 Physics Arcade",
+    text: "Play 25 physics puzzles, magnetic labs, racers & comedy games — MagLev Rail, Dipole Slingshot, Ferrofluid Lab, MagFloat Stack & more!",
     url: shareUrl,
   };
   try {

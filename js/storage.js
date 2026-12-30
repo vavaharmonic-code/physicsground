@@ -6,6 +6,7 @@ export const GAME_IDS = [
   "lens", "gravity", "pendulum", "bridge", "echo", "magnet", "glider", "chain", "car", "bike",
   "ragdoll", "wheels", "tabs", "bottle", "cupstack", "hammer",
   "magbot", "gravrun", "buoyancy", "swing", "prism",
+  "magrail", "dipolesling", "ferrodrops", "magstack",
 ];
 
 function defaultState() {

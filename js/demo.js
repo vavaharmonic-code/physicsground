@@ -300,8 +300,8 @@ export const GAME_DEMOS = {
       ctx.fillStyle = "#F97316"; ctx.fillRect(-7, -12, 14, 24);
       ctx.fillStyle = "#FDE047"; ctx.beginPath(); ctx.arc(0, -18, 8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = "#0F172A"; ctx.font = "800 12px Inter, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("AYYO AMMA!!", 195, 34);
+      ctx.fillStyle = "#0F172A"; ctx.font = "700 13px 'Noto Sans Tamil', Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("ஐயோ அம்மா!!", 195, 34);
     },
   },
   wheels: {
@@ -380,7 +380,7 @@ export const GAME_DEMOS = {
     steps: [
       "Drag around the pot climber to swing the steel hammer.",
       "Hook ledges above and push DOWN to vault upward!",
-      "Big falls trigger slow-mo and 'Ayyo Pochae!' comedy!",
+      "Big falls trigger slow-mo and 'ஐயோ போச்சே!' comedy!",
     ],
     render(ctx, w, h, t) {
       ctx.fillStyle = "#E0F2FE"; ctx.fillRect(0, 0, w, h);
@@ -478,6 +478,77 @@ export const GAME_DEMOS = {
       ctx.strokeStyle = "#38BDF8"; ctx.beginPath(); ctx.moveTo(120, 76); ctx.lineTo(256, 76 + spread); ctx.stroke();
       ctx.fillStyle = "rgba(186,230,253,0.45)";
       ctx.beginPath(); ctx.moveTo(120, 44); ctx.lineTo(94, 102); ctx.lineTo(146, 102); ctx.closePath(); ctx.fill();
+    },
+  },
+  magrail: {
+    title: "MagLev Rail",
+    steps: [
+      "Tap upper or lower half to hop between MagLev rails.",
+      "Tap POLARITY (or Space) to match N (Red) or S (Blue) gates.",
+      "Grab yellow coins and reach the green Dock across 25 levels!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#071021"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(0, 48, w, 4); ctx.fillRect(0, 108, w, 4);
+      const top = Math.sin(t * 2.2) > 0;
+      const py = top ? 36 : 96;
+      ctx.fillStyle = top ? "#EF4444" : "#2563EB";
+      ctx.beginPath(); ctx.roundRect(54, py - 10, 38, 20, 9); ctx.fill();
+      const gx = 280 - ((t * 100) % 280);
+      ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 3;
+      ctx.strokeRect(gx, 18, 22, 42);
+    },
+  },
+  dipolesling: {
+    title: "Dipole Slingshot",
+    steps: [
+      "Pull backward to aim with live curved magnetic preview.",
+      "Tap any N/S pole before launching to flip polarity.",
+      "Collect ALL yellow Flux Cores before hitting GOAL!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#1E1B4B"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(105, 76, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2563EB"; ctx.beginPath(); ctx.arc(185, 76, 14, 0, Math.PI * 2); ctx.fill();
+      const p = (t * 0.65) % 1;
+      const bx = 30 + p * 220, by = 115 - Math.sin(p * Math.PI) * 78;
+      ctx.fillStyle = "#CBD5E1"; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(145, 38, 7, 0, Math.PI * 2); ctx.fill();
+    },
+  },
+  ferrodrops: {
+    title: "Ferrofluid Lab",
+    steps: [
+      "Press & drag anywhere to steer your live magnet.",
+      "Switch PULL (N) / PUSH (S) or fire BLAST PULSE!",
+      "Guide liquid-metal drops around red spikes into the Beaker.",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(0, 0, w, h);
+      const mx = 100 + Math.sin(t * 1.8) * 52, my = 66 + Math.cos(t * 2.1) * 20;
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.arc(mx, my, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0F172A";
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath(); ctx.arc(mx - 22 + Math.cos(t * 3 + i) * 14, my + 24 + Math.sin(t * 2 + i) * 10, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 3;
+      ctx.strokeRect(204, 86, 52, 46);
+    },
+  },
+  magstack: {
+    title: "MagFloat Stack",
+    steps: [
+      "Tap to drop N/S magnetic bars onto the base.",
+      "Opposite poles (N+S) snap firmly together!",
+      "Same poles (N+N / S+S) LEVITATE on cushions for 3 stars!",
+    ],
+    render(ctx, w, h, t) {
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#475569"; ctx.fillRect(92, 114, 96, 18);
+      ctx.fillStyle = "#EF4444"; ctx.fillRect(104, 94, 72, 18);
+      const fy = 60 + Math.sin(t * 4) * 5;
+      ctx.fillStyle = "#EF4444"; ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2;
+      ctx.fillRect(104, fy, 72, 18); ctx.strokeRect(104, fy, 72, 18);
     },
   },
 };
