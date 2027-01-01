@@ -1,0 +1,9 @@
+{
+  "name": "physics-ground",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}

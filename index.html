@@ -29,6 +29,10 @@
         <p class="hub-subtitle">30-in-1 Physics Arcade</p>
       </div>
       <div class="hub-actions">
+        <button id="liveStatsBtn" class="live-pill" type="button" aria-label="Live users and app stats" title="Live Users &amp; App Stats">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveCountText">–</span>
+        </button>
         <button id="shareHeaderBtn" class="icon-btn" type="button" aria-label="Share app" title="Share with Friends">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="18" cy="5" r="2.8" fill="none" stroke="currentColor" stroke-width="2" />
@@ -246,8 +250,54 @@
     </div>
   </div>
 
+  <!-- LIVE USERS & APP STATS MODAL -->
+  <div id="statsModal" class="modal-backdrop hidden">
+    <div class="modal-card stats-modal-card">
+      <div class="modal-head">
+        <h3>App Users &amp; Live Count</h3>
+        <button id="closeStatsModal" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="stats-live-hero">
+        <div class="stats-live-label">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live Online Right Now</span>
+        </div>
+        <div id="statLiveNow" class="stats-live-num">–</div>
+        <div class="stats-live-split">
+          <span>Browser: <strong id="statLiveBrowser">–</strong></span>
+          <span>•</span>
+          <span>Installed: <strong id="statLiveInstalled">–</strong></span>
+        </div>
+      </div>
+      <div class="stats-modal-grid">
+        <div class="stats-tile">
+          <div id="statTotalUsers" class="stats-tile-num">–</div>
+          <div class="stats-tile-label">Total Users</div>
+        </div>
+        <div class="stats-tile">
+          <div id="statTotalVisits" class="stats-tile-num">–</div>
+          <div class="stats-tile-label">Total Visits</div>
+        </div>
+        <div class="stats-tile">
+          <div id="statBrowserUsers" class="stats-tile-num">–</div>
+          <div class="stats-tile-label">Browser Users</div>
+        </div>
+        <div class="stats-tile">
+          <div id="statInstalledUsers" class="stats-tile-num">–</div>
+          <div class="stats-tile-label">Installed Devices</div>
+        </div>
+      </div>
+      <div id="statDeviceBadge" class="stats-device-badge">This device: Web Browser</div>
+      <div class="stats-modal-foot">
+        <span id="statUpdatedText" class="stats-updated">Updates every 30s</span>
+        <button id="refreshStatsBtn" class="btn-primary-sm" type="button">Refresh Counts</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script defer src="/_vercel/insights/script.js"></script>
   <script src="js/vendor/matter.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

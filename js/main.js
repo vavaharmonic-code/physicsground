@@ -14,6 +14,7 @@ import { disableTorchSync, enableTorchSync, getTorchStatus } from "./utils/torch
 import { addShake, clearFx, emitBurst, emitConfetti, getShakeOffset, renderAtmosphericOverlay, renderParticles, updateFx } from "./utils/fx.js";
 import { CARD_ILLUSTRATIONS } from "./illustrations.js";
 import { GAME_DEMOS } from "./demo.js";
+import { detectAppMode, initLiveStats, pingStats } from "./stats.js";
 import { createLensBeamGame } from "./games/lens_beam.js";
 import { createGravityWellGame } from "./games/gravity_well.js";
 import { createPendulumRhythmGame } from "./games/pendulum_rhythm.js";
@@ -387,6 +388,20 @@ const kpiTotalStars = document.getElementById("kpiTotalStars");
 const kpiLevelsCleared = document.getElementById("kpiLevelsCleared");
 const kpiBadges = document.getElementById("kpiBadges");
 
+const liveStatsBtn = document.getElementById("liveStatsBtn");
+const liveCountText = document.getElementById("liveCountText");
+const statsModal = document.getElementById("statsModal");
+const closeStatsModal = document.getElementById("closeStatsModal");
+const statLiveNow = document.getElementById("statLiveNow");
+const statLiveBrowser = document.getElementById("statLiveBrowser");
+const statLiveInstalled = document.getElementById("statLiveInstalled");
+const statTotalUsers = document.getElementById("statTotalUsers");
+const statTotalVisits = document.getElementById("statTotalVisits");
+const statBrowserUsers = document.getElementById("statBrowserUsers");
+const statInstalledUsers = document.getElementById("statInstalledUsers");
+const statDeviceBadge = document.getElementById("statDeviceBadge");
+const statUpdatedText = document.getElementById("statUpdatedText");
+const refreshStatsBtn = document.getElementById("refreshStatsBtn");
 const shareHeaderBtn = document.getElementById("shareHeaderBtn");
 const soundToggleBtn = document.getElementById("soundToggleBtn");
 const soundOnSvg = document.getElementById("soundOnSvg");
@@ -1021,8 +1036,43 @@ function requestAppFullscreen() {
   }
 }
 
+// Live Users & Installed/Browser Stats UI
+function renderStatsUI(stats, mode = detectAppMode()) {
+  if (!stats) return;
+  const fmt = (n) => Number(n || 0).toLocaleString();
+  liveCountText.textContent = fmt(stats.liveNow);
+  statLiveNow.textContent = fmt(stats.liveNow);
+  statLiveBrowser.textContent = fmt(stats.liveBrowser);
+  statLiveInstalled.textContent = fmt(stats.liveInstalled);
+  statTotalUsers.textContent = fmt(stats.totalUsers);
+  statTotalVisits.textContent = fmt(stats.totalVisits);
+  statBrowserUsers.textContent = fmt(stats.browserUsers);
+  statInstalledUsers.textContent = fmt(stats.installedUsers);
+  statDeviceBadge.textContent =
+    mode === "installed" ? "This device: Installed App (PWA)" : "This device: Web Browser";
+  const t = new Date(stats.updatedAt || Date.now());
+  statUpdatedText.textContent = `Updated ${t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+}
+
+liveStatsBtn.addEventListener("click", () => {
+  statDeviceBadge.textContent =
+    detectAppMode() === "installed" ? "This device: Installed App (PWA)" : "This device: Web Browser";
+  statsModal.classList.remove("hidden");
+  pingStats(renderStatsUI);
+});
+closeStatsModal.addEventListener("click", () => statsModal.classList.add("hidden"));
+statsModal.addEventListener("click", (e) => {
+  if (e.target === statsModal) statsModal.classList.add("hidden");
+});
+refreshStatsBtn.addEventListener("click", async () => {
+  statUpdatedText.textContent = "Refreshing...";
+  const res = await pingStats(renderStatsUI);
+  if (!res) statUpdatedText.textContent = "Offline / unable to refresh";
+});
+
 // Boot
 updateSoundIcons();
 renderHub();
 renderScoresTab();
 renderSandboxTab();
+initLiveStats(renderStatsUI);
